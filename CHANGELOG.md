@@ -1,0 +1,39 @@
+# Změny
+
+**Česky** · [English](CHANGELOG.en.md)
+
+Poznámky k vydáním. Každá verze má sekce **Novinky**, **Vylepšení** a **Opravy chyb** (prázdné se vynechají).
+GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`tools/release_notes.py`).
+
+Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
+(stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
+
+## Připravuje se
+
+### Vylepšení
+- Vydání už neobsahuje kopii `firmware.bin` pro ESP32-C3 se starší verzí (do v0.19.x). Zařízení od v0.20.0 stahují jen `firmware-ota-<deska>-<verze>.bin`.
+- Každé vydání má poznámky (novinky, vylepšení, opravy chyb) česky i anglicky, převzaté z tohoto souboru. Text už vydané verze jde přepsat ručně spuštěným workflow „Poznámky k vydání“.
+
+## v0.21.0 – 2026-12-03
+
+### Novinky
+- **Denní a noční motiv displeje.** Vybrané obrazovky mohou ve dne používat světlý motiv (bílé pozadí, tmavý text). Barvy se pro bílé pozadí ztmaví, aby zůstaly čitelné, a loga leteckých společností se kreslí bez černého pozadí. Výchozí je jen Detail letadla; meteoradar a poznámka mají vlastní barvy.
+- Přepínání motivu ve webovém nastavení: vždy tmavý (výchozí), vždy světlý, podle nastaveného času, nebo automaticky podle východu a západu slunce v místě zařízení (počítá se offline z polohy, s volitelným posunem v minutách).
+
+### Vylepšení
+- Stránka Systém ukazuje aktuální motiv displeje a dnešní východ a západ slunce.
+- README a návod (7 jazyků) popisují denní a noční motiv.
+
+### Opravy chyb
+- Dokumentace: stránka Systém se obnovuje každé 3 s (návod a README uváděly 2 s).
+
+## v0.20.0 – 2026-12-03
+
+### Novinky
+- **Podpora ESP32-S3 Super Mini.** Jeden kód, dvě sestavení (`esp32c3`, `esp32s3`); rozdíly desek jsou ve `firmware/board.h`. Na S3 se kreslí celý snímek najednou, SPI displeje běží na 80 MHz, meteoradar má 1 h historie (12 snímků), vlastní přijímač letadel se čte každé 2 s a WiFi vysílá plným výkonem.
+- Vydání má soubory roztříděné podle desky: `esp32-c3-vX.Y.Z.zip` a `esp32-s3-vX.Y.Z.zip` se souborem pro první nahrání přes USB (`firmware-full-ESP32-xx-vX.Y.Z.bin`), návodem `NAHRANI.txt` a složkou pro Arduino IDE.
+- Návod (7 jazyků) má volbu desky a ukazuje zapojení, soubory a nastavení jen pro vybranou desku.
+
+### Vylepšení
+- Soubory pro aktualizaci přes WiFi se jmenují podle desky a verze (`firmware-ota-ESP32-C3-vX.Y.Z.bin`, `firmware-ota-ESP32-S3-vX.Y.Z.bin`). Pro ESP32-C3 se starší verzí se přikládá i kopie `firmware.bin`.
+- Arduino IDE: samostatný balíček pro každou desku s vloženou verzí; při výběru jiné desky překlad skončí srozumitelnou chybou.

@@ -58,7 +58,4 @@
 #define BOARD_ROUTE_CACHE 6
 #define BOARD_FB_PARTS 3            // obraz po třetinách (19 kB), celý snímek by chyběl pro TLS
 #define BOARD_FW_ASSET "firmware-ota-ESP32-C3-"
-// Starší verze (do v0.19.x) hledají firmware.bin – Release ho pro C3 obsahuje i nadále
-// a nová verze ho použije, kdyby soubor s novým názvem chyběl.
-#define BOARD_FW_LEGACY "firmware.bin"
 #endif

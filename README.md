@@ -95,7 +95,7 @@ Nahoře je sekce **Obrazovka**: ukazuje, co je právě na displeji, a tlačítky
 
 ### Jak vydat novou verzi
 
-Změň číslo v souboru **`VERSION`** (např. `0.11.0`) a pushni do `main`. Jde to i v editoru na GitHubu. Číslo musí stoupat. GitHub Actions (`.github/workflows/firmware.yml`) pak vytvoří tag `v0.11.0` a Release se soubory roztříděnými podle desky:
+Do [`CHANGELOG.md`](CHANGELOG.md) a [`CHANGELOG.en.md`](CHANGELOG.en.md) zapiš poznámky k nové verzi (novinky, vylepšení, opravy chyb; z nich se složí text vydání), pak změň číslo v souboru **`VERSION`** (např. `0.11.0`) a pushni do `main`. Jde to i v editoru na GitHubu. Číslo musí stoupat. GitHub Actions (`.github/workflows/firmware.yml`) pak vytvoří tag `v0.11.0` a Release se soubory roztříděnými podle desky:
 
 | Soubor | K čemu |
 |---|---|
@@ -103,12 +103,12 @@ Změň číslo v souboru **`VERSION`** (např. `0.11.0`) a pushni do `main`. Jde
 | `esp32-s3-vX.Y.Z.zip` | ESP32-S3: totéž pro S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
 | `firmware-ota-ESP32-C3-vX.Y.Z.bin` | ESP32-C3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
 | `firmware-ota-ESP32-S3-vX.Y.Z.bin` | ESP32-S3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
-| `firmware.bin` | kopie OTA pro ESP32-C3 se starší verzí (do v0.19.x), které hledají jen tento název. Po první aktualizaci už ho nepotřebují |
 
 Ruční push tagu `vX.Y.Z` funguje taky. Každý push do `main` se automaticky zkusí přeložit. Před překladem běží kontroly, které při chybě vydání zastaví:
 - `tools/check_web_js.py` – syntaxe JavaScriptu webových stránek ve všech 7 jazycích (chybný znak v překladu by rozbil mapu a ovládání),
 - `tools/make_i18n.py --strict` – každý text má překlad do pt / es / vi se stejnými `%s`/`%d` a `firmware/i18n_extra.h` je aktuální,
-- `tools/make_docs.py --strict` – každý odstavec návodu má překlad do všech jazyků a `docs/navod.html` je aktuální.
+- `tools/make_docs.py --strict` – každý odstavec návodu má překlad do všech jazyků a `docs/navod.html` je aktuální,
+- `tools/release_notes.py` – nová verze v `VERSION` má poznámky v `CHANGELOG.md` i `CHANGELOG.en.md`; při vydání z nich složí text GitHub Release.
 
 ## Zapojení
 
@@ -210,6 +210,7 @@ Všechny jsou zdarma a bez registrace.
 | `docs/src/navod.cs.html` | návod – **zdroj** v češtině (upravuje se tady) |
 | `docs/i18n/navod.<jazyk>.json` | překlady návodu (en, de, it, pt, es, vi) po odstavcích, klíčem je český text |
 | `tools/make_docs.py` | sestaví `docs/navod.html` (všechny jazyky + přepínač) a vypíše odstavce bez překladu; `--dump` vypíše české bloky |
+| `CHANGELOG.md`, `CHANGELOG.en.md`, `tools/release_notes.py` | poznámky k vydáním (novinky, vylepšení, opravy chyb), z nichž se skládá text GitHub Release. Text už vydané verze přepíše ručně spuštěný workflow `.github/workflows/release-notes.yml` |
 | `firmware/board.h` | rozdíly desek ESP32-C3 / ESP32-S3 (piny, tlačítko, limity, soubor pro OTA) |
 | `firmware/display.h` | konfigurace displeje |
 | `firmware/fonts_cz.h` | písmo s diakritikou, generuje `tools/make_fonts.py` |

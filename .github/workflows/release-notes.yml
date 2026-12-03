@@ -1,0 +1,31 @@
+name: Poznámky k vydání
+
+# Ručně (Actions -> Poznámky k vydání -> Run workflow): přepíše text už vydaného
+# GitHub Release podle CHANGELOG.md a CHANGELOG.en.md. Hodí se po opravě poznámek
+# nebo pro starší verze, které poznámky ještě neměly. Soubory vydání se nemění.
+on:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Verze oddělené mezerou (např. v0.20.0 v0.21.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Přepsat text vydání
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAGS: ${{ inputs.tags }}
+        run: |
+          for T in $TAGS; do
+            [[ "$T" == v* ]] || T="v$T"
+            python3 tools/release_notes.py "$T" > notes.md
+            gh release edit "$T" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
+            echo "$T: text vydání aktualizován"
+          done
