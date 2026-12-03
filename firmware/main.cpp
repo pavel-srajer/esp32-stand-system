@@ -925,7 +925,132 @@ static LGFX_Sprite spr(&tft);
 
 static const int CX = 120, CY = 120;
 
-static uint16_t rgb(uint8_t r, uint8_t g, uint8_t b) { return lgfx::color565(r, g, b); }
+// ---------------- Denní (světlý) / noční (tmavý) motiv ----------------
+// Obrazovky se kreslí barvami pro černé pozadí. Ve světlém motivu se každá barva z rgb()
+// přepočítá pro bílé pozadí: šedé odstíny se obrátí (bílý text -> černý, tmavá mřížka ->
+// světle šedá), barevné si nechají odstín, jen se ztmaví natolik, aby byly na bílé čitelné.
+static bool gLight = false;  // právě se kreslí obrazovka ve světlém motivu
+
+static uint16_t rgbRaw(uint8_t r, uint8_t g, uint8_t b) { return lgfx::color565(r, g, b); }
+
+static uint16_t lightColor(uint8_t r8, uint8_t g8, uint8_t b8) {
+  float c[3] = {r8 / 255.0f, g8 / 255.0f, b8 / 255.0f};
+  float mx = max(c[0], max(c[1], c[2])), mn = min(c[0], min(c[1], c[2]));
+  float L = (mx + mn) / 2, d = mx - mn;
+  float S = d <= 0.001f ? 0 : d / (1 - fabsf(2 * L - 1) + 1e-6f);  // sytost (HSL)
+  if (S > 1) S = 1;
+  float s[3] = {c[0], c[1], c[2]};
+  if (s[0] >= s[1] && s[1] > s[2]) s[1] = s[2] + (s[1] - s[2]) * 0.7f;  // žlutá -> zlatá, ne olivová
+  float m = (s[0] + s[1] + s[2]) / 3;
+  for (float& x : s) x = constrain(m + (x - m) * 1.5f, 0.0f, 1.0f);  // sytější (ztmavené barvy jinak šednou)
+  // jas (přibližně, gama 2): barvy se ztmaví na nejvýš Y = 0,18 (kontrast s bílou ~4:1)
+  float Y = 0.2126f * s[0] * s[0] + 0.7152f * s[1] * s[1] + 0.0722f * s[2] * s[2];
+  float k = Y > 0.18f ? sqrtf(0.18f / Y) : 1.0f;
+  uint8_t o[3];
+  for (int i = 0; i < 3; i++) {
+    float v = S * (s[i] * k) + (1 - S) * (1 - c[i]);
+    o[i] = (uint8_t)constrain(lroundf(v * 255), 0L, 255L);
+  }
+  return lgfx::color565(o[0], o[1], o[2]);
+}
+
+static uint16_t rgb(uint8_t r, uint8_t g, uint8_t b) { return gLight ? lightColor(r, g, b) : rgbRaw(r, g, b); }
+static uint16_t bgColor() { return gLight ? rgbRaw(255, 255, 255) : rgbRaw(0, 0, 0); }
+
+// Východ a západ slunce (rovnice NOAA, přesnost ~1 min) pro den, ve kterém je čas t (UTC).
+// Vrací false při polárním dni / noci (polarDay říká, který to je).
+static bool sunTimes(time_t t, float lat, float lon, time_t& rise, time_t& set, bool& polarDay) {
+  struct tm u;
+  gmtime_r(&t, &u);
+  float g = 2 * PI / 365.0f * u.tm_yday;  // zlomek roku (poledne)
+  float eq = 229.18f * (0.000075f + 0.001868f * cosf(g) - 0.032077f * sinf(g) - 0.014615f * cosf(2 * g) -
+                        0.040849f * sinf(2 * g));
+  float decl = 0.006918f - 0.399912f * cosf(g) + 0.070257f * sinf(g) - 0.006758f * cosf(2 * g) +
+               0.000907f * sinf(2 * g) - 0.002697f * cosf(3 * g) + 0.00148f * sinf(3 * g);
+  float la = lat * DEG_TO_RAD;
+  float cosH = cosf(90.833f * DEG_TO_RAD) / (cosf(la) * cosf(decl)) - tanf(la) * tanf(decl);
+  if (cosH > 1 || cosH < -1) {
+    polarDay = cosH < -1;
+    return false;
+  }
+  float H = acosf(cosH) * RAD_TO_DEG;
+  time_t day0 = t - (t % 86400);  // půlnoc UTC
+  rise = day0 + (time_t)lroundf((720 - 4 * (lon + H) - eq) * 60);
+  set = day0 + (time_t)lroundf((720 - 4 * (lon - H) - eq) * 60);
+  return true;
+}
+
+// Je teď "den" (světlý motiv)? Do info zapíše popis pro stránku Systém.
+static bool themeDay(char* info = nullptr, size_t n = 0) {
+  auto hhmm = [](time_t t, char* b, size_t m) {
+    struct tm lt;
+    localtime_r(&t, &lt);
+    snprintf(b, m, "%02d:%02d", lt.tm_hour, lt.tm_min);
+  };
+  const char* dayW = tr("světlý", "light", "hell", "chiaro");
+  const char* nightW = tr("tmavý", "dark", "dunkel", "scuro");
+  bool day = false;
+  char extra[64] = "";
+  switch (gCfg.themeMode) {
+    case 1:
+      day = true;
+      strlcpy(extra, tr("vždy", "always", "immer", "sempre"), sizeof extra);
+      break;
+    case 2:
+    case 3: {
+      if (!timeValid()) {
+        strlcpy(extra, tr("čekám na čas (NTP)", "waiting for time (NTP)", "warte auf Zeit (NTP)", "attesa ora (NTP)"), sizeof extra);
+        break;
+      }
+      time_t now = time(nullptr);
+      if (gCfg.themeMode == 2) {
+        struct tm lt;
+        localtime_r(&now, &lt);
+        int m = lt.tm_hour * 60 + lt.tm_min, a = gCfg.themeLight, b = gCfg.themeDark;
+        day = a <= b ? (m >= a && m < b) : (m >= a || m < b);
+        snprintf(extra, sizeof extra, "%s %02d:%02d–%02d:%02d", tr("podle času", "by time", "nach Zeit", "per orario"), a / 60,
+                 a % 60, b / 60, b % 60);
+      } else {
+        time_t rise, set;
+        bool polarDay = false;
+        // místní poledne je pro Evropu ve stejný den UTC; den se bere podle středu dne v místě
+        if (sunTimes(now + (time_t)(gCfg.lon * 240), gCfg.lat, gCfg.lon, rise, set, polarDay)) {
+          rise += gCfg.themeSunOfs * 60;
+          set -= gCfg.themeSunOfs * 60;
+          day = now >= rise && now < set;
+          char r[8], s2[8];
+          hhmm(rise, r, sizeof r);
+          hhmm(set, s2, sizeof s2);
+          snprintf(extra, sizeof extra, "%s ☀ %s – %s", tr("podle slunce", "by sun", "nach Sonne", "per sole"), r, s2);
+        } else {
+          day = polarDay;
+          strlcpy(extra, polarDay ? tr("polární den", "polar day", "Polartag", "giorno polare")
+                                  : tr("polární noc", "polar night", "Polarnacht", "notte polare"),
+                  sizeof extra);
+        }
+      }
+      break;
+    }
+    default:
+      strlcpy(extra, tr("vždy", "always", "immer", "sempre"), sizeof extra);
+  }
+  if (info) snprintf(info, n, "%s (%s)", day ? dayW : nightW, extra);
+  return day;
+}
+
+// světlý motiv pro obrazovku s (meteoradar a poznámka mají vlastní barvy)
+static bool themeLightFor(int s) {
+  if (s == SCR_RAIN || s == SCR_NOTE || !(gCfg.themeScreens & (1 << s))) return false;
+  static uint32_t at = 0;
+  static bool day = false;
+  static int mode = -1;
+  if (mode != gCfg.themeMode || millis() - at > 10000) {  // stačí jednou za 10 s
+    at = millis();
+    mode = gCfg.themeMode;
+    day = themeDay();
+  }
+  return day;
+}
 
 static uint16_t altColor(int32_t alt) {
   if (alt == ALT_GROUND) return rgb(140, 140, 140);
@@ -1276,14 +1401,19 @@ static void drawDetail(const PlaneData& pd) {
         bool on = (millis() / 400) % 2 || !alertActive();
         spr.setFont(&fontCZ_16);
         int tw = spr.textWidth(alertText(pl.alert, pl.squawk)) + 12;
-        uint16_t bg = (pl.alert & ALERT_EMERG) ? rgb(200, 0, 0) : (pl.alert & ALERT_MIL) ? rgb(120, 120, 0) : rgb(0, 90, 160);
+        // štítek: stejné barvy v obou motivech (bílý text na barevném podkladu)
+        uint16_t bg = (pl.alert & ALERT_EMERG) ? rgbRaw(200, 0, 0) : (pl.alert & ALERT_MIL) ? rgbRaw(120, 120, 0) : rgbRaw(0, 90, 160);
         if (on) spr.fillRoundRect(CX - tw / 2, cy - 9, tw, 18, 5, bg);
-        spr.setTextColor(rgb(255, 255, 255));
+        spr.setTextColor(on ? rgbRaw(255, 255, 255) : rgb(255, 255, 255));
         spr.drawString(alertText(pl.alert, pl.squawk), CX, cy);
         break;
       }
       case I_LOGO:
-        spr.pushImage(CX - LOGO_SIZE / 2, y + 2, LOGO_SIZE, LOGO_SIZE, (const lgfx::rgb332_t*)logoPx);
+        // logo je složené na černé pozadí; ve světlém motivu se černá kreslí jako průhledná
+        if (gLight)
+          spr.pushImage(CX - LOGO_SIZE / 2, y + 2, LOGO_SIZE, LOGO_SIZE, (const lgfx::rgb332_t*)logoPx, (uint32_t)0);
+        else
+          spr.pushImage(CX - LOGO_SIZE / 2, y + 2, LOGO_SIZE, LOGO_SIZE, (const lgfx::rgb332_t*)logoPx);
         break;
       case I_CALL:
         spr.setFont(&fonts::FreeSansBold18pt7b);
@@ -1636,7 +1766,7 @@ static void drawWxIcon(int x, int y, int code, bool day, int s) {
       }
     } else {
       spr.fillCircle(ox, oy, r, MOON);
-      spr.fillCircle(ox + r / 2, oy - r / 3, r, TFT_BLACK);
+      spr.fillCircle(ox + r / 2, oy - r / 3, r, bgColor());
     }
     if (code) drawCloud(x + s / 8, y + s / 8, s * 3 / 4, CL);
     return;
@@ -1785,7 +1915,7 @@ static void drawRain(const Forecast& fc, uint32_t now) {
   struct tm lt;
   localtime_r(&ft, &lt);
   int ago = timeValid() ? (int)((time(nullptr) - ft) / 60) : -1;
-  spr.fillRoundRect(CX - 52, 14, 104, 30, 6, TFT_BLACK);
+  spr.fillRoundRect(CX - 52, 14, 104, 30, 6, bgColor());
   spr.setFont(&fontCZ_16);
   spr.setTextDatum(textdatum_t::middle_center);
   spr.setTextColor(idx == n - 1 ? rgb(255, 255, 255) : rgb(170, 170, 170));
@@ -1808,7 +1938,7 @@ static void drawRain(const Forecast& fc, uint32_t now) {
   int w = max(spr.textWidth(l1), spr.textWidth(l2)) + 14;
   int h = l2[0] ? 34 : 20;
   if (l1[0]) {
-    spr.fillRoundRect(CX - w / 2, 214 - h, w, h, 6, TFT_BLACK);
+    spr.fillRoundRect(CX - w / 2, 214 - h, w, h, 6, bgColor());
     spr.setTextColor(ri.valid && ri.maxLevel >= 4 && (ri.here || ri.arriveMin > 0) ? rgb(255, 80, 60)
                      : wet ? rgb(255, 190, 60) : rgb(120, 220, 140));
     spr.drawString(l1, CX, 214 - h + 10);
@@ -2172,7 +2302,7 @@ static void renderFrame(F draw) {
   if (!gFb) return;
   for (int half = 0; half < PARTS; half++) {
     beginHalf(half);
-    spr.fillScreen(TFT_BLACK);
+    spr.fillScreen(bgColor());
     draw();
     pushHalf(half);
   }
@@ -2410,6 +2540,11 @@ void appStatusJson(JsonObject o) {
   }
   o["bright"] = gCurPct;
   o["period"] = brightnessPeriod();
+  {
+    char ti[96];
+    themeDay(ti, sizeof ti);
+    o["theme"] = ti;
+  }
   o["backlight"] = gPwm ? String("PWM GPIO ") + gCfg.blPin
                         : String(tr("softwarové stmívání obrazu", "software dimming", "Software-Dimmung", "attenuazione software"));
   o["stack_net"] = gNetTask ? uxTaskGetStackHighWaterMark(gNetTask) : 0;
@@ -2936,6 +3071,7 @@ void loop() {
     checkAlerts(pd);
     forecastGet(fc);
   }
+  gLight = !gPortalMode && gOta.state != OTA_DOWNLOADING && themeLightFor(gScreen);
   renderFrame([&] {
     if (gPortalMode) {
       drawPortal();
@@ -2957,6 +3093,7 @@ void loop() {
       drawHoldIndicator();
     }
   });
+  gLight = false;
   // po pomalém snímku nechat aspoň 40 ms na tlačítko, web a síťovou úlohu
   {
     uint32_t done = millis();

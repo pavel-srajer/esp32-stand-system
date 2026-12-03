@@ -33,6 +33,7 @@ Ovládá se jedním tlačítkem **BOOT** připájeným na desce (GPIO 9 u C3, GP
 - Po zapnutí se na 3 s ukáže **úvodní obrazovka** s verzí firmwaru. WiFi se mezitím už připojuje.
 - Barvy letadel podle výšky: zelená < 900 m, žlutá < 3 km, oranžová < 6 km, růžová < 9 km, modrá výš, šedá = na zemi.
 - **Červená tečka** nahoře znamená, že není připojená WiFi.
+- **Denní a noční motiv** (nastavuje se na webu): ve dne mohou vybrané obrazovky, např. Detail letadla, přejít na bílé pozadí s tmavým textem. Barvy se ztmaví, aby byly na bílé čitelné, a loga společností se kreslí bez černého pozadí. Přepíná se ručně, podle času nebo podle východu a západu slunce.
 - **Upozornění na zajímavá letadla** (zapíná se na webu): nouzový squawk 7500/7600/7700, vojenská letadla nebo letadla z tvého seznamu. Na radaru blikají červeně, displej se přepne na jejich detail s červeným štítkem (např. „7700 NOUZE“) a blikajícím okrajem. Krátký stisk upozornění potvrdí.
 
 ## První nastavení (hotspot)
@@ -64,6 +65,7 @@ Když se zařízení po zapnutí třikrát nepřipojí k uložené WiFi (asi 1 m
 | **Přihlášení do webového rozhraní** | uživatel a heslo (HTTP Basic). Prázdné heslo = bez přihlášení. U jména nezáleží na velikosti písmen, heslo může mít diakritiku. Pole prohlížeč sám nevyplňuje. V hotspotu (BOOT 5 s) se přihlášení nevyžaduje, takže zapomenuté heslo jde zrušit zaškrtnutím „Zrušit heslo“ |
 | **Meteostanice ČHMI** | stanice pro obrazovku Měření (14 hlavních, nebo vlastní WSI kód) |
 | **Jas displeje** | den / večer / noc se začátkem a jasem v %, pin podsvícení. V noci pod 30 % první stisk tlačítka rozsvítí displej na 30 s |
+| **Denní / noční motiv** | světlý motiv (bílé pozadí, tmavý text) ve dne, tmavý v noci. Přepínání: vždy tmavý (výchozí) / vždy světlý / podle času (světlý od, tmavý od) / automaticky podle východu a západu slunce v místě zařízení (počítá se offline z polohy, volitelný posun v minutách). Zaškrtnutím se vybere, které obrazovky světlý motiv používají (výchozí jen Detail letadla; meteoradar a poznámka mají vlastní barvy) |
 | **Čas (NTP)** | hlavní a záložní NTP server (výchozí `pool.ntp.org`, `time.google.com`) |
 | **Firmware** | verze, automatické aktualizace, tlačítko „Zkontrolovat a nainstalovat“ |
 
@@ -73,10 +75,10 @@ Tlačítko **Uložit a restartovat** uloží nastavení a restartuje zařízení
 - **Modul s pinem BL/BLK:** připoj ho na volný GPIO (u C3 5, 6, 7, 20 nebo 21, u S3 5–9 nebo 11–13) a vyber ho v nastavení. Jas se pak řídí PWM podsvícením.
 - **Modul bez pinu BL** (většina 7pinových): podsvícení svítí stále a ztmavuje se jen obraz. Černé pozadí proto dál slabě prosvítá.
 
-**Systémové informace** (`http://<IP zařízení>/system`) se obnovují každé 2 s. Ukazují:
+**Systémové informace** (`http://<IP zařízení>/system`) se obnovují každé 3 s. Ukazují:
 - teplotu čipu, vytížení CPU, RAM (volno, minimum, největší blok) a flash,
 - WiFi (signál, kanál, IP), dobu běhu a důvod posledního restartu,
-- stav všech zdrojů dat (ADS-B, předpověď, meteoradar, loga, trasy, cena elektřiny), nejlevnější okna, zajímavá letadla v dosahu, NTP a aktualizací,
+- stav všech zdrojů dat (ADS-B, předpověď, meteoradar, loga, trasy, cena elektřiny), nejlevnější okna, zajímavá letadla v dosahu, NTP a aktualizací, aktuální motiv displeje (světlý / tmavý, dnešní východ a západ slunce),
 - **vlastní přijímač ADS-B** (když se čte): letadla s polohou / celkem, nejvzdálenější letadlo teď, rekord dosahu dnes, zprávy za sekundu a průměrný signál (dBFS),
 - **zálohu nastavení**: „Stáhnout zálohu“ uloží vše do souboru JSON (volitelně i s hesly WiFi a webu), „Obnovit ze souboru“ ho nahraje zpět (i do jiného zařízení) a zařízení se restartuje. API: `GET /api/config[?secrets=1]`, `POST /api/config`.
 

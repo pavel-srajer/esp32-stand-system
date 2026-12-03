@@ -35,6 +35,7 @@ Everything is controlled with one **BOOT** button soldered on the board (GPIO 9 
 - After power-on a **splash screen** with the firmware version is shown for 3 s. WiFi is already connecting meanwhile.
 - Aircraft colours by altitude: green < 900 m, yellow < 3 km, orange < 6 km, pink < 9 km, blue higher, grey = on the ground.
 - A **red dot** at the top means WiFi is not connected.
+- **Day and night theme** (set on the web): during the day, selected screens such as Aircraft detail can switch to a white background with dark text. Colours are darkened to stay readable on white and airline logos are drawn without a black background. Switching is manual, by time, or by sunrise and sunset.
 - **Alerts for interesting aircraft** (enabled on the web): emergency squawk 7500/7600/7700, military aircraft or aircraft from your list. They blink red on the radar, and the display switches to their detail with a red label (e.g. “7700 EMERGENCY”) and a blinking edge. A short press acknowledges the alert.
 
 ## First setup (hotspot)
@@ -66,6 +67,7 @@ If the device fails to connect to the saved WiFi three times after power-on (abo
 | **Web interface login** | user and password (HTTP Basic). Empty password = no login. The user name is not case-sensitive, the password may contain accents. The browser does not autofill the fields. The hotspot (BOOT 5 s) never asks for a login, so a forgotten password can be removed with “Remove password” |
 | **ČHMI weather station** | station for the Measurements screen (14 main ones, or your own WSI code) |
 | **Display brightness** | day / evening / night with start time and brightness in %, backlight pin. At night below 30 % the first button press lights the display up for 30 s |
+| **Day / night theme** | light theme (white background, dark text) during the day, dark at night. Switching: always dark (default) / always light / by set times (light from, dark from) / automatically by sunrise and sunset at the device location (calculated offline from the location, optional offset in minutes). Tick which screens use the light theme (default only Aircraft detail; weather radar and note have their own colours) |
 | **Time (NTP)** | primary and backup NTP server (default `pool.ntp.org`, `time.google.com`) |
 | **Firmware** | version, automatic updates, “Check and install” button |
 
@@ -75,10 +77,10 @@ If the device fails to connect to the saved WiFi three times after power-on (abo
 - **Module with a BL/BLK pin:** connect it to a free GPIO (on the C3 5, 6, 7, 20 or 21, on the S3 5–9 or 11–13) and select it in the settings. Brightness is then controlled by PWM on the backlight.
 - **Module without a BL pin** (most 7-pin ones): the backlight is always on and only the image is dimmed. A black background therefore still glows slightly.
 
-**System information** (`http://<device IP>/system`) refreshes every 2 s. It shows:
+**System information** (`http://<device IP>/system`) refreshes every 3 s. It shows:
 - chip temperature, CPU load, RAM (free, minimum, largest block) and flash,
 - WiFi (signal, channel, IP), uptime and the reason for the last restart,
-- the status of all data sources (ADS-B, forecast, weather radar, logos, routes, electricity price), cheapest windows, interesting aircraft in range, NTP and updates,
+- the status of all data sources (ADS-B, forecast, weather radar, logos, routes, electricity price), cheapest windows, interesting aircraft in range, NTP and updates, the current display theme (light / dark, today’s sunrise and sunset),
 - **own ADS-B receiver** (when it is used): aircraft with position / total, the farthest aircraft right now, today’s range record, messages per second and average signal (dBFS),
 - **settings backup**: “Download backup” saves everything to a JSON file (optionally with WiFi and web passwords), “Restore from file” uploads it again (also to another device) and the device restarts. API: `GET /api/config[?secrets=1]`, `POST /api/config`.
 

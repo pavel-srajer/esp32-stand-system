@@ -71,6 +71,11 @@ void settingsLoad() {
   gCfg.alertMask = prefs.getInt("almask", d.alertMask);
   gCfg.watchList = prefs.getString("watch", "");
   gCfg.alertSec = prefs.getInt("alsec", d.alertSec);
+  gCfg.themeMode = prefs.getInt("thmode", d.themeMode);
+  gCfg.themeScreens = prefs.getInt("thscr", d.themeScreens);
+  gCfg.themeLight = prefs.getInt("thlight", d.themeLight);
+  gCfg.themeDark = prefs.getInt("thdark", d.themeDark);
+  gCfg.themeSunOfs = prefs.getInt("thsun", d.themeSunOfs);
   prefs.end();
 }
 
@@ -132,6 +137,11 @@ void settingsSave() {
   prefs.putInt("almask", gCfg.alertMask);
   prefs.putString("watch", gCfg.watchList);
   prefs.putInt("alsec", gCfg.alertSec);
+  prefs.putInt("thmode", gCfg.themeMode);
+  prefs.putInt("thscr", gCfg.themeScreens);
+  prefs.putInt("thlight", gCfg.themeLight);
+  prefs.putInt("thdark", gCfg.themeDark);
+  prefs.putInt("thsun", gCfg.themeSunOfs);
   prefs.end();
 }
 
@@ -208,7 +218,8 @@ String settingsTakeOtaUrl() {
   X(detailMask, detailMask) X(detailCycle, detailCycle) X(speedUnit, speedUnit) X(routeFmt, routeFmt)          \
   X(priceFee, priceFee) X(priceVat, priceVat) X(adsbUrl, adsbUrl) X(planeSrc, planeSrc) X(priceSrc, priceSrc)  \
   X(rbMode, rbMode) X(rbHour, rbHour) X(rbMinKB, rbMinKB) X(webUser, webUser) X(alertMask, alertMask)          \
-  X(watchList, watchList) X(alertSec, alertSec)
+  X(watchList, watchList) X(alertSec, alertSec) X(themeMode, themeMode) X(themeScreens, themeScreens)          \
+  X(themeLight, themeLight) X(themeDark, themeDark) X(themeSunOfs, themeSunOfs)
 
 template <typename T>
 static void getField(JsonObjectConst o, const char* k, T& v) {

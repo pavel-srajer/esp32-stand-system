@@ -279,7 +279,7 @@ function load(){if(busy)return;busy=true;clearTimeout(tmr);
   ['{{forecast}} Open-Meteo',age(a.fc_age)+(a.fc_age>=0?' · {{alerts}}: '+a.fc_alerts:'')+(a.fc_err?' · {{error}}: '+esc(a.fc_err):'')],
   ['{{rainradar}}',a.rain_frames+' {{frames}}, '+age(a.rain_age)+(a.rain_err?' · '+esc(a.rain_err):'')],['{{radarhere}}',esc(a.rain_info||'–')],['{{logos}}',esc(a.logo||'–')],['{{route}}',esc(a.route||'–')],['{{price}}',(a.price_src?esc(a.price_src)+' · ':'')+age(a.price_age)+(a.price_age>=0?' · {{tomorrow}}: '+(a.price_tom?'✔':'–'):'')+(a.price_err?' · '+esc(a.price_err):'')],['{{station}}',esc(a.station)],
   ['{{pwin}}',a.price_win&&a.price_win.length?a.price_win.map(esc).join('<br>'):'–'],['{{alerts_now}}',a.alerts_now?esc(a.alerts_now):'–'],
-  ['{{bright}}',a.bright+' % ('+esc(a.period)+'), '+esc(a.backlight)],['{{time}}',esc(a.ntp)],['{{update}}',esc(a.ota)],['{{stack}}',a.stack_net+' B (net), '+a.stack_loop+' B (UI)']]);
+  ['{{bright}}',a.bright+' % ('+esc(a.period)+'), '+esc(a.backlight)],['{{theme}}',esc(a.theme||'–')],['{{time}}',esc(a.ntp)],['{{update}}',esc(a.ota)],['{{stack}}',a.stack_net+' B (net), '+a.stack_loop+' B (UI)']]);
  var x=a.rx;g('rxs').className=x?'':'hide';
  if(x)rows('rx',[['{{rx_planes}}',x.pos+' / '+x.total],['{{rx_max}}',x.max+' km'+(x.max_cs?' ('+esc(x.max_cs)+')':'')],
   ['{{rx_today}}',x.max_today+' km'+(x.max_today_cs?' ('+esc(x.max_today_cs)+')':'')],['{{rx_rate}}',x.rate!=null?x.rate+' /s':'–'],
@@ -391,6 +391,7 @@ static const Tok TOKS[] = {
     {"tomorrow", {"zítra", "tomorrow", "morgen", "domani"}},
     {"station", {"Stanice", "Station", "Station", "Stazione"}},
     {"bright", {"Jas displeje", "Display brightness", "Displayhelligkeit", "Luminosità display"}},
+    {"theme", {"Motiv displeje", "Display theme", "Display-Design", "Tema display"}},
     {"time", {"Čas (NTP)", "Time (NTP)", "Zeit (NTP)", "Ora (NTP)"}},
     {"update", {"Aktualizace", "Update", "Update", "Aggiornamento"}},
     {"stack", {"Volný zásobník", "Free stack", "Freier Stack", "Stack libero"}},
@@ -1164,6 +1165,70 @@ static void handleRoot() {
           "Spostando il cursore la luminosità si vede sul display. 0 % = spento. Se di notte è sotto il 30 %, la prima pressione del tasto lo accende per 30 s.");
   h += F("</small></fieldset>");
 
+  // --- Denní / noční motiv ---
+  {
+    h += F("<fieldset><legend>");
+    h += tr("Denní / noční motiv", "Day / night theme", "Tag-/Nachtdesign", "Tema giorno / notte");
+    h += F("</legend><small>");
+    h += tr("Ve dne mohou vybrané obrazovky používat světlý motiv (bílé pozadí, tmavý text), v noci zůstává tmavý.",
+            "During the day, selected screens can use a light theme (white background, dark text); at night they stay dark.",
+            "Tagsüber können ausgewählte Bildschirme ein helles Design nutzen (weißer Hintergrund, dunkler Text), nachts bleiben sie dunkel.",
+            "Di giorno le schermate scelte possono usare un tema chiaro (sfondo bianco, testo scuro); di notte restano scure.");
+    h += F("</small><label>");
+    h += tr("Přepínání", "Switching", "Umschaltung", "Commutazione");
+    h += F("</label><select name='thmode' id='thmode' onchange='thm()'>");
+    const char* TM[] = {tr("vždy tmavý (noční)", "always dark (night)", "immer dunkel (Nacht)", "sempre scuro (notte)"),
+                        tr("vždy světlý (denní)", "always light (day)", "immer hell (Tag)", "sempre chiaro (giorno)"),
+                        tr("podle nastaveného času", "by set times", "nach eingestellter Zeit", "secondo orari impostati"),
+                        tr("automaticky podle východu a západu slunce", "automatically by sunrise and sunset",
+                           "automatisch nach Sonnenauf- und -untergang", "automatico con alba e tramonto")};
+    for (int i = 0; i < 4; i++) {
+      h += F("<option value='");
+      h += i;
+      h += gCfg.themeMode == i ? F("' selected>") : F("'>");
+      h += TM[i];
+      h += F("</option>");
+    }
+    h += F("</select>");
+    char tl[8], td[8];
+    snprintf(tl, sizeof tl, "%02d:%02d", gCfg.themeLight / 60, gCfg.themeLight % 60);
+    snprintf(td, sizeof td, "%02d:%02d", gCfg.themeDark / 60, gCfg.themeDark % 60);
+    h += F("<div class='row' id='thtime'><div><label>");
+    h += tr("Světlý od", "Light from", "Hell ab", "Chiaro dalle");
+    h += F("</label><input type='time' name='thlight' value='");
+    h += tl;
+    h += F("'></div><div><label>");
+    h += tr("Tmavý od", "Dark from", "Dunkel ab", "Scuro dalle");
+    h += F("</label><input type='time' name='thdark' value='");
+    h += td;
+    h += F("'></div></div><div id='thsun'><label>");
+    h += tr("Posun (min)", "Offset (min)", "Versatz (min)", "Scostamento (min)");
+    h += F("</label><input name='thsun' inputmode='numeric' value='");
+    h += gCfg.themeSunOfs;
+    h += F("'><small>");
+    h += tr("Počítá se z polohy zařízení (zeměpisná šířka a délka výše), bez internetu. Kladný posun = světlý motiv až po východu a tmavý už před západem slunce (o daný počet minut), záporný naopak.",
+            "Calculated from the device location (latitude and longitude above), offline. A positive offset switches to light after sunrise and to dark before sunset (by that many minutes); negative the other way.",
+            "Berechnet aus dem Gerätestandort (Breite und Länge oben), ohne Internet. Positiver Versatz = hell erst nach Sonnenaufgang und dunkel schon vor Sonnenuntergang (um so viele Minuten), negativ umgekehrt.",
+            "Calcolato dalla posizione del dispositivo (latitudine e longitudine sopra), offline. Uno scostamento positivo passa al chiaro dopo l’alba e allo scuro prima del tramonto (di tanti minuti), negativo al contrario.");
+    h += F("</small></div><label>");
+    h += tr("Světlý motiv ve dne na obrazovkách", "Light theme during the day on screens", "Helles Design tagsüber auf Bildschirmen",
+            "Tema chiaro di giorno sulle schermate");
+    h += F("</label>");
+    for (int i = 0; i < screenCount(); i++) {
+      if (i == 3 || i == 7) continue;  // meteoradar a poznámka mají vlastní barvy
+      h += F("<label style='display:flex;gap:8px;align-items:center'><input type='checkbox' style='width:auto' name='ths");
+      h += i;
+      h += "'";
+      if (gCfg.themeScreens & (1 << i)) h += F(" checked");
+      h += "> ";
+      h += screenName(i);
+      h += F("</label>");
+    }
+    h += F("<script>function thm(){var m=document.getElementById('thmode').value;"
+           "document.getElementById('thtime').style.display=m==2?'':'none';"
+           "document.getElementById('thsun').style.display=m==3?'':'none'}thm()</script></fieldset>");
+  }
+
   // --- Čas ---
   h += F("<fieldset><legend>");
   h += tr("Čas (NTP)", "Time (NTP)", "Zeit (NTP)", "Ora (NTP)");
@@ -1472,6 +1537,16 @@ static void handleSave() {
   gCfg.bDay = pc(server.arg("bday"), gCfg.bDay);
   gCfg.bEve = pc(server.arg("beve"), gCfg.bEve);
   gCfg.bNight = pc(server.arg("bnight"), gCfg.bNight);
+  if (server.hasArg("thmode")) {
+    gCfg.themeMode = constrain(server.arg("thmode").toInt(), 0, 3);
+    gCfg.themeLight = hm(server.arg("thlight"), gCfg.themeLight);
+    gCfg.themeDark = hm(server.arg("thdark"), gCfg.themeDark);
+    gCfg.themeSunOfs = constrain(server.arg("thsun").toInt(), -180, 180);
+    int m = 0;
+    for (int i = 0; i < screenCount(); i++)
+      if (server.hasArg("ths" + String(i))) m |= 1 << i;
+    gCfg.themeScreens = m;
+  }
   settingsSave();
   Serial.printf("[Portal] uloženo: SSID=%s, %.5f %.5f, %s\n", gCfg.ssid.c_str(), gCfg.lat, gCfg.lon,
                 gCfg.wsi.c_str());
