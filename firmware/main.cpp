@@ -2794,9 +2794,6 @@ void setup() {
   Serial.begin(115200);
   pinMode(PIN_BUTTON, INPUT_PULLUP);
   attachInterrupt(digitalPinToInterrupt(PIN_BUTTON), buttonIsr, CHANGE);
-  // Pojistka: když se hlavní smyčka (displej, tlačítko, web) zasekne na víc než 5 s,
-  // watchdog zařízení restartuje (na stránce Systém je pak důvod "watchdog").
-  enableLoopWDT();
   Serial.printf("\nesp32-stand-system %s\n", FW_VERSION);
 
   tft.init();
@@ -2844,6 +2841,11 @@ void setup() {
   webBegin(false);  // nastavení i v domácí síti na IP zařízení (obsluhuje ho síťová úloha)
   xTaskCreate(netTask, "net", 16384, nullptr, 1, &gNetTask);
   if (!gOtaBootMode) showSplash(3000);  // WiFi se mezitím už připojuje
+  // Pojistka: když se hlavní smyčka (displej, tlačítko) zasekne na víc než 5 s, watchdog
+  // zařízení restartuje (na stránce Systém je pak důvod "watchdog"). Zapíná se až tady
+  // a jen v normálním provozu: start (úvodní obrazovka, hledání WiFi sítí pro hotspot)
+  // trvá déle než 5 s a v hotspotu se pomalé věci (hledání sítí) dějí záměrně.
+  enableLoopWDT();
 }
 
 // Nové zajímavé letadlo v dosahu -> přepnout na jeho detail a blikat.
