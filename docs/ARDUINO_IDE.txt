@@ -27,8 +27,8 @@ S3|     PSRAM:            QSPI PSRAM
      PNGdec       1.1.7   (bitbank2/PNGdec)
 
 4) Nahraj (Upload). Pokud se deska nepřipojí: podrž BOOT, stiskni RESET, pusť BOOT.
-C3|   Automatické aktualizace si stahují z Release soubor firmware.bin.
-S3|   Automatické aktualizace si stahují z Release soubor firmware-s3.bin.
+   Automatické aktualizace si stahují z Release soubor
+   firmware-ota-@NAME@-vX.Y.Z.bin.
 
 Soubor fw_version.h obsahuje číslo verze tohoto vydání. Díky němu zařízení
 správně pozná novější verze na GitHubu a aktualizuje se samo (OTA).

@@ -61,14 +61,24 @@ void otaCheck(bool install) {
   const char* tag = doc["tag_name"] | "";
   strlcpy(gOta.latest, tag, sizeof gOta.latest);
   String url;
-  for (JsonObject a : doc["assets"].as<JsonArray>())
-    if (!strcmp(a["name"] | "", BOARD_FW_ASSET)) url = (const char*)(a["browser_download_url"] | "");
+  // soubor pro OTA: firmware-ota-<deska>-<verze>.bin, např. firmware-ota-ESP32-S3-v0.20.0.bin
+  char want[64];
+  snprintf(want, sizeof want, "%s%s.bin", BOARD_FW_ASSET, tag);
+  String legacy;
+  for (JsonObject a : doc["assets"].as<JsonArray>()) {
+    const char* n = a["name"] | "";
+    if (!strcmp(n, want)) url = (const char*)(a["browser_download_url"] | "");
+#ifdef BOARD_FW_LEGACY
+    else if (!strcmp(n, BOARD_FW_LEGACY)) legacy = (const char*)(a["browser_download_url"] | "");
+#endif
+  }
+  if (!url.length()) url = legacy;
 
   long cur = parseVer(FW_VERSION), latest = parseVer(tag);
   Serial.printf("[OTA] běží %s, na GitHubu %s\n", FW_VERSION, tag);
   if (latest < 0 || !url.length()) {
     gOta.state = OTA_FAILED;
-    strlcpy(gOta.msg, latest < 0 ? "žádný release" : "release bez " BOARD_FW_ASSET, sizeof gOta.msg);
+    strlcpy(gOta.msg, latest < 0 ? "žádný release" : "release bez " BOARD_FW_ASSET "….bin", sizeof gOta.msg);
     return;
   }
   if (cur >= 0 && latest <= cur) {
