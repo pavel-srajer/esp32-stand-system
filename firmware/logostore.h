@@ -6,14 +6,24 @@
 // do dílků po 512 B – vejde se ~120 log. Když dojde místo, smaže se nejstarší
 // sektor (pár log) a ta se případně stáhnou znovu.
 //
-// Volat jen ze síťové úlohy (stahování log i web běží tam).
+// Zápis jen ze síťové úlohy; hledání a čtení (Locate/Read) smí i displej –
+// rejstřík v RAM hlídá zámek.
 
 struct LogoRec {
   bool found;        // false = logo na serveru neexistuje (404)
+  uint32_t crc;      // CRC32 dat (kontrola po přečtení)
   uint32_t gen;      // generace sbírky, ve které bylo logo ověřené
   char etag[68];     // značka verze ze serveru (If-None-Match)
   uint16_t len;      // délka RLE dat
 };
+
+// Připraví úložiště a rejstřík (volat jednou při startu, před spuštěním úloh).
+void logoStoreInit();
+
+// Rychlé hledání podle rejstříku v RAM (bez procházení flash) – smí i displej.
+// dataOff = kde ve flash začínají RLE data (pro logoStoreRead).
+bool logoStoreLocate(const char* icao, LogoRec& rec, uint32_t& dataOff);
+bool logoStoreRead(uint32_t dataOff, uint8_t* dst, int len);
 
 // Najde logo; RLE data zkopíruje do out (max maxLen). Vrací false, když není.
 bool logoStoreFind(const char* icao, LogoRec& rec, uint8_t* out, int maxLen);

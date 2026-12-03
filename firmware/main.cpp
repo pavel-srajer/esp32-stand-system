@@ -30,6 +30,7 @@
 #include "radar.h"
 #include "forecast.h"
 #include "logo.h"
+#include "logostore.h"
 #include "route.h"
 #include "price.h"
 #include "screens.h"
@@ -2804,6 +2805,7 @@ void setup() {
   if (!gFb) Serial.println("Obrazový buffer: málo paměti!");
 
   settingsLoad();
+  logoStoreInit();  // rejstřík log ve flash (před spuštěním úloh)
   brightnessBegin();
   gRangeIdx = constrain(gCfg.rangeIdx, 0, NUM_RANGES - 1);
   gMutex = xSemaphoreCreateMutex();

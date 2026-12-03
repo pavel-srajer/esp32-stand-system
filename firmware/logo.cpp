@@ -5,6 +5,7 @@
 #include "png_net.h"
 #include "radar.h"
 #include "logostore.h"
+#include <rom/crc.h>
 #include <LovyanGFX.hpp>
 
 static const char* LOGO_URL = "https://raw.githubusercontent.com/Jxck-S/airline-logos/main/flightaware_logos/%s.png";
@@ -23,6 +24,7 @@ struct Entry {
 };
 static Entry sCache[CACHE];
 static uint8_t sPool[POOL];
+static uint8_t* reserveLocked(const char* icao, bool found, int len);
 static char sPending[4] = "";
 static uint32_t sRetryAt = 0;  // po chybě sítě chvíli nezkoušet
 static char sStatus[96] = "zatím žádné";
@@ -62,7 +64,33 @@ bool logoGet(const char* icao, uint8_t* out) {
         have = pos == LOGO_SIZE * LOGO_SIZE;
       }
     }
-  if (!known) strlcpy(sPending, icao, sizeof sPending);
+  if (!known) {
+    // Není v RAM: zkusit hned flash (rejstřík v RAM, čtení ~1 kB trvá zlomek ms).
+    // Na síťovou úlohu se nečeká – ta po startu dlouho stahuje radar a další data.
+    LogoRec rec{};
+    uint32_t off;
+    if (logoStoreLocate(icao, rec, off)) {
+      if (rec.gen != logoStoreGen()) strlcpy(sPending, icao, sizeof sPending);  // ověřit změnu na pozadí
+      uint8_t* p = reserveLocked(icao, rec.found, rec.len);
+      if (p && (!logoStoreRead(off, p, rec.len) || crc32_le(0, p, rec.len) != rec.crc)) {
+        for (auto& e : sCache)  // poškozené -> zahodit a stáhnout znovu
+          if (!strcmp(e.icao, icao)) e.icao[0] = 0, e.len = 0;
+        strlcpy(sPending, icao, sizeof sPending);
+        p = nullptr;
+      }
+      if (p) {
+        int pos = 0;
+        for (int i = 0; i + 1 < rec.len && pos < LOGO_SIZE * LOGO_SIZE; i += 2) {
+          int n = min((int)p[i], LOGO_SIZE * LOGO_SIZE - pos);
+          memset(out + pos, p[i + 1], n);
+          pos += n;
+        }
+        have = pos == LOGO_SIZE * LOGO_SIZE;
+      }
+    } else {
+      strlcpy(sPending, icao, sizeof sPending);
+    }
+  }
   unlock();
   return have;
 }
@@ -138,10 +166,11 @@ static int rleEncode(const uint8_t* px, uint8_t* out, int maxLen) {
   return o;
 }
 
-// Vloží logo (RLE) do RAM cache; nejdéle nepoužitá loga uvolní, zbylá setřese.
-static void cacheInsert(const char* icao, bool found, const uint8_t* rle, int len) {
+// Připraví v RAM cache místo pro logo (nejdéle nepoužitá uvolní, zbylá setřese)
+// a vrátí ukazatel na místo pro RLE data (nullptr, když se nevejde nebo logo není).
+// Volat pod zámkem.
+static uint8_t* reserveLocked(const char* icao, bool found, int len) {
   if (len > POOL) len = 0, found = false;
-  lock();
   auto usedBytes = [&]() {
     int u = 0;
     for (auto& e : sCache)
@@ -183,18 +212,22 @@ static void cacheInsert(const char* icao, bool found, const uint8_t* rle, int le
     w += e.len;
   }
   int slot = freeSlot();
-  if (slot >= 0) {
-    Entry& e = sCache[slot];
-    strlcpy(e.icao, icao, sizeof e.icao);
-    e.found = found;
-    e.used = millis();
-    e.off = w;
-    e.len = 0;
-    if (found && len && w + len <= POOL) {
-      memcpy(sPool + w, rle, len);
-      e.len = len;
-    }
-  }
+  if (slot < 0) return nullptr;
+  Entry& e = sCache[slot];
+  strlcpy(e.icao, icao, sizeof e.icao);
+  e.found = found;
+  e.used = millis();
+  e.off = w;
+  e.len = 0;
+  if (!found || !len || w + len > POOL) return nullptr;
+  e.len = len;
+  return sPool + w;
+}
+
+static void cacheInsert(const char* icao, bool found, const uint8_t* rle, int len) {
+  lock();
+  uint8_t* p = reserveLocked(icao, found, len);
+  if (p) memcpy(p, rle, len);
   unlock();
 }
 
