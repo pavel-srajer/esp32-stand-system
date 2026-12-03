@@ -4,10 +4,10 @@ name: Firmware
 # Nová verze: změň soubor VERSION (např. 0.2.0) a pushni do main – workflow
 # vytvoří tag v0.2.0 a GitHub Release se soubory roztříděnými podle desky:
 #   esp32-c3-v0.2.0.zip / esp32-s3-v0.2.0.zip – složka esp32-c3/ resp. esp32-s3/
-#       s firmware-full-ESP32-C3-v0.2.0.bin resp. ...-ESP32-S3-... (první nahrání přes USB na 0x0) a NAHRANI.txt
+#       s firmware-full-ESP32-C3-v0.2.0.bin resp. ...-ESP32-S3-... (první nahrání přes USB na 0x0),
+#       NAHRANI.txt a složkou arduino/firmware/ pro Arduino IDE (s verzí a deskou)
 #   firmware.bin (ESP32-C3) a firmware-s3.bin (ESP32-S3) – aktualizace přes WiFi,
 #       stahují si je zařízení sama (název firmware.bin musí zůstat kvůli starším C3)
-#   esp32-stand-system-arduino-v0.2.0.zip – zdrojáky pro Arduino IDE (obě desky)
 # Funguje i ruční push tagu vX.Y.Z.
 on:
   push:
@@ -96,14 +96,18 @@ jobs:
               0x0 $B/bootloader.bin 0x8000 $B/partitions.bin 0xe000 "$BOOT_APP0" 0x10000 $B/firmware.bin
             sed -e "s/@VER@/$VER/; s/@BOARD@/$NAME Super Mini/; s/@FULL@/$FULL/g; s/@CHIP@/$ENV/g; s/@RST@/$RST/g; s/@BTN@/$BTN/g" \
               docs/NAHRANI.txt > boards/$DIR/NAHRANI.txt
+            # Arduino IDE: složka firmware/ (firmware.ino + .cpp/.h) s vloženou verzí a deskou
+            A=boards/$DIR/arduino/firmware
+            mkdir -p $A
+            cp firmware/*.ino firmware/*.cpp firmware/*.h $A/
+            echo "#define FW_VERSION \"$VER\"" > $A/fw_version.h
+            echo "#define FW_BOARD_${ENV^^}" > $A/fw_board.h
+            KEEP=${NAME#ESP32-}   # C3 / S3
+            sed -e "/^\(C3\|S3\)|/{/^$KEEP|/!d}; s/^$KEEP|//" \
+                -e "s/@VER@/$VER/; s/@BOARD@/$NAME Super Mini/g; s/@RST@/$RST/g; s/@BTN@/$BTN/g" \
+              docs/ARDUINO_IDE.txt > $A/ARDUINO_IDE.txt
             (cd boards && zip -qr ../dist/$DIR-$VER.zip $DIR -x "$DIR/firmware$SUF.bin")
           done
-          # balíček pro Arduino IDE: složka firmware/ (firmware.ino + .cpp/.h) s vloženou verzí
-          mkdir -p pkg/firmware
-          cp firmware/*.ino firmware/*.cpp firmware/*.h pkg/firmware/
-          echo "#define FW_VERSION \"$VER\"" > pkg/firmware/fw_version.h
-          cp docs/ARDUINO_IDE.txt pkg/firmware/ARDUINO_IDE.txt
-          (cd pkg && zip -qr ../dist/esp32-stand-system-arduino-$VER.zip firmware)
           ls -la dist boards/*
 
       # sestavení ke stažení z Actions: každá deska jako samostatná složka
@@ -115,10 +119,6 @@ jobs:
         with:
           name: esp32-s3
           path: boards/esp32-s3/
-      - uses: actions/upload-artifact@v4
-        with:
-          name: arduino
-          path: dist/esp32-stand-system-arduino-*.zip
 
       - name: GitHub Release
         if: steps.ver.outputs.release == '1'

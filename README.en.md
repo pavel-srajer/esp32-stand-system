@@ -99,11 +99,10 @@ Change the number in the **`VERSION`** file (e.g. `0.11.0`) and push to `main`. 
 
 | File | Purpose |
 |---|---|
-| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: folder `esp32-c3/` with `firmware-full-ESP32-C3-vX.Y.Z.bin` for the first flash over USB (address `0x0`) and the guide `NAHRANI.txt` |
-| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: folder `esp32-s3/` with `firmware-full-ESP32-S3-vX.Y.Z.bin` for the first flash over USB (address `0x0`) and the guide `NAHRANI.txt` |
+| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: folder `esp32-c3/` with `firmware-full-ESP32-C3-vX.Y.Z.bin` for the first flash over USB (address `0x0`), the guide `NAHRANI.txt` and the `arduino/firmware/` folder for the Arduino IDE (with the version and board included) |
+| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: the same for the S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
 | `firmware.bin` | ESP32-C3: update over WiFi (OTA), the devices fetch it themselves. The name must stay for devices running older versions |
 | `firmware-s3.bin` | ESP32-S3: update over WiFi (OTA), the devices fetch it themselves |
-| `esp32-stand-system-arduino-vX.Y.Z.zip` | the `firmware/` folder for the Arduino IDE with the version number and a guide |
 
 Pushing a `vX.Y.Z` tag by hand works too. Every push to `main` is built automatically. Before the build, checks run that stop the release on error:
 - `tools/check_web_js.py` – JavaScript syntax of the web pages in all 7 languages (a wrong character in a translation would break the map and controls),
@@ -153,7 +152,7 @@ esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full-ESP32-C3-vX.Y.Z
 esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z.bin   # ESP32-S3
 ```
 
-**B) Arduino IDE.** Download `esp32-stand-system-arduino-vX.Y.Z.zip` from the Release, unzip it and open `firmware/firmware.ino`. The code is in the `.cpp`/`.h` files in the same folder. `fw_version.h` carries the version number, so automatic updates work too.
+**B) Arduino IDE.** Download the package for your board from the Release (`esp32-c3-vX.Y.Z.zip` or `esp32-s3-vX.Y.Z.zip`), unzip it and open `arduino/firmware/firmware.ino`. If a different board is selected in the Arduino IDE, the build stops with an error saying what to choose. The code is in the `.cpp`/`.h` files in the same folder. `fw_version.h` carries the version number, so automatic updates work too.
 - Board (esp32 by Espressif 2.0.17): **ESP32C3 Dev Module**, *USB CDC On Boot: Enabled*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - For the ESP32-S3: **ESP32S3 Dev Module**, *USB CDC On Boot: Enabled*, *Flash Size: 4MB*, *PSRAM: QSPI PSRAM*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - Libraries: **LovyanGFX 1.2.7**, **ArduinoJson 7.2.1**, **PNGdec 1.1.7**.

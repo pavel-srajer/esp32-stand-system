@@ -1,29 +1,25 @@
-esp32-stand-system – sestavení v Arduino IDE
-=============================================
+esp32-stand-system @VER@ – sestavení v Arduino IDE pro @BOARD@
+=====================================================================
 
-1) Rozbal ZIP. Vznikne složka "firmware" se souborem firmware.ino a dalšími
-   .cpp/.h soubory. Všechny musí zůstat pohromadě v této složce.
-   V Arduino IDE otevři firmware/firmware.ino.
+Tento balíček je pro @BOARD@. Pro druhou desku stáhni z Release
+balíček esp32-c3-… nebo esp32-s3-…. Při výběru špatné desky v Arduino IDE
+překlad skončí chybou s popisem, jakou desku vybrat.
+
+1) V rozbaleném balíčku je složka arduino/firmware se souborem firmware.ino
+   a dalšími .cpp/.h soubory. Všechny musí zůstat pohromadě v této složce.
+   V Arduino IDE otevři arduino/firmware/firmware.ino.
 
 2) Deska (Boards Manager: "esp32" od Espressif Systems, verze 2.0.17).
-   Kód si desku pozná sám podle vybraného čipu (rozdíly jsou v board.h).
-
-   ESP32-C3 Super Mini:
-     Board:            ESP32C3 Dev Module
+C3|     Board:            ESP32C3 Dev Module
+S3|     Board:            ESP32S3 Dev Module (deska se 4 MB flash a 2 MB PSRAM)
      USB CDC On Boot:  Enabled
+S3|     Flash Size:       4MB (32Mb)
+S3|     PSRAM:            QSPI PSRAM
      Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)
      Flash Mode:       DIO
 
-   ESP32-S3 Super Mini (4 MB flash, 2 MB PSRAM):
-     Board:            ESP32S3 Dev Module
-     USB CDC On Boot:  Enabled
-     Flash Size:       4MB (32Mb)
-     PSRAM:            QSPI PSRAM
-     Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)
-     Flash Mode:       DIO
-
-   Zapojení displeje: stejné na obou deskách, jen RST je u C3 na GPIO 0
-   a u S3 na GPIO 2 (na GPIO 0 je u S3 tlačítko BOOT). Viz README.
+   Zapojení displeje GC9A01: VCC 3V3, GND GND, RST @RST@, CS GPIO 1,
+   DC GPIO 10, SDA GPIO 3, SCL GPIO 4. Tlačítko BOOT na desce (@BTN@).
 
 3) Knihovny (Library Manager, nebo ZIP z GitHubu), přesně tyto verze:
      LovyanGFX    1.2.7   (lovyan03/LovyanGFX)
@@ -31,8 +27,8 @@ esp32-stand-system – sestavení v Arduino IDE
      PNGdec       1.1.7   (bitbank2/PNGdec)
 
 4) Nahraj (Upload). Pokud se deska nepřipojí: podrž BOOT, stiskni RESET, pusť BOOT.
-   Automatické aktualizace si stahují soubor podle desky
-   (firmware.bin pro C3, firmware-s3.bin pro S3).
+C3|   Automatické aktualizace si stahují z Release soubor firmware.bin.
+S3|   Automatické aktualizace si stahují z Release soubor firmware-s3.bin.
 
 Soubor fw_version.h obsahuje číslo verze tohoto vydání. Díky němu zařízení
 správně pozná novější verze na GitHubu a aktualizuje se samo (OTA).

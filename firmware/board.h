@@ -3,6 +3,21 @@
 // (PlatformIO env esp32c3 / esp32s3, v Arduino IDE podle vybrané desky).
 #include <Arduino.h>
 
+// Balíček pro Arduino IDE z Release obsahuje fw_board.h s deskou, pro kterou je.
+// Při výběru jiné desky v Arduino IDE překlad skončí srozumitelnou chybou.
+#if __has_include("fw_board.h")
+#include "fw_board.h"
+#endif
+#if defined(FW_BOARD_ESP32S3) && !defined(CONFIG_IDF_TARGET_ESP32S3)
+#error "Tento balíček je pro ESP32-S3 Super Mini: v Arduino IDE vyber desku ESP32S3 Dev Module (nebo stáhni balíček esp32-c3)."
+#endif
+#if defined(FW_BOARD_ESP32C3) && !defined(CONFIG_IDF_TARGET_ESP32C3)
+#error "Tento balíček je pro ESP32-C3 Super Mini: v Arduino IDE vyber desku ESP32C3 Dev Module (nebo stáhni balíček esp32-s3)."
+#endif
+#if !defined(CONFIG_IDF_TARGET_ESP32C3) && !defined(CONFIG_IDF_TARGET_ESP32S3)
+#error "Podporované desky: ESP32-C3 Super Mini (ESP32C3 Dev Module) a ESP32-S3 Super Mini (ESP32S3 Dev Module)."
+#endif
+
 #if defined(CONFIG_IDF_TARGET_ESP32S3)
 // ---------------- ESP32-S3 Super Mini ----------------
 #define BOARD_NAME "ESP32-S3 Super Mini"

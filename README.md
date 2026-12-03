@@ -97,11 +97,10 @@ Změň číslo v souboru **`VERSION`** (např. `0.11.0`) a pushni do `main`. Jde
 
 | Soubor | K čemu |
 |---|---|
-| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: složka `esp32-c3/` s `firmware-full-ESP32-C3-vX.Y.Z.bin` pro první nahrání přes USB (adresa `0x0`) a návodem `NAHRANI.txt` |
-| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: složka `esp32-s3/` s `firmware-full-ESP32-S3-vX.Y.Z.bin` pro první nahrání přes USB (adresa `0x0`) a návodem `NAHRANI.txt` |
+| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: složka `esp32-c3/` s `firmware-full-ESP32-C3-vX.Y.Z.bin` pro první nahrání přes USB (adresa `0x0`), návodem `NAHRANI.txt` a složkou `arduino/firmware/` pro Arduino IDE (s vloženou verzí a deskou) |
+| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: totéž pro S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
 | `firmware.bin` | ESP32-C3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama. Název musí zůstat kvůli zařízením se staršími verzemi |
 | `firmware-s3.bin` | ESP32-S3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
-| `esp32-stand-system-arduino-vX.Y.Z.zip` | složka `firmware/` pro Arduino IDE s vloženým číslem verze a návodem |
 
 Ruční push tagu `vX.Y.Z` funguje taky. Každý push do `main` se automaticky zkusí přeložit. Před překladem běží kontroly, které při chybě vydání zastaví:
 - `tools/check_web_js.py` – syntaxe JavaScriptu webových stránek ve všech 7 jazycích (chybný znak v překladu by rozbil mapu a ovládání),
@@ -151,7 +150,7 @@ esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full-ESP32-C3-vX.Y.Z
 esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z.bin   # ESP32-S3
 ```
 
-**B) Arduino IDE.** Stáhni z Release `esp32-stand-system-arduino-vX.Y.Z.zip`, rozbal ho a otevři `firmware/firmware.ino`. Kód je v `.cpp`/`.h` souborech ve stejné složce. Soubor `fw_version.h` nese číslo verze, takže fungují i automatické aktualizace.
+**B) Arduino IDE.** Stáhni z Release balíček pro svou desku (`esp32-c3-vX.Y.Z.zip` nebo `esp32-s3-vX.Y.Z.zip`), rozbal ho a otevři `arduino/firmware/firmware.ino`. Při výběru jiné desky v Arduino IDE překlad skončí chybou s popisem, co vybrat. Kód je v `.cpp`/`.h` souborech ve stejné složce. Soubor `fw_version.h` nese číslo verze, takže fungují i automatické aktualizace.
 - Deska (esp32 od Espressif 2.0.17): **ESP32C3 Dev Module**, *USB CDC On Boot: Enabled*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - Pro ESP32-S3: **ESP32S3 Dev Module**, *USB CDC On Boot: Enabled*, *Flash Size: 4MB*, *PSRAM: QSPI PSRAM*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - Knihovny: **LovyanGFX 1.2.7**, **ArduinoJson 7.2.1**, **PNGdec 1.1.7**.
