@@ -12,7 +12,7 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 
 ### Improvements
 - Releases no longer include the `firmware.bin` copy for ESP32-C3 devices on older versions (up to v0.19.x). Devices from v0.20.0 only download `firmware-ota-<board>-<version>.bin`.
-- Every release has notes (new features, improvements, bug fixes) in Czech and English, taken from this file.
+- Every release has notes (new features, improvements, bug fixes) in Czech and English, taken from this file. The text of an already published version can be rewritten by manually running the “Poznámky k vydání” workflow.
 
 ## v0.21.0 – 2026-12-03
 

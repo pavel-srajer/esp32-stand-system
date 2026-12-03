@@ -210,7 +210,7 @@ Všechny jsou zdarma a bez registrace.
 | `docs/src/navod.cs.html` | návod – **zdroj** v češtině (upravuje se tady) |
 | `docs/i18n/navod.<jazyk>.json` | překlady návodu (en, de, it, pt, es, vi) po odstavcích, klíčem je český text |
 | `tools/make_docs.py` | sestaví `docs/navod.html` (všechny jazyky + přepínač) a vypíše odstavce bez překladu; `--dump` vypíše české bloky |
-| `CHANGELOG.md`, `CHANGELOG.en.md`, `tools/release_notes.py` | poznámky k vydáním (novinky, vylepšení, opravy chyb), z nichž se skládá text GitHub Release |
+| `CHANGELOG.md`, `CHANGELOG.en.md`, `tools/release_notes.py` | poznámky k vydáním (novinky, vylepšení, opravy chyb), z nichž se skládá text GitHub Release. Text už vydané verze přepíše ručně spuštěný workflow `.github/workflows/release-notes.yml` |
 | `firmware/board.h` | rozdíly desek ESP32-C3 / ESP32-S3 (piny, tlačítko, limity, soubor pro OTA) |
 | `firmware/display.h` | konfigurace displeje |
 | `firmware/fonts_cz.h` | písmo s diakritikou, generuje `tools/make_fonts.py` |

@@ -12,7 +12,7 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 
 ### Vylepšení
 - Vydání už neobsahuje kopii `firmware.bin` pro ESP32-C3 se starší verzí (do v0.19.x). Zařízení od v0.20.0 stahují jen `firmware-ota-<deska>-<verze>.bin`.
-- Každé vydání má poznámky (novinky, vylepšení, opravy chyb) česky i anglicky, převzaté z tohoto souboru.
+- Každé vydání má poznámky (novinky, vylepšení, opravy chyb) česky i anglicky, převzaté z tohoto souboru. Text už vydané verze jde přepsat ručně spuštěným workflow „Poznámky k vydání“.
 
 ## v0.21.0 – 2026-12-03
 
