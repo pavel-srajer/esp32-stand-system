@@ -4,7 +4,7 @@ name: Firmware
 # Nová verze: změň soubor VERSION (např. 0.2.0) a pushni do main – workflow
 # vytvoří tag v0.2.0 a GitHub Release se soubory roztříděnými podle desky:
 #   esp32-c3-v0.2.0.zip / esp32-s3-v0.2.0.zip – složka esp32-c3/ resp. esp32-s3/
-#       s firmware-full.bin (první nahrání přes USB na 0x0) a návodem NAHRANI.txt
+#       s firmware-full-ESP32-C3-v0.2.0.bin resp. ...-ESP32-S3-... (první nahrání přes USB na 0x0) a NAHRANI.txt
 #   firmware.bin (ESP32-C3) a firmware-s3.bin (ESP32-S3) – aktualizace přes WiFi,
 #       stahují si je zařízení sama (název firmware.bin musí zůstat kvůli starším C3)
 #   esp32-stand-system-arduino-v0.2.0.zip – zdrojáky pro Arduino IDE (obě desky)
@@ -81,19 +81,20 @@ jobs:
         run: |
           BOOT_APP0=$(find ~/.platformio/packages/framework-arduinoespressif32 -name boot_app0.bin | head -1)
           mkdir -p dist boards
-          # env:přípona OTA souboru:složka:název desky:RST displeje:tlačítko BOOT
+          # env:přípona OTA souboru:složka:deska:RST displeje:tlačítko BOOT
           # (OTA soubor C3 se jmenuje firmware.bin kvůli zařízením se staršími verzemi)
-          for E in "esp32c3::esp32-c3:ESP32-C3 Super Mini:GPIO 0:GPIO 9" \
-                   "esp32s3:-s3:esp32-s3:ESP32-S3 Super Mini:GPIO 2:GPIO 0"; do
+          for E in "esp32c3::esp32-c3:ESP32-C3:GPIO 0:GPIO 9" \
+                   "esp32s3:-s3:esp32-s3:ESP32-S3:GPIO 2:GPIO 0"; do
             IFS=: read -r ENV SUF DIR NAME RST BTN <<< "$E"
             B=.pio/build/$ENV
             mkdir -p boards/$DIR
             cp $B/firmware.bin dist/firmware$SUF.bin
             cp $B/firmware.bin boards/$DIR/firmware$SUF.bin
-            python -m esptool --chip $ENV merge_bin -o boards/$DIR/firmware-full.bin \
+            FULL=firmware-full-$NAME-$VER.bin
+            python -m esptool --chip $ENV merge_bin -o boards/$DIR/$FULL \
               --flash_mode dio --flash_size 4MB \
               0x0 $B/bootloader.bin 0x8000 $B/partitions.bin 0xe000 "$BOOT_APP0" 0x10000 $B/firmware.bin
-            sed -e "s/@VER@/$VER/; s/@BOARD@/$NAME/; s/@CHIP@/$ENV/g; s/@RST@/$RST/g; s/@BTN@/$BTN/g" \
+            sed -e "s/@VER@/$VER/; s/@BOARD@/$NAME Super Mini/; s/@FULL@/$FULL/g; s/@CHIP@/$ENV/g; s/@RST@/$RST/g; s/@BTN@/$BTN/g" \
               docs/NAHRANI.txt > boards/$DIR/NAHRANI.txt
             (cd boards && zip -qr ../dist/$DIR-$VER.zip $DIR -x "$DIR/firmware$SUF.bin")
           done

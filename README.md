@@ -97,8 +97,8 @@ Změň číslo v souboru **`VERSION`** (např. `0.11.0`) a pushni do `main`. Jde
 
 | Soubor | K čemu |
 |---|---|
-| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: složka `esp32-c3/` s `firmware-full.bin` pro první nahrání přes USB (adresa `0x0`) a návodem `NAHRANI.txt` |
-| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: složka `esp32-s3/` s `firmware-full.bin` pro první nahrání přes USB (adresa `0x0`) a návodem `NAHRANI.txt` |
+| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: složka `esp32-c3/` s `firmware-full-ESP32-C3-vX.Y.Z.bin` pro první nahrání přes USB (adresa `0x0`) a návodem `NAHRANI.txt` |
+| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: složka `esp32-s3/` s `firmware-full-ESP32-S3-vX.Y.Z.bin` pro první nahrání přes USB (adresa `0x0`) a návodem `NAHRANI.txt` |
 | `firmware.bin` | ESP32-C3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama. Název musí zůstat kvůli zařízením se staršími verzemi |
 | `firmware-s3.bin` | ESP32-S3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
 | `esp32-stand-system-arduino-vX.Y.Z.zip` | složka `firmware/` pro Arduino IDE s vloženým číslem verze a návodem |
@@ -144,11 +144,11 @@ Sestavení S3 je pro běžnou variantu se 4 MB flash a 2 MB PSRAM (čip ESP32-S3
 
 ## První nahrání přes USB
 
-**A) Hotový obraz z Release (nejjednodušší).** Stáhni balíček pro svou desku, `esp32-c3-vX.Y.Z.zip` nebo `esp32-s3-vX.Y.Z.zip`, rozbal ho a soubor `firmware-full.bin` ze složky `esp32-c3/` nebo `esp32-s3/` nahraj na adresu `0x0` v prohlížeči přes https://espressif.github.io/esptool-js/, nebo příkazem:
+**A) Hotový obraz z Release (nejjednodušší).** Stáhni balíček pro svou desku, `esp32-c3-vX.Y.Z.zip` nebo `esp32-s3-vX.Y.Z.zip`, rozbal ho a soubor `firmware-full-ESP32-C3-vX.Y.Z.bin` nebo `firmware-full-ESP32-S3-vX.Y.Z.bin` nahraj na adresu `0x0` v prohlížeči přes https://espressif.github.io/esptool-js/, nebo příkazem:
 
 ```bash
-esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full.bin   # ESP32-C3
-esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full.bin   # ESP32-S3
+esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full-ESP32-C3-vX.Y.Z.bin   # ESP32-C3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z.bin   # ESP32-S3
 ```
 
 **B) Arduino IDE.** Stáhni z Release `esp32-stand-system-arduino-vX.Y.Z.zip`, rozbal ho a otevři `firmware/firmware.ino`. Kód je v `.cpp`/`.h` souborech ve stejné složce. Soubor `fw_version.h` nese číslo verze, takže fungují i automatické aktualizace.

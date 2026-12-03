@@ -6,11 +6,11 @@ Nahrání přes USB (jednou, další verze se nahrají samy přes WiFi):
 1) Připoj desku USB kabelem a otevři v Chrome nebo Edge
    https://espressif.github.io/esptool-js/
 2) Klikni na Connect a vyber port.
-3) Flash Address: 0x0, soubor: firmware-full.bin z této složky, Program.
+3) Flash Address: 0x0, soubor: @FULL@ z této složky, Program.
 4) Stiskni RESET nebo desku odpoj a znovu připoj.
 
 Z příkazové řádky:
-   esptool.py --chip @CHIP@ write_flash 0x0 firmware-full.bin
+   esptool.py --chip @CHIP@ write_flash 0x0 @FULL@
 
 Deska se nepřipojí? Podrž BOOT, krátce stiskni RESET a BOOT pusť.
 
@@ -28,11 +28,11 @@ USB flashing (once, later versions install themselves over WiFi):
 1) Connect the board via USB and open in Chrome or Edge
    https://espressif.github.io/esptool-js/
 2) Click Connect and choose the port.
-3) Flash Address: 0x0, file: firmware-full.bin from this folder, Program.
+3) Flash Address: 0x0, file: @FULL@ from this folder, Program.
 4) Press RESET or unplug and replug the board.
 
 Command line:
-   esptool.py --chip @CHIP@ write_flash 0x0 firmware-full.bin
+   esptool.py --chip @CHIP@ write_flash 0x0 @FULL@
 
 Board does not connect? Hold BOOT, briefly press RESET, release BOOT.
 

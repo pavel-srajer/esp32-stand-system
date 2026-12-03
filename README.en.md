@@ -99,8 +99,8 @@ Change the number in the **`VERSION`** file (e.g. `0.11.0`) and push to `main`. 
 
 | File | Purpose |
 |---|---|
-| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: folder `esp32-c3/` with `firmware-full.bin` for the first flash over USB (address `0x0`) and the guide `NAHRANI.txt` |
-| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: folder `esp32-s3/` with `firmware-full.bin` for the first flash over USB (address `0x0`) and the guide `NAHRANI.txt` |
+| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: folder `esp32-c3/` with `firmware-full-ESP32-C3-vX.Y.Z.bin` for the first flash over USB (address `0x0`) and the guide `NAHRANI.txt` |
+| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: folder `esp32-s3/` with `firmware-full-ESP32-S3-vX.Y.Z.bin` for the first flash over USB (address `0x0`) and the guide `NAHRANI.txt` |
 | `firmware.bin` | ESP32-C3: update over WiFi (OTA), the devices fetch it themselves. The name must stay for devices running older versions |
 | `firmware-s3.bin` | ESP32-S3: update over WiFi (OTA), the devices fetch it themselves |
 | `esp32-stand-system-arduino-vX.Y.Z.zip` | the `firmware/` folder for the Arduino IDE with the version number and a guide |
@@ -146,11 +146,11 @@ The S3 build targets the common variant with 4 MB flash and 2 MB PSRAM (ESP32-S3
 
 ## First flash over USB
 
-**A) Prebuilt image from a Release (easiest).** Download the package for your board, `esp32-c3-vX.Y.Z.zip` or `esp32-s3-vX.Y.Z.zip`, unzip it and flash `firmware-full.bin` from the `esp32-c3/` or `esp32-s3/` folder to address `0x0` in the browser via https://espressif.github.io/esptool-js/, or with:
+**A) Prebuilt image from a Release (easiest).** Download the package for your board, `esp32-c3-vX.Y.Z.zip` or `esp32-s3-vX.Y.Z.zip`, unzip it and flash `firmware-full-ESP32-C3-vX.Y.Z.bin` or `firmware-full-ESP32-S3-vX.Y.Z.bin` to address `0x0` in the browser via https://espressif.github.io/esptool-js/, or with:
 
 ```bash
-esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full.bin   # ESP32-C3
-esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full.bin   # ESP32-S3
+esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full-ESP32-C3-vX.Y.Z.bin   # ESP32-C3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z.bin   # ESP32-S3
 ```
 
 **B) Arduino IDE.** Download `esp32-stand-system-arduino-vX.Y.Z.zip` from the Release, unzip it and open `firmware/firmware.ino`. The code is in the `.cpp`/`.h` files in the same folder. `fw_version.h` carries the version number, so automatic updates work too.
