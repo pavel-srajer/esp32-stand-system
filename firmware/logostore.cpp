@@ -43,7 +43,7 @@ struct __attribute__((packed)) IdxE {
   uint8_t found;
   uint16_t slot;
 };
-static const int IDX_MAX = 220;
+static const int IDX_MAX = 256;  // = všechny dílky oddílu (128 kB / 512 B); menší rejstřík by nechal ve flash duplicitní loga
 static IdxE sIdx[IDX_MAX];
 static int sIdxN = 0;
 static SemaphoreHandle_t sIdxMx = nullptr;
