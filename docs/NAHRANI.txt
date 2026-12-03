@@ -1,0 +1,42 @@
+esp32-stand-system @VER@ pro @BOARD@
+====================================================
+
+Nahrání přes USB (jednou, další verze se nahrají samy přes WiFi):
+
+1) Připoj desku USB kabelem a otevři v Chrome nebo Edge
+   https://espressif.github.io/esptool-js/
+2) Klikni na Connect a vyber port.
+3) Flash Address: 0x0, soubor: firmware-full.bin z této složky, Program.
+4) Stiskni RESET nebo desku odpoj a znovu připoj.
+
+Z příkazové řádky:
+   esptool.py --chip @CHIP@ write_flash 0x0 firmware-full.bin
+
+Deska se nepřipojí? Podrž BOOT, krátce stiskni RESET a BOOT pusť.
+
+Zapojení displeje GC9A01:
+   VCC -> 3V3, GND -> GND, RST -> @RST@, CS -> GPIO 1, DC -> GPIO 10,
+   SDA -> GPIO 3, SCL -> GPIO 4
+Ovládání: tlačítko BOOT na desce (@BTN@).
+
+Podrobný návod: https://github.com/pavel-srajer/esp32-stand-system
+
+----------------------------------------------------
+
+USB flashing (once, later versions install themselves over WiFi):
+
+1) Connect the board via USB and open in Chrome or Edge
+   https://espressif.github.io/esptool-js/
+2) Click Connect and choose the port.
+3) Flash Address: 0x0, file: firmware-full.bin from this folder, Program.
+4) Press RESET or unplug and replug the board.
+
+Command line:
+   esptool.py --chip @CHIP@ write_flash 0x0 firmware-full.bin
+
+Board does not connect? Hold BOOT, briefly press RESET, release BOOT.
+
+GC9A01 display wiring:
+   VCC -> 3V3, GND -> GND, RST -> @RST@, CS -> GPIO 1, DC -> GPIO 10,
+   SDA -> GPIO 3, SCL -> GPIO 4
+Controls: the BOOT button on the board (@BTN@).

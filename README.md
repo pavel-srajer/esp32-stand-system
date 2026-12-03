@@ -93,14 +93,14 @@ Nahoře je sekce **Obrazovka**: ukazuje, co je právě na displeji, a tlačítky
 
 ### Jak vydat novou verzi
 
-Změň číslo v souboru **`VERSION`** (např. `0.11.0`) a pushni do `main`. Jde to i v editoru na GitHubu. Číslo musí stoupat. GitHub Actions (`.github/workflows/firmware.yml`) pak vytvoří tag `v0.11.0` a Release s pěti soubory:
+Změň číslo v souboru **`VERSION`** (např. `0.11.0`) a pushni do `main`. Jde to i v editoru na GitHubu. Číslo musí stoupat. GitHub Actions (`.github/workflows/firmware.yml`) pak vytvoří tag `v0.11.0` a Release se soubory roztříděnými podle desky:
 
 | Soubor | K čemu |
 |---|---|
-| `firmware.bin` | ESP32-C3: aktualizace přes WiFi (OTA), stahují ho zařízení |
-| `firmware-full.bin` | ESP32-C3: kompletní obraz pro první nahrání přes USB (adresa `0x0`) |
-| `firmware-s3.bin` | ESP32-S3: aktualizace přes WiFi (OTA) |
-| `firmware-s3-full.bin` | ESP32-S3: kompletní obraz pro první nahrání přes USB (adresa `0x0`) |
+| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: složka `esp32-c3/` s `firmware-full.bin` pro první nahrání přes USB (adresa `0x0`) a návodem `NAHRANI.txt` |
+| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: složka `esp32-s3/` s `firmware-full.bin` pro první nahrání přes USB (adresa `0x0`) a návodem `NAHRANI.txt` |
+| `firmware.bin` | ESP32-C3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama. Název musí zůstat kvůli zařízením se staršími verzemi |
+| `firmware-s3.bin` | ESP32-S3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
 | `esp32-stand-system-arduino-vX.Y.Z.zip` | složka `firmware/` pro Arduino IDE s vloženým číslem verze a návodem |
 
 Ruční push tagu `vX.Y.Z` funguje taky. Každý push do `main` se automaticky zkusí přeložit. Před překladem běží kontroly, které při chybě vydání zastaví:
@@ -138,17 +138,17 @@ Kód je společný, deska se pozná při sestavení podle čipu (PlatformIO `esp
 | Vlastní přijímač letadel | každých 5 s | každé 2 s |
 | Cache tras letadel | 6 | 12 |
 | Vysílací výkon WiFi | snížený (špatná anténa) | plný |
-| Soubory v Release | `firmware.bin`, `firmware-full.bin` | `firmware-s3.bin`, `firmware-s3-full.bin` |
+| Soubory v Release | `esp32-c3-vX.Y.Z.zip`, OTA `firmware.bin` | `esp32-s3-vX.Y.Z.zip`, OTA `firmware-s3.bin` |
 
 Sestavení S3 je pro běžnou variantu se 4 MB flash a 2 MB PSRAM (čip ESP32-S3FH4R2) a funguje i na deskách s větší flash. Veřejná API letadel (15 s), radar ČHMI (5 min) a počasí (10 min) se stahují stejně často na obou deskách, častěji data nevycházejí nebo to API nedovolí.
 
 ## První nahrání přes USB
 
-**A) Hotový obraz z Release (nejjednodušší).** Stáhni `firmware-full.bin` (ESP32-C3) nebo `firmware-s3-full.bin` (ESP32-S3) a nahraj ho na adresu `0x0` v prohlížeči přes https://espressif.github.io/esptool-js/, nebo příkazem:
+**A) Hotový obraz z Release (nejjednodušší).** Stáhni balíček pro svou desku, `esp32-c3-vX.Y.Z.zip` nebo `esp32-s3-vX.Y.Z.zip`, rozbal ho a soubor `firmware-full.bin` ze složky `esp32-c3/` nebo `esp32-s3/` nahraj na adresu `0x0` v prohlížeči přes https://espressif.github.io/esptool-js/, nebo příkazem:
 
 ```bash
-esptool.py --chip esp32c3 write_flash 0x0 firmware-full.bin      # ESP32-C3
-esptool.py --chip esp32s3 write_flash 0x0 firmware-s3-full.bin   # ESP32-S3
+esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full.bin   # ESP32-C3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full.bin   # ESP32-S3
 ```
 
 **B) Arduino IDE.** Stáhni z Release `esp32-stand-system-arduino-vX.Y.Z.zip`, rozbal ho a otevři `firmware/firmware.ino`. Kód je v `.cpp`/`.h` souborech ve stejné složce. Soubor `fw_version.h` nese číslo verze, takže fungují i automatické aktualizace.

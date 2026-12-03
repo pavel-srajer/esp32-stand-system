@@ -425,20 +425,19 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <header><span class="eyebrow">Krok 2</span><h3>Nahrání firmwaru (jednou, přes USB)</h3>
   <p>Stačí prohlížeč Chrome nebo Edge na počítači, nic se neinstaluje. Každá další verze už se nahraje sama přes WiFi.</p></header>
   <ol class="steps">
-    <li><div><p class="only-c3">Otevři <a href="https://github.com/pavel-srajer/esp32-stand-system/releases/latest" target="_blank" rel="noopener">nejnovější Release na GitHubu</a> a stáhni soubor <code>firmware-full.bin</code>.</p>
-      <p class="only-s3">Otevři <a href="https://github.com/pavel-srajer/esp32-stand-system/releases/latest" target="_blank" rel="noopener">nejnovější Release na GitHubu</a> a stáhni soubor <code>firmware-s3-full.bin</code>.</p>
-      <p class="muted only-c3">Ne <code>firmware.bin</code>. Ten je jen pro aktualizace přes WiFi a samotný nenastartuje.</p>
-      <p class="muted only-s3">Ne <code>firmware-s3.bin</code>. Ten je jen pro aktualizace přes WiFi a samotný nenastartuje.</p></div></li>
+    <li><div><p class="only-c3">Otevři <a href="https://github.com/pavel-srajer/esp32-stand-system/releases/latest" target="_blank" rel="noopener">nejnovější Release na GitHubu</a> a stáhni balíček <code>esp32-c3-vX.Y.Z.zip</code>. Rozbal ho: ve složce <code>esp32-c3</code> je <code>firmware-full.bin</code> a krátký návod.</p>
+      <p class="only-s3">Otevři <a href="https://github.com/pavel-srajer/esp32-stand-system/releases/latest" target="_blank" rel="noopener">nejnovější Release na GitHubu</a> a stáhni balíček <code>esp32-s3-vX.Y.Z.zip</code>. Rozbal ho: ve složce <code>esp32-s3</code> je <code>firmware-full.bin</code> a krátký návod.</p>
+      <p class="muted">Soubory <code>firmware.bin</code> a <code>firmware-s3.bin</code> nestahuj. Jsou jen pro aktualizace přes WiFi a zařízení si je bere samo.</p></div></li>
     <li><div><p>Připoj desku USB kabelem a otevři <a href="https://espressif.github.io/esptool-js/" target="_blank" rel="noopener">esptool-js</a>. Klikni na <b>Connect</b> a vyber port (např. „USB JTAG/serial debug unit“).</p></div></li>
-    <li><div><p class="only-c3">Do pole <b>Flash Address</b> napiš <code>0x0</code>, vyber stažený <code>firmware-full.bin</code> a klikni na <b>Program</b>.</p>
-      <p class="only-s3">Do pole <b>Flash Address</b> napiš <code>0x0</code>, vyber stažený <code>firmware-s3-full.bin</code> a klikni na <b>Program</b>.</p></div></li>
+    <li><div><p class="only-c3">Do pole <b>Flash Address</b> napiš <code>0x0</code>, vyber <code>firmware-full.bin</code> ze složky <code>esp32-c3</code> a klikni na <b>Program</b>.</p>
+      <p class="only-s3">Do pole <b>Flash Address</b> napiš <code>0x0</code>, vyber <code>firmware-full.bin</code> ze složky <code>esp32-s3</code> a klikni na <b>Program</b>.</p></div></li>
     <li><div><p>Po dokončení stiskni na desce <b>RESET</b> (nebo ji odpoj a znovu připoj). Na 3 sekundy se ukáže úvodní obrazovka s verzí a pak QR kód.</p></div></li>
   </ol>
   <p class="note"><b>Deska se nepřipojí?</b> Podrž BOOT, krátce stiskni RESET a BOOT pusť. Deska je tím v režimu nahrávání a port se objeví.</p>
   <details><summary>Pro vývojáře: Arduino IDE, PlatformIO nebo esptool z příkazové řádky</summary>
     <div style="display:grid;gap:10px">
-      <div class="cmd only-c3"><pre>esptool.py --chip esp32c3 write_flash 0x0 firmware-full.bin</pre><button type="button" data-copy>Kopírovat</button></div>
-      <div class="cmd only-s3"><pre>esptool.py --chip esp32s3 write_flash 0x0 firmware-s3-full.bin</pre><button type="button" data-copy>Kopírovat</button></div>
+      <div class="cmd only-c3"><pre>esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full.bin</pre><button type="button" data-copy>Kopírovat</button></div>
+      <div class="cmd only-s3"><pre>esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full.bin</pre><button type="button" data-copy>Kopírovat</button></div>
       <div class="cmd only-c3"><pre>pio run -e esp32c3 -t upload &amp;&amp; pio device monitor</pre><button type="button" data-copy>Kopírovat</button></div>
       <div class="cmd only-s3"><pre>pio run -e esp32s3 -t upload &amp;&amp; pio device monitor</pre><button type="button" data-copy>Kopírovat</button></div>
       <p class="muted only-c3"><b>Arduino IDE:</b> stáhni z Release <code>esp32-stand-system-arduino-vX.Y.Z.zip</code>, rozbal ho a otevři <code>firmware/firmware.ino</code>. ZIP obsahuje i číslo verze, takže fungují automatické aktualizace, a návod <code>ARDUINO_IDE.txt</code>. Deska <i>ESP32C3 Dev Module</i>, <i>USB CDC On Boot: Enabled</i>, <i>Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)</i>, <i>Flash Mode: DIO</i>. Knihovny LovyanGFX 1.2.7, ArduinoJson 7.2.1 a PNGdec 1.1.7.</p>
@@ -691,7 +690,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <ol class="steps">
     <li><div><p>Udělej změny ve firmwaru a pushni je do větve <code>main</code>. Každý push se automaticky zkusí přeložit, takže chyba se ukáže hned.</p></div></li>
     <li><div><p>V souboru <code>VERSION</code> zvyš číslo, např. z <code>0.1.2</code> na <code>0.2.0</code>, a pushni. Jde to i přímo v editoru na webu GitHubu (ikona tužky).</p></div></li>
-    <li><div><p>GitHub Actions přeloží firmware a vytvoří Release <code>v0.2.0</code> se třemi soubory: <code>firmware.bin</code> (pro OTA), <code>firmware-full.bin</code> (pro USB) a <code>esp32-stand-system-arduino-v0.2.0.zip</code> (zdrojáky pro Arduino IDE s vloženou verzí). Trvá to asi dvě minuty.</p></div></li>
+    <li><div><p>GitHub Actions přeloží firmware pro obě desky a vytvoří Release <code>v0.2.0</code>. V něm jsou balíčky <code>esp32-c3-v0.2.0.zip</code> a <code>esp32-s3-v0.2.0.zip</code> (každý se složkou pro svou desku s <code>firmware-full.bin</code> pro USB), soubory <code>firmware.bin</code> a <code>firmware-s3.bin</code> pro OTA a <code>esp32-stand-system-arduino-v0.2.0.zip</code> (zdrojáky pro Arduino IDE s vloženou verzí). Trvá to asi tři minuty.</p></div></li>
     <li><div><p>Zařízení si novou verzi stáhne při nejbližší denní kontrole. Hned ji nainstaluješ restartem zařízení nebo tlačítkem ve webovém nastavení.</p></div></li>
   </ol>
   <p class="note"><b>Podmínky:</b> repozitář musí být veřejný, protože zařízení se ke GitHubu připojuje bez hesla. Číslo verze musí vždy stoupat.</p>

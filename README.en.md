@@ -95,14 +95,14 @@ At the top is the **Screen** section: it shows what is on the display right now 
 
 ### Releasing a new version
 
-Change the number in the **`VERSION`** file (e.g. `0.11.0`) and push to `main`. You can also do it in the GitHub editor. The number must go up. GitHub Actions (`.github/workflows/firmware.yml`) then creates the tag `v0.11.0` and a Release with five files:
+Change the number in the **`VERSION`** file (e.g. `0.11.0`) and push to `main`. You can also do it in the GitHub editor. The number must go up. GitHub Actions (`.github/workflows/firmware.yml`) then creates the tag `v0.11.0` and a Release with the files sorted by board:
 
 | File | Purpose |
 |---|---|
-| `firmware.bin` | ESP32-C3: update over WiFi (OTA), downloaded by the devices |
-| `firmware-full.bin` | ESP32-C3: complete image for the first flash over USB (address `0x0`) |
-| `firmware-s3.bin` | ESP32-S3: update over WiFi (OTA) |
-| `firmware-s3-full.bin` | ESP32-S3: complete image for the first flash over USB (address `0x0`) |
+| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: folder `esp32-c3/` with `firmware-full.bin` for the first flash over USB (address `0x0`) and the guide `NAHRANI.txt` |
+| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: folder `esp32-s3/` with `firmware-full.bin` for the first flash over USB (address `0x0`) and the guide `NAHRANI.txt` |
+| `firmware.bin` | ESP32-C3: update over WiFi (OTA), the devices fetch it themselves. The name must stay for devices running older versions |
+| `firmware-s3.bin` | ESP32-S3: update over WiFi (OTA), the devices fetch it themselves |
 | `esp32-stand-system-arduino-vX.Y.Z.zip` | the `firmware/` folder for the Arduino IDE with the version number and a guide |
 
 Pushing a `vX.Y.Z` tag by hand works too. Every push to `main` is built automatically. Before the build, checks run that stop the release on error:
@@ -140,17 +140,17 @@ The code is shared; the board is detected at build time from the chip (PlatformI
 | Own aircraft receiver | every 5 s | every 2 s |
 | Flight route cache | 6 | 12 |
 | WiFi TX power | reduced (poor antenna) | full |
-| Release files | `firmware.bin`, `firmware-full.bin` | `firmware-s3.bin`, `firmware-s3-full.bin` |
+| Release files | `esp32-c3-vX.Y.Z.zip`, OTA `firmware.bin` | `esp32-s3-vX.Y.Z.zip`, OTA `firmware-s3.bin` |
 
 The S3 build targets the common variant with 4 MB flash and 2 MB PSRAM (ESP32-S3FH4R2 chip) and also works on boards with more flash. Public aircraft APIs (15 s), the ČHMI radar (5 min) and weather (10 min) are fetched equally often on both boards, because the data is not published more often or the APIs do not allow it.
 
 ## First flash over USB
 
-**A) Prebuilt image from a Release (easiest).** Download `firmware-full.bin` (ESP32-C3) or `firmware-s3-full.bin` (ESP32-S3) and flash it to address `0x0` in the browser via https://espressif.github.io/esptool-js/, or with:
+**A) Prebuilt image from a Release (easiest).** Download the package for your board, `esp32-c3-vX.Y.Z.zip` or `esp32-s3-vX.Y.Z.zip`, unzip it and flash `firmware-full.bin` from the `esp32-c3/` or `esp32-s3/` folder to address `0x0` in the browser via https://espressif.github.io/esptool-js/, or with:
 
 ```bash
-esptool.py --chip esp32c3 write_flash 0x0 firmware-full.bin      # ESP32-C3
-esptool.py --chip esp32s3 write_flash 0x0 firmware-s3-full.bin   # ESP32-S3
+esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full.bin   # ESP32-C3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full.bin   # ESP32-S3
 ```
 
 **B) Arduino IDE.** Download `esp32-stand-system-arduino-vX.Y.Z.zip` from the Release, unzip it and open `firmware/firmware.ino`. The code is in the `.cpp`/`.h` files in the same folder. `fw_version.h` carries the version number, so automatic updates work too.
