@@ -1,4 +1,5 @@
 #include "portal.h"
+#include "board.h"
 #include "settings.h"
 #include "ota.h"
 #include "sysinfo.h"
@@ -1108,7 +1109,7 @@ static void handleRoot() {
   h += F("</legend><label>");
   h += tr("Podsvícení (pin BL displeje)", "Backlight (display BL pin)", "Hintergrundbeleuchtung (BL-Pin)", "Retroilluminazione (pin BL)");
   h += F("</label><select name='bl'>");
-  static const int BL_PINS[] = {-1, 5, 6, 7, 20, 21};
+  static const int BL_PINS[] = BOARD_BL_PINS;
   for (int pin : BL_PINS) {
     h += F("<option value='");
     h += pin;
@@ -1547,10 +1548,10 @@ void webBegin(bool apMode) {
     WiFi.mode(WIFI_AP_STA);
     // ESP32-C3 Super Mini: s plným vysílacím výkonem hotspot často není vidět
     // (nebo deska padá na podpětí) -> snížit výkon hned po zapnutí WiFi i po startu AP
-    WiFi.setTxPower(WIFI_POWER_8_5dBm);
+    if (BOARD_WIFI_LOW_TX) WiFi.setTxPower(WIFI_POWER_8_5dBm);
     scan();  // před spuštěním AP, ať sken neruší klienty
     bool ok = WiFi.softAP(apName().c_str(), nullptr, 6);  // bez hesla, kanál 6
-    WiFi.setTxPower(WIFI_POWER_8_5dBm);
+    if (BOARD_WIFI_LOW_TX) WiFi.setTxPower(WIFI_POWER_8_5dBm);
     delay(100);
     WiFi.softAPConfig(IPAddress(192, 168, 4, 1), IPAddress(192, 168, 4, 1), IPAddress(255, 255, 255, 0));
     dns.setErrorReplyCode(DNSReplyCode::NoError);

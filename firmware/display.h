@@ -1,9 +1,10 @@
 #pragma once
 #include <LovyanGFX.hpp>
+#include "board.h"
 
-// GC9A01 240x240 kulatý displej na ESP32-C3 Super Mini
+// GC9A01 240x240 kulatý displej, piny podle desky v board.h
 //   VCC -> 3V3, GND -> GND
-//   RST -> GPIO 0, CS -> GPIO 1, DC -> GPIO 10
+//   RST -> GPIO 0 (C3) / GPIO 2 (S3), CS -> GPIO 1, DC -> GPIO 10
 //   SDA (MOSI) -> GPIO 3, SCL (SCLK) -> GPIO 4
 // Podsvícení (BL), pokud ho modul má vyvedené, připoj na 3V3.
 
@@ -17,22 +18,22 @@ class LGFX : public lgfx::LGFX_Device {
       auto cfg = _bus.config();
       cfg.spi_host = SPI2_HOST;
       cfg.spi_mode = 0;
-      cfg.freq_write = 40000000;  // 80 MHz často funguje taky, 40 je jistota
+      cfg.freq_write = BOARD_SPI_FREQ;
       cfg.freq_read = 16000000;
       cfg.spi_3wire = true;
       cfg.use_lock = true;
       cfg.dma_channel = SPI_DMA_CH_AUTO;
-      cfg.pin_sclk = 4;
-      cfg.pin_mosi = 3;
+      cfg.pin_sclk = BOARD_PIN_SCLK;
+      cfg.pin_mosi = BOARD_PIN_MOSI;
       cfg.pin_miso = -1;
-      cfg.pin_dc = 10;
+      cfg.pin_dc = BOARD_PIN_DC;
       _bus.config(cfg);
       _panel.setBus(&_bus);
     }
     {
       auto cfg = _panel.config();
-      cfg.pin_cs = 1;
-      cfg.pin_rst = 0;
+      cfg.pin_cs = BOARD_PIN_CS;
+      cfg.pin_rst = BOARD_PIN_RST;
       cfg.pin_busy = -1;
       cfg.panel_width = 240;
       cfg.panel_height = 240;

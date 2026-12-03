@@ -1,7 +1,7 @@
-// ESP32-C3 Super Mini + GC9A01 (1.28" kulatý displej)
+// ESP32-C3 / ESP32-S3 Super Mini + GC9A01 (1.28" kulatý displej), rozdíly desek v board.h
 // Letadla v okolí (ADS-B: adsb.fi / adsb.lol) + aktuální meteodata ČHMI.
 //
-// Tlačítko BOOT (GPIO 9):
+// Tlačítko BOOT (GPIO 9 na C3, GPIO 0 na S3):
 //   krátký stisk  -> další obrazovka (radar -> detail letadla -> počasí -> hodiny)
 //   dlouhý stisk  -> radar: změna dosahu 10/25/50/100 km
 //                    detail: další letadlo (podle vzdálenosti)
@@ -12,6 +12,8 @@
 // přepne do konfiguračního hotspotu bez hesla, nastavení na http://192.168.4.1
 
 #include <Arduino.h>
+#include "board.h"
+#include <esp_heap_caps.h>
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
@@ -42,7 +44,7 @@
 // ===================================================================
 //  Konstanty
 // ===================================================================
-static const int PIN_BUTTON = 9;  // tlačítko BOOT
+static const int PIN_BUTTON = BOARD_PIN_BUTTON;  // tlačítko BOOT
 
 // obrazovky (pořadí = bity v gCfg.screens)
 enum Screen { SCR_RADAR, SCR_DETAIL, SCR_FORECAST, SCR_RAIN, SCR_WEATHER, SCR_CLOCK, SCR_PRICE, SCR_NOTE, SCR_PRICEWIN, SCR_COUNT };
@@ -50,14 +52,12 @@ static int gScreen = SCR_RADAR;  // právě zobrazená obrazovka
 static const float RAIN_RADII[] = {25, 50, 100, 200};
 static const uint32_t FORECAST_REFRESH_MS = 900000;  // 15 min
 static const uint32_t RAIN_REFRESH_MS = 300000;      // ČHMI radar každých 5 min
-static const uint32_t PLANES_LOCAL_MS = 5000;      // vlastní přijímač v domácí síti
+static const uint32_t PLANES_LOCAL_MS = BOARD_PLANES_LOCAL_MS;      // vlastní přijímač v domácí síti
 static const uint32_t PLANES_REFRESH_MS = 15000;    // šetrně k veřejným API (při 429 viz sApiPause*)
 static const uint32_t WEATHER_REFRESH_MS = 600000;  // ČHMI publikuje 10min data
 static const uint32_t PORTAL_IDLE_RESTART_MS = 300000;  // portál bez aktivity -> zkus znovu WiFi
 static const char* TZ_INFO = "CET-1CEST,M3.5.0,M10.5.0/3";
-// ESP32-C3 Super Mini má špatně navrženou anténu; s plným výkonem se často
-// nepřipojí k WiFi. Snížení vysílacího výkonu to typicky vyřeší.
-static const bool WIFI_LOW_TX_POWER = true;
+static const bool WIFI_LOW_TX_POWER = BOARD_WIFI_LOW_TX;  // viz board.h
 static const float RANGES_KM[] = {10, 25, 50, 100};
 static const int NUM_RANGES = sizeof(RANGES_KM) / sizeof(RANGES_KM[0]);
 
@@ -2139,7 +2139,7 @@ static void buildLut(int pct) {
 // 240×240 by zabral 57 kB, které chybí pro TLS spojení. Kreslí se po třetinách
 // (19 kB; po polovinách 29 kB už na šifrované spojení nezbývalo). Sprite si pro každou
 // část "myslí", že má 240×240, ale ořez povolí kreslit jen do jeho části.
-static const int PARTS = 3;
+static const int PARTS = BOARD_FB_PARTS;  // C3: 3 části, S3: celý snímek najednou
 static const int HALF = 240 / PARTS;  // výška jedné části (název zůstal z doby polovin)
 static uint8_t* gFb = nullptr;        // 240 × HALF, RGB332
 
@@ -2801,7 +2801,8 @@ void setup() {
   tft.setRotation(0);
   tft.fillScreen(TFT_BLACK);
   spr.setColorDepth(8);  // RGB332, kreslí se po polovinách (viz renderFrame)
-  gFb = (uint8_t*)malloc(240 * HALF);
+  // vždy ve vnitřní RAM (na S3 by velký blok jinak skončil v pomalejší PSRAM)
+  gFb = (uint8_t*)heap_caps_malloc(240 * HALF, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
   if (!gFb) Serial.println("Obrazový buffer: málo paměti!");
 
   settingsLoad();

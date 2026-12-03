@@ -31,7 +31,7 @@ struct Frame {
 // šifrované spojení (2 × ~17 kB) pak nezbyl souvislý blok ("SSL memory allocation
 // failed"). Když se při silném dešti všechny snímky nevejdou, nejstarší se vynechají.
 // (20 kB bylo zbytečně moc – každý kB tu chybí šifrovanému spojení.)
-#define RADAR_POOL 12288  // typicky 6 snímků po 1–3 kB; při silném dešti se jich vejde méně
+#define RADAR_POOL BOARD_RADAR_POOL  // typicky 1–3 kB na snímek; při silném dešti se jich vejde méně
 static uint8_t sPool[RADAR_POOL];
 static Frame sFrames[RADAR_FRAMES];
 static int sCount = 0;
