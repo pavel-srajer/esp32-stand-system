@@ -651,15 +651,16 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <tr><td>Spotová cena elektřiny</td><td>zdroj dat (spotovaelektrina.cz nebo spotovky.cz, druhý je záloha), přirážka v Kč/kWh (distribuce, poplatky, marže) a DPH v %. Při 0 a 0 je to holá burzovní cena. <b>Nejlevnější okna</b> (až 3) pro obrazovku Levná elektřina: název, délka a povolený čas od–do (i přes půlnoc).</td></tr>
       <tr><td>Meteostanice ČHMI</td><td>stanice pro obrazovku Měření (14 hlavních, nebo vlastní WSI kód)</td></tr>
       <tr><td>Jas displeje</td><td>den, večer a noc se začátkem a jasem; pin podsvícení, pokud ho modul má</td></tr>
+      <tr><td>Denní / noční motiv</td><td><b>světlý motiv</b> (bílé pozadí, tmavý text) ve dne a tmavý v noci. Přepínání: vždy tmavý / vždy světlý (ručně) / <b>podle času</b> (světlý od, tmavý od) / <b>automaticky podle východu a západu slunce</b> v místě zařízení, s posunem v minutách. Zaškrtneš, na kterých obrazovkách se má světlý motiv použít (výchozí jen Detail letadla; meteoradar a poznámka mají vlastní barvy). Loga společností se na bílé kreslí bez černého pozadí.</td></tr>
       <tr><td>Čas (NTP)</td><td>hlavní a záložní NTP server (výchozí pool.ntp.org a time.google.com, třeba i tik.cesnet.cz nebo router)</td></tr>
       <tr><td>Firmware</td><td>verze, automatické aktualizace a tlačítko „Zkontrolovat a nainstalovat“</td></tr>
     </tbody></table></div>
   <p>Po <b>Uložit a restartovat</b> stránka počká, až zařízení znovu naběhne, a sama se vrátí do nastavení. Když je zapnuté heslo, ukáže jméno, pod kterým se přihlásit.</p>
-  <p>Odkaz <b>Systémové informace</b> (<code>/system</code>) má nahoře sekci <b>Obrazovka</b>: vidíš, co je právě na displeji, a tlačítky přepneš na jinou zapnutou obrazovku. Pod ní je pole <b>Poznámka</b>: napiš text, vyber barvu textu a pozadí, velikost, tučné, kurzívu nebo podtržení, případně <b>blikání</b>, a klikni na „Uložit a zobrazit“. Text se hned objeví na displeji přes celou obrazovku. Blikající poznámka zůstane zobrazená, dokud blikání nepotvrdíš stiskem tlačítka. Dál stránka ukazuje živě každé 2 s:</p>
+  <p>Odkaz <b>Systémové informace</b> (<code>/system</code>) má nahoře sekci <b>Obrazovka</b>: vidíš, co je právě na displeji, a tlačítky přepneš na jinou zapnutou obrazovku. Pod ní je pole <b>Poznámka</b>: napiš text, vyber barvu textu a pozadí, velikost, tučné, kurzívu nebo podtržení, případně <b>blikání</b>, a klikni na „Uložit a zobrazit“. Text se hned objeví na displeji přes celou obrazovku. Blikající poznámka zůstane zobrazená, dokud blikání nepotvrdíš stiskem tlačítka. Dál stránka ukazuje živě každé 3 s:</p>
   <ul class="plain">
     <li>teplotu čipu, vytížení CPU, RAM a flash,</li>
     <li>WiFi, dobu běhu a důvod posledního restartu,</li>
-    <li>stav všech zdrojů dat: letadla, předpověď, meteoradar, loga, trasy, cena elektřiny, nejlevnější okna, zajímavá letadla, čas a aktualizace,</li>
+    <li>stav všech zdrojů dat: letadla, předpověď, meteoradar, loga, trasy, cena elektřiny, nejlevnější okna, zajímavá letadla, čas a aktualizace, a aktuální motiv displeje (světlý / tmavý, dnešní východ a západ slunce),</li>
     <li>statistiky <b>vlastního přijímače</b>: letadla s polohou, nejvzdálenější letadlo, rekord dosahu dnes, zprávy/s a signál,</li>
     <li><b>zálohu nastavení</b>: stažení do souboru (volitelně s hesly) a obnovení ze souboru.</li>
   </ul>
@@ -1257,15 +1258,16 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <tr><td>Spot electricity price</td><td>data source (spotovaelektrina.cz or spotovky.cz, the other one is the backup), surcharge in CZK/kWh (distribution, fees, margin) and VAT in %. With 0 and 0 it is the bare exchange price. <b>Cheapest windows</b> (up to 3) for the Cheap electricity screen: name, length and allowed time from–to (also over midnight).</td></tr>
       <tr><td>ČHMI weather station</td><td>station for the Measurements screen (14 main ones, or your own WSI code)</td></tr>
       <tr><td>Display brightness</td><td>day, evening and night with start time and brightness; backlight pin if the module has one</td></tr>
+      <tr><td>Day / night theme</td><td><b>light theme</b> (white background, dark text) during the day and dark at night. Switching: always dark / always light (manual) / <b>by set times</b> (light from, dark from) / <b>automatically by sunrise and sunset</b> at the device location, with an offset in minutes. Tick which screens use the light theme (default only Aircraft detail; weather radar and note have their own colours). Airline logos are drawn on white without a black background.</td></tr>
       <tr><td>Time (NTP)</td><td>primary and backup NTP server (default pool.ntp.org and time.google.com, or e.g. your router)</td></tr>
       <tr><td>Firmware</td><td>version, automatic updates and the button “Check and install”</td></tr>
     </tbody></table></div>
   <p>After <b>Save and restart</b> the page waits until the device is back up and returns to the settings by itself. If a password is set, it shows the user name to log in with.</p>
-  <p>The <b>System information</b> link (<code>/system</code>) has a <b>Screen</b> section at the top: you see what is on the display right now and can switch to another enabled screen with the buttons. Below it is the <b>Note</b> field: write a text, choose text and background colour, size, bold, italic or underline, optionally <b>blinking</b>, and click “Save and show”. The text appears on the display right away, full screen. A blinking note stays on screen until you acknowledge it with the button. The page also shows live every 2 s:</p>
+  <p>The <b>System information</b> link (<code>/system</code>) has a <b>Screen</b> section at the top: you see what is on the display right now and can switch to another enabled screen with the buttons. Below it is the <b>Note</b> field: write a text, choose text and background colour, size, bold, italic or underline, optionally <b>blinking</b>, and click “Save and show”. The text appears on the display right away, full screen. A blinking note stays on screen until you acknowledge it with the button. The page also shows live every 3 s:</p>
   <ul class="plain">
     <li>chip temperature, CPU load, RAM and flash,</li>
     <li>WiFi, uptime and the reason for the last restart,</li>
-    <li>status of all data sources: aircraft, forecast, weather radar, logos, routes, electricity price, cheapest windows, interesting aircraft, time and updates,</li>
+    <li>status of all data sources: aircraft, forecast, weather radar, logos, routes, electricity price, cheapest windows, interesting aircraft, time and updates, and the current display theme (light / dark, today’s sunrise and sunset),</li>
     <li>statistics of your <b>own receiver</b>: aircraft with position, the farthest aircraft, today’s range record, messages/s and signal,</li>
     <li><b>settings backup</b>: download to a file (optionally with passwords) and restore from a file.</li>
   </ul>
@@ -1860,15 +1862,16 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <tr><td>Strom-Spotpreis</td><td>Datenquelle (spotovaelektrina.cz oder spotovky.cz, die andere ist Reserve), Aufschlag in CZK/kWh (Netz, Gebühren, Marge) und MwSt. in %. Bei 0 und 0 ist es der reine Börsenpreis. <b>Günstigste Zeitfenster</b> (bis zu 3) für den Bildschirm Günstiger Strom: Name, Dauer und erlaubte Zeit von–bis (auch über Mitternacht).</td></tr>
       <tr><td>ČHMI-Wetterstation</td><td>Station für den Bildschirm Messungen (14 Hauptstationen oder eigener WSI-Code)</td></tr>
       <tr><td>Display-Helligkeit</td><td>Tag, Abend und Nacht mit Beginn und Helligkeit; Pin der Hintergrundbeleuchtung, falls das Modul einen hat</td></tr>
+      <tr><td>Tag-/Nachtdesign</td><td><b>helles Design</b> (weißer Hintergrund, dunkler Text) tagsüber und dunkles nachts. Umschaltung: immer dunkel / immer hell (manuell) / <b>nach eingestellter Zeit</b> (hell ab, dunkel ab) / <b>automatisch nach Sonnenauf- und -untergang</b> am Gerätestandort, mit Versatz in Minuten. Du hakst an, welche Bildschirme das helle Design nutzen (Standard nur Flugzeugdetail; Wetterradar und Notiz haben eigene Farben). Airline-Logos werden auf Weiß ohne schwarzen Hintergrund gezeichnet.</td></tr>
       <tr><td>Zeit (NTP)</td><td>Haupt- und Reserve-NTP-Server (Standard pool.ntp.org und time.google.com, oder z. B. dein Router)</td></tr>
       <tr><td>Firmware</td><td>Version, automatische Updates und die Taste „Prüfen und installieren“</td></tr>
     </tbody></table></div>
   <p>Nach <b>Speichern und neu starten</b> wartet die Seite, bis das Gerät wieder läuft, und kehrt selbst zu den Einstellungen zurück. Ist ein Passwort gesetzt, zeigt sie den Benutzernamen zum Anmelden.</p>
-  <p>Der Link <b>Systeminformationen</b> (<code>/system</code>) hat oben den Bereich <b>Bildschirm</b>: Du siehst, was gerade angezeigt wird, und wechselst per Tasten zu einem anderen aktiven Bildschirm. Darunter ist das Feld <b>Notiz</b>: Text eingeben, Text- und Hintergrundfarbe, Größe, fett, kursiv oder unterstrichen, eventuell <b>Blinken</b> wählen und auf „Speichern und anzeigen“ klicken. Der Text erscheint sofort bildschirmfüllend. Eine blinkende Notiz bleibt sichtbar, bis du sie mit der Taste bestätigst. Außerdem zeigt die Seite live alle 2 s:</p>
+  <p>Der Link <b>Systeminformationen</b> (<code>/system</code>) hat oben den Bereich <b>Bildschirm</b>: Du siehst, was gerade angezeigt wird, und wechselst per Tasten zu einem anderen aktiven Bildschirm. Darunter ist das Feld <b>Notiz</b>: Text eingeben, Text- und Hintergrundfarbe, Größe, fett, kursiv oder unterstrichen, eventuell <b>Blinken</b> wählen und auf „Speichern und anzeigen“ klicken. Der Text erscheint sofort bildschirmfüllend. Eine blinkende Notiz bleibt sichtbar, bis du sie mit der Taste bestätigst. Außerdem zeigt die Seite live alle 3 s:</p>
   <ul class="plain">
     <li>Chiptemperatur, CPU-Last, RAM und Flash,</li>
     <li>WLAN, Laufzeit und Grund des letzten Neustarts,</li>
-    <li>Status aller Datenquellen: Flugzeuge, Vorhersage, Wetterradar, Logos, Routen, Strompreis, günstigste Zeitfenster, interessante Flugzeuge, Zeit und Updates,</li>
+    <li>Status aller Datenquellen: Flugzeuge, Vorhersage, Wetterradar, Logos, Routen, Strompreis, günstigste Zeitfenster, interessante Flugzeuge, Zeit und Updates, sowie das aktuelle Display-Design (hell / dunkel, heutiger Sonnenauf- und -untergang),</li>
     <li>Statistik des <b>eigenen Empfängers</b>: Flugzeuge mit Position, das entfernteste Flugzeug, heutiger Reichweitenrekord, Nachrichten/s und Signal,</li>
     <li><b>Sicherung der Einstellungen</b>: Download in eine Datei (optional mit Passwörtern) und Wiederherstellen aus einer Datei.</li>
   </ul>
@@ -2463,15 +2466,16 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <tr><td>Prezzo spot dell’elettricità</td><td>fonte dati (spotovaelektrina.cz o spotovky.cz, l’altra è di riserva), supplemento in CZK/kWh (distribuzione, oneri, margine) e IVA in %. Con 0 e 0 è il prezzo di borsa puro. <b>Finestre più convenienti</b> (fino a 3) per la schermata Elettricità economica: nome, durata e orario consentito da–a (anche oltre la mezzanotte).</td></tr>
       <tr><td>Stazione meteo ČHMI</td><td>stazione per la schermata Misure (14 principali o codice WSI proprio)</td></tr>
       <tr><td>Luminosità del display</td><td>giorno, sera e notte con orario d’inizio e luminosità; pin della retroilluminazione, se il modulo lo ha</td></tr>
+      <tr><td>Tema giorno / notte</td><td><b>tema chiaro</b> (sfondo bianco, testo scuro) di giorno e scuro di notte. Commutazione: sempre scuro / sempre chiaro (manuale) / <b>secondo orari impostati</b> (chiaro dalle, scuro dalle) / <b>automatico con alba e tramonto</b> nella posizione del dispositivo, con scostamento in minuti. Spunti le schermate che usano il tema chiaro (predefinito solo Dettaglio aereo; radar meteo e nota hanno colori propri). I loghi delle compagnie sono disegnati sul bianco senza sfondo nero.</td></tr>
       <tr><td>Ora (NTP)</td><td>server NTP principale e di riserva (predefiniti pool.ntp.org e time.google.com, o ad es. il router)</td></tr>
       <tr><td>Firmware</td><td>versione, aggiornamenti automatici e il pulsante «Verifica e installa»</td></tr>
     </tbody></table></div>
   <p>Dopo <b>Salva e riavvia</b> la pagina attende che il dispositivo riparta e torna da sola alle impostazioni. Se è impostata una password, mostra il nome utente con cui accedere.</p>
-  <p>Il link <b>Informazioni di sistema</b> (<code>/system</code>) ha in alto la sezione <b>Schermata</b>: vedi cosa c’è ora sul display e con i pulsanti passi a un’altra schermata attiva. Sotto c’è il campo <b>Nota</b>: scrivi il testo, scegli colore del testo e dello sfondo, dimensione, grassetto, corsivo o sottolineato, eventualmente il <b>lampeggio</b>, e clicca «Salva e mostra». Il testo appare subito a tutto schermo. Una nota lampeggiante resta visibile finché non la confermi con il tasto. Inoltre la pagina mostra in tempo reale ogni 2 s:</p>
+  <p>Il link <b>Informazioni di sistema</b> (<code>/system</code>) ha in alto la sezione <b>Schermata</b>: vedi cosa c’è ora sul display e con i pulsanti passi a un’altra schermata attiva. Sotto c’è il campo <b>Nota</b>: scrivi il testo, scegli colore del testo e dello sfondo, dimensione, grassetto, corsivo o sottolineato, eventualmente il <b>lampeggio</b>, e clicca «Salva e mostra». Il testo appare subito a tutto schermo. Una nota lampeggiante resta visibile finché non la confermi con il tasto. Inoltre la pagina mostra in tempo reale ogni 3 s:</p>
   <ul class="plain">
     <li>temperatura del chip, carico CPU, RAM e flash,</li>
     <li>WiFi, tempo di attività e motivo dell’ultimo riavvio,</li>
-    <li>stato di tutte le fonti dati: aerei, previsioni, radar meteo, loghi, rotte, prezzo dell’elettricità, finestre più convenienti, aerei interessanti, ora e aggiornamenti,</li>
+    <li>stato di tutte le fonti dati: aerei, previsioni, radar meteo, loghi, rotte, prezzo dell’elettricità, finestre più convenienti, aerei interessanti, ora e aggiornamenti, e il tema attuale del display (chiaro / scuro, alba e tramonto di oggi),</li>
     <li>statistiche del <b>ricevitore proprio</b>: aerei con posizione, l’aereo più lontano, record di portata di oggi, messaggi/s e segnale,</li>
     <li><b>backup delle impostazioni</b>: scaricamento in un file (opzionalmente con le password) e ripristino da file.</li>
   </ul>
@@ -3066,15 +3070,16 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <tr><td>Preço spot da eletricidade</td><td>fonte de dados (spotovaelektrina.cz ou spotovky.cz, a outra é a reserva), acréscimo em CZK/kWh (distribuição, taxas, margem) e IVA em %. Com 0 e 0 é o preço bruto da bolsa. <b>Janelas mais baratas</b> (até 3) para o ecrã Eletricidade barata: nome, duração e horário permitido de–até (também passando a meia-noite).</td></tr>
       <tr><td>Estação meteorológica ČHMI</td><td>estação para o ecrã Medições (14 principais ou código WSI próprio)</td></tr>
       <tr><td>Brilho do ecrã</td><td>dia, fim de tarde e noite com hora de início e brilho; pino da retroiluminação, se o módulo o tiver</td></tr>
+      <tr><td>Tema dia / noite</td><td><b>tema claro</b> (fundo branco, texto escuro) durante o dia e escuro à noite. Comutação: sempre escuro / sempre claro (manual) / <b>por horários definidos</b> (claro a partir das, escuro a partir das) / <b>automaticamente pelo nascer e pôr do sol</b> na localização do dispositivo, com desvio em minutos. Marca os ecrãs que usam o tema claro (por omissão só Detalhe do avião; radar meteorológico e nota têm cores próprias). Os logótipos das companhias são desenhados no branco sem fundo preto.</td></tr>
       <tr><td>Hora (NTP)</td><td>servidor NTP principal e de reserva (por omissão pool.ntp.org e time.google.com, ou p. ex. o router)</td></tr>
       <tr><td>Firmware</td><td>versão, atualizações automáticas e o botão «Verificar e instalar»</td></tr>
     </tbody></table></div>
   <p>Depois de <b>Guardar e reiniciar</b> a página espera que o dispositivo volte a arrancar e regressa sozinha às definições. Se houver palavra-passe, mostra o nome de utilizador para entrar.</p>
-  <p>A ligação <b>Informação do sistema</b> (<code>/system</code>) tem no topo a secção <b>Ecrã</b>: vês o que está agora no ecrã e com os botões passas para outro ecrã ativo. Por baixo está o campo <b>Nota</b>: escreve o texto, escolhe a cor do texto e do fundo, o tamanho, negrito, itálico ou sublinhado, eventualmente o <b>piscar</b>, e clica em «Guardar e mostrar». O texto aparece logo no ecrã inteiro. Uma nota a piscar fica visível até a confirmares com o botão. A página mostra ainda em tempo real, a cada 2 s:</p>
+  <p>A ligação <b>Informação do sistema</b> (<code>/system</code>) tem no topo a secção <b>Ecrã</b>: vês o que está agora no ecrã e com os botões passas para outro ecrã ativo. Por baixo está o campo <b>Nota</b>: escreve o texto, escolhe a cor do texto e do fundo, o tamanho, negrito, itálico ou sublinhado, eventualmente o <b>piscar</b>, e clica em «Guardar e mostrar». O texto aparece logo no ecrã inteiro. Uma nota a piscar fica visível até a confirmares com o botão. A página mostra ainda em tempo real, a cada 3 s:</p>
   <ul class="plain">
     <li>temperatura do chip, carga do CPU, RAM e flash,</li>
     <li>WiFi, tempo ligado e motivo do último reinício,</li>
-    <li>estado de todas as fontes de dados: aviões, previsão, radar meteorológico, logótipos, rotas, preço da eletricidade, janelas mais baratas, aviões interessantes, hora e atualizações,</li>
+    <li>estado de todas as fontes de dados: aviões, previsão, radar meteorológico, logótipos, rotas, preço da eletricidade, janelas mais baratas, aviões interessantes, hora e atualizações, e o tema atual do ecrã (claro / escuro, nascer e pôr do sol de hoje),</li>
     <li>estatísticas do <b>recetor próprio</b>: aviões com posição, o avião mais distante, recorde de alcance de hoje, mensagens/s e sinal,</li>
     <li><b>cópia de segurança das definições</b>: transferência para um ficheiro (opcionalmente com palavras-passe) e reposição a partir de um ficheiro.</li>
   </ul>
@@ -3669,15 +3674,16 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <tr><td>Precio spot de la electricidad</td><td>fuente de datos (spotovaelektrina.cz o spotovky.cz, la otra es la reserva), recargo en CZK/kWh (distribución, cargos, margen) e IVA en %. Con 0 y 0 es el precio bruto de la bolsa. <b>Franjas más baratas</b> (hasta 3) para la pantalla Electricidad barata: nombre, duración y horario permitido desde–hasta (también pasando la medianoche).</td></tr>
       <tr><td>Estación meteorológica ČHMI</td><td>estación para la pantalla Mediciones (14 principales o código WSI propio)</td></tr>
       <tr><td>Brillo de la pantalla</td><td>día, tarde y noche con hora de inicio y brillo; pin de la retroiluminación, si el módulo lo tiene</td></tr>
+      <tr><td>Tema día / noche</td><td><b>tema claro</b> (fondo blanco, texto oscuro) de día y oscuro de noche. Cambio: siempre oscuro / siempre claro (manual) / <b>según horas fijadas</b> (claro desde, oscuro desde) / <b>automáticamente según amanecer y atardecer</b> en la ubicación del dispositivo, con desfase en minutos. Marca qué pantallas usan el tema claro (por defecto solo Detalle del avión; el radar meteorológico y la nota tienen colores propios). Los logotipos de las aerolíneas se dibujan sobre blanco sin fondo negro.</td></tr>
       <tr><td>Hora (NTP)</td><td>servidor NTP principal y de respaldo (por defecto pool.ntp.org y time.google.com, o p. ej. tu router)</td></tr>
       <tr><td>Firmware</td><td>versión, actualizaciones automáticas y el botón «Comprobar e instalar»</td></tr>
     </tbody></table></div>
   <p>Tras <b>Guardar y reiniciar</b> la página espera a que el dispositivo vuelva a arrancar y regresa sola a la configuración. Si hay contraseña, muestra el nombre de usuario para entrar.</p>
-  <p>El enlace <b>Información del sistema</b> (<code>/system</code>) tiene arriba la sección <b>Pantalla</b>: ves qué hay ahora en la pantalla y con los botones cambias a otra pantalla activa. Debajo está el campo <b>Nota</b>: escribe el texto, elige el color del texto y del fondo, el tamaño, negrita, cursiva o subrayado, opcionalmente el <b>parpadeo</b>, y pulsa «Guardar y mostrar». El texto aparece al momento a pantalla completa. Una nota parpadeante se queda visible hasta que la confirmes con el botón. Además la página muestra en directo cada 2 s:</p>
+  <p>El enlace <b>Información del sistema</b> (<code>/system</code>) tiene arriba la sección <b>Pantalla</b>: ves qué hay ahora en la pantalla y con los botones cambias a otra pantalla activa. Debajo está el campo <b>Nota</b>: escribe el texto, elige el color del texto y del fondo, el tamaño, negrita, cursiva o subrayado, opcionalmente el <b>parpadeo</b>, y pulsa «Guardar y mostrar». El texto aparece al momento a pantalla completa. Una nota parpadeante se queda visible hasta que la confirmes con el botón. Además la página muestra en directo cada 3 s:</p>
   <ul class="plain">
     <li>temperatura del chip, carga de CPU, RAM y flash,</li>
     <li>WiFi, tiempo encendido y motivo del último reinicio,</li>
-    <li>estado de todas las fuentes de datos: aviones, previsión, radar meteorológico, logotipos, rutas, precio de la electricidad, franjas más baratas, aviones interesantes, hora y actualizaciones,</li>
+    <li>estado de todas las fuentes de datos: aviones, previsión, radar meteorológico, logotipos, rutas, precio de la electricidad, ventanas más baratas, aviones interesantes, hora y actualizaciones, y el tema actual de la pantalla (claro / oscuro, amanecer y atardecer de hoy),</li>
     <li>estadísticas del <b>receptor propio</b>: aviones con posición, el avión más lejano, récord de alcance de hoy, mensajes/s y señal,</li>
     <li><b>copia de seguridad de la configuración</b>: descarga a un archivo (opcionalmente con contraseñas) y restauración desde un archivo.</li>
   </ul>
@@ -4272,15 +4278,16 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <tr><td>Giá điện giao ngay</td><td>nguồn dữ liệu (spotovaelektrina.cz hoặc spotovky.cz, nguồn kia là dự phòng), phụ phí theo CZK/kWh (phân phối, phí, lợi nhuận) và VAT theo %. Với 0 và 0 là giá sàn giao dịch thuần. <b>Khung giờ rẻ nhất</b> (tối đa 3) cho màn hình Điện giá rẻ: tên, thời lượng và khoảng thời gian cho phép từ–đến (kể cả qua nửa đêm).</td></tr>
       <tr><td>Trạm khí tượng ČHMI</td><td>trạm cho màn hình Số đo (14 trạm chính hoặc mã WSI riêng)</td></tr>
       <tr><td>Độ sáng màn hình</td><td>ngày, tối và đêm với giờ bắt đầu và độ sáng; chân đèn nền nếu module có</td></tr>
+      <tr><td>Giao diện ngày / đêm</td><td><b>giao diện sáng</b> (nền trắng, chữ tối) ban ngày và tối vào ban đêm. Chuyển đổi: luôn tối / luôn sáng (thủ công) / <b>theo giờ đã đặt</b> (sáng từ, tối từ) / <b>tự động theo bình minh và hoàng hôn</b> tại vị trí thiết bị, có độ lệch tính bằng phút. Đánh dấu các màn hình dùng giao diện sáng (mặc định chỉ Chi tiết máy bay; radar thời tiết và ghi chú có màu riêng). Logo hãng bay được vẽ trên nền trắng, không có nền đen.</td></tr>
       <tr><td>Thời gian (NTP)</td><td>máy chủ NTP chính và dự phòng (mặc định pool.ntp.org và time.google.com, hoặc ví dụ router của bạn)</td></tr>
       <tr><td>Firmware</td><td>phiên bản, tự động cập nhật và nút „Kiểm tra và cài đặt“</td></tr>
     </tbody></table></div>
   <p>Sau khi bấm <b>Lưu và khởi động lại</b>, trang sẽ chờ thiết bị khởi động xong và tự quay về trang cài đặt. Nếu đã đặt mật khẩu, trang hiện tên người dùng để đăng nhập.</p>
-  <p>Liên kết <b>Thông tin hệ thống</b> (<code>/system</code>) có mục <b>Màn hình</b> ở trên cùng: bạn thấy màn hình nào đang hiển thị và dùng các nút để chuyển sang màn hình khác đang bật. Bên dưới là ô <b>Ghi chú</b>: nhập văn bản, chọn màu chữ và màu nền, cỡ chữ, đậm, nghiêng hoặc gạch chân, có thể chọn <b>nhấp nháy</b>, rồi bấm „Lưu và hiển thị“. Văn bản hiện ngay toàn màn hình. Ghi chú nhấp nháy sẽ hiển thị cho đến khi bạn xác nhận bằng nút. Ngoài ra trang còn hiển thị trực tiếp mỗi 2 giây:</p>
+  <p>Liên kết <b>Thông tin hệ thống</b> (<code>/system</code>) có mục <b>Màn hình</b> ở trên cùng: bạn thấy màn hình nào đang hiển thị và dùng các nút để chuyển sang màn hình khác đang bật. Bên dưới là ô <b>Ghi chú</b>: nhập văn bản, chọn màu chữ và màu nền, cỡ chữ, đậm, nghiêng hoặc gạch chân, có thể chọn <b>nhấp nháy</b>, rồi bấm „Lưu và hiển thị“. Văn bản hiện ngay toàn màn hình. Ghi chú nhấp nháy sẽ hiển thị cho đến khi bạn xác nhận bằng nút. Ngoài ra trang còn hiển thị trực tiếp mỗi 3 giây:</p>
   <ul class="plain">
     <li>nhiệt độ chip, tải CPU, RAM và flash,</li>
     <li>WiFi, thời gian chạy và lý do khởi động lại lần cuối,</li>
-    <li>trạng thái của mọi nguồn dữ liệu: máy bay, dự báo, radar thời tiết, logo, hành trình, giá điện, khung giờ rẻ nhất, máy bay đáng chú ý, thời gian và cập nhật,</li>
+    <li>trạng thái mọi nguồn dữ liệu: máy bay, dự báo, radar thời tiết, logo, đường bay, giá điện, khung giờ rẻ nhất, máy bay đáng chú ý, thời gian và cập nhật, cùng giao diện màn hình hiện tại (sáng / tối, bình minh và hoàng hôn hôm nay),</li>
     <li>thống kê <b>máy thu riêng</b>: máy bay có vị trí, máy bay xa nhất, kỷ lục tầm thu hôm nay, tin nhắn/giây và tín hiệu,</li>
     <li><b>sao lưu cài đặt</b>: tải xuống thành tệp (tùy chọn kèm mật khẩu) và khôi phục từ tệp.</li>
   </ul>

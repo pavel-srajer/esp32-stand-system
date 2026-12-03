@@ -641,15 +641,16 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <tr><td>Spotová cena elektřiny</td><td>zdroj dat (spotovaelektrina.cz nebo spotovky.cz, druhý je záloha), přirážka v Kč/kWh (distribuce, poplatky, marže) a DPH v %. Při 0 a 0 je to holá burzovní cena. <b>Nejlevnější okna</b> (až 3) pro obrazovku Levná elektřina: název, délka a povolený čas od–do (i přes půlnoc).</td></tr>
       <tr><td>Meteostanice ČHMI</td><td>stanice pro obrazovku Měření (14 hlavních, nebo vlastní WSI kód)</td></tr>
       <tr><td>Jas displeje</td><td>den, večer a noc se začátkem a jasem; pin podsvícení, pokud ho modul má</td></tr>
+      <tr><td>Denní / noční motiv</td><td><b>světlý motiv</b> (bílé pozadí, tmavý text) ve dne a tmavý v noci. Přepínání: vždy tmavý / vždy světlý (ručně) / <b>podle času</b> (světlý od, tmavý od) / <b>automaticky podle východu a západu slunce</b> v místě zařízení, s posunem v minutách. Zaškrtneš, na kterých obrazovkách se má světlý motiv použít (výchozí jen Detail letadla; meteoradar a poznámka mají vlastní barvy). Loga společností se na bílé kreslí bez černého pozadí.</td></tr>
       <tr><td>Čas (NTP)</td><td>hlavní a záložní NTP server (výchozí pool.ntp.org a time.google.com, třeba i tik.cesnet.cz nebo router)</td></tr>
       <tr><td>Firmware</td><td>verze, automatické aktualizace a tlačítko „Zkontrolovat a nainstalovat“</td></tr>
     </tbody></table></div>
   <p>Po <b>Uložit a restartovat</b> stránka počká, až zařízení znovu naběhne, a sama se vrátí do nastavení. Když je zapnuté heslo, ukáže jméno, pod kterým se přihlásit.</p>
-  <p>Odkaz <b>Systémové informace</b> (<code>/system</code>) má nahoře sekci <b>Obrazovka</b>: vidíš, co je právě na displeji, a tlačítky přepneš na jinou zapnutou obrazovku. Pod ní je pole <b>Poznámka</b>: napiš text, vyber barvu textu a pozadí, velikost, tučné, kurzívu nebo podtržení, případně <b>blikání</b>, a klikni na „Uložit a zobrazit“. Text se hned objeví na displeji přes celou obrazovku. Blikající poznámka zůstane zobrazená, dokud blikání nepotvrdíš stiskem tlačítka. Dál stránka ukazuje živě každé 2 s:</p>
+  <p>Odkaz <b>Systémové informace</b> (<code>/system</code>) má nahoře sekci <b>Obrazovka</b>: vidíš, co je právě na displeji, a tlačítky přepneš na jinou zapnutou obrazovku. Pod ní je pole <b>Poznámka</b>: napiš text, vyber barvu textu a pozadí, velikost, tučné, kurzívu nebo podtržení, případně <b>blikání</b>, a klikni na „Uložit a zobrazit“. Text se hned objeví na displeji přes celou obrazovku. Blikající poznámka zůstane zobrazená, dokud blikání nepotvrdíš stiskem tlačítka. Dál stránka ukazuje živě každé 3 s:</p>
   <ul class="plain">
     <li>teplotu čipu, vytížení CPU, RAM a flash,</li>
     <li>WiFi, dobu běhu a důvod posledního restartu,</li>
-    <li>stav všech zdrojů dat: letadla, předpověď, meteoradar, loga, trasy, cena elektřiny, nejlevnější okna, zajímavá letadla, čas a aktualizace,</li>
+    <li>stav všech zdrojů dat: letadla, předpověď, meteoradar, loga, trasy, cena elektřiny, nejlevnější okna, zajímavá letadla, čas a aktualizace, a aktuální motiv displeje (světlý / tmavý, dnešní východ a západ slunce),</li>
     <li>statistiky <b>vlastního přijímače</b>: letadla s polohou, nejvzdálenější letadlo, rekord dosahu dnes, zprávy/s a signál,</li>
     <li><b>zálohu nastavení</b>: stažení do souboru (volitelně s hesly) a obnovení ze souboru.</li>
   </ul>

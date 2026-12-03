@@ -1798,5 +1798,110 @@
   " (ligação/RAM)",
   " (conexión/RAM)",
   " (kết nối/RAM)"
+ ],
+ "light": [
+  "claro",
+  "claro",
+  "sáng"
+ ],
+ "dark": [
+  "escuro",
+  "oscuro",
+  "tối"
+ ],
+ "always": [
+  "sempre",
+  "siempre",
+  "luôn luôn"
+ ],
+ "waiting for time (NTP)": [
+  "a aguardar hora (NTP)",
+  "esperando la hora (NTP)",
+  "đang chờ giờ (NTP)"
+ ],
+ "by time": [
+  "por horário",
+  "por horario",
+  "theo giờ"
+ ],
+ "by sun": [
+  "pelo sol",
+  "por el sol",
+  "theo mặt trời"
+ ],
+ "polar day": [
+  "dia polar",
+  "día polar",
+  "ngày địa cực"
+ ],
+ "polar night": [
+  "noite polar",
+  "noche polar",
+  "đêm địa cực"
+ ],
+ "Day / night theme": [
+  "Tema dia / noite",
+  "Tema día / noche",
+  "Giao diện ngày / đêm"
+ ],
+ "During the day, selected screens can use a light theme (white background, dark text); at night they stay dark.": [
+  "Durante o dia, os ecrãs escolhidos podem usar um tema claro (fundo branco, texto escuro); à noite ficam escuros.",
+  "Durante el día, las pantallas elegidas pueden usar un tema claro (fondo blanco, texto oscuro); de noche siguen oscuras.",
+  "Ban ngày, các màn hình đã chọn có thể dùng giao diện sáng (nền trắng, chữ tối); ban đêm vẫn tối."
+ ],
+ "Switching": [
+  "Comutação",
+  "Cambio",
+  "Chuyển đổi"
+ ],
+ "always dark (night)": [
+  "sempre escuro (noite)",
+  "siempre oscuro (noche)",
+  "luôn tối (đêm)"
+ ],
+ "always light (day)": [
+  "sempre claro (dia)",
+  "siempre claro (día)",
+  "luôn sáng (ngày)"
+ ],
+ "by set times": [
+  "por horários definidos",
+  "según horas fijadas",
+  "theo giờ đã đặt"
+ ],
+ "automatically by sunrise and sunset": [
+  "automaticamente pelo nascer e pôr do sol",
+  "automáticamente según amanecer y atardecer",
+  "tự động theo bình minh và hoàng hôn"
+ ],
+ "Light from": [
+  "Claro a partir das",
+  "Claro desde",
+  "Sáng từ"
+ ],
+ "Dark from": [
+  "Escuro a partir das",
+  "Oscuro desde",
+  "Tối từ"
+ ],
+ "Offset (min)": [
+  "Desvio (min)",
+  "Desfase (min)",
+  "Độ lệch (phút)"
+ ],
+ "Calculated from the device location (latitude and longitude above), offline. A positive offset switches to light after sunrise and to dark before sunset (by that many minutes); negative the other way.": [
+  "Calculado a partir da localização do dispositivo (latitude e longitude acima), sem internet. Um desvio positivo muda para claro depois do nascer do sol e para escuro antes do pôr do sol (por esses minutos); negativo ao contrário.",
+  "Calculado a partir de la ubicación del dispositivo (latitud y longitud arriba), sin internet. Un desfase positivo cambia a claro después del amanecer y a oscuro antes del atardecer (esos minutos); negativo al revés.",
+  "Tính từ vị trí thiết bị (vĩ độ và kinh độ ở trên), không cần internet. Độ lệch dương chuyển sang sáng sau bình minh và sang tối trước hoàng hôn (bằng số phút đó); âm thì ngược lại."
+ ],
+ "Light theme during the day on screens": [
+  "Tema claro durante o dia nos ecrãs",
+  "Tema claro de día en las pantallas",
+  "Giao diện sáng ban ngày trên các màn hình"
+ ],
+ "Display theme": [
+  "Tema do ecrã",
+  "Tema de la pantalla",
+  "Giao diện màn hình"
  ]
 }

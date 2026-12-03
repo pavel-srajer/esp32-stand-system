@@ -84,6 +84,12 @@ struct Settings {
   int alertMask = 0;
   String watchList = "";  // registrace, typy, hex nebo začátky volacích znaků oddělené čárkou
   int alertSec = 60;      // jak dlouho upozornění bliká (pokud ho nepotvrdíš tlačítkem)
+  // denní (světlý, bílé pozadí) / noční (tmavý) motiv obrazovek
+  int themeMode = 0;        // 0 vždy tmavý, 1 vždy světlý, 2 podle času, 3 podle východu a západu slunce
+  int themeScreens = 0x02;  // obrazovky se světlým motivem ve dne (bit = index obrazovky, výchozí jen detail)
+  int themeLight = 7 * 60;  // režim "podle času": světlý od (minuty od půlnoci)
+  int themeDark = 19 * 60;  // … tmavý od
+  int themeSunOfs = 0;      // režim "podle slunce": posun v minutách (+ = světlý později a tmavý dřív)
 };
 
 extern Settings gCfg;
