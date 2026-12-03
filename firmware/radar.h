@@ -6,7 +6,8 @@
 // komprimované (RLE, barvy RGB332), aby se jich do RAM ESP32-C3 vešlo víc.
 
 #define RADAR_N 120          // rozlišení uloženého snímku (na displeji ×2)
-#define RADAR_FRAMES 6       // počet snímků animace (6 × 5 min = 30 min)
+#include "board.h"
+#define RADAR_FRAMES BOARD_RADAR_FRAMES  // počet snímků animace (C3: 30 min, S3: 1 h)
 
 // Síťová úloha: obnoví seznam snímků a stáhne chybějící. radiusKm = poloměr výřezu.
 bool radarUpdate(float radiusKm);

@@ -2,7 +2,7 @@
 
 [Česky](README.md) · **English**
 
-A desk display built on an **ESP32-C3 Super Mini** with a round **GC9A01 1.28"** display (240×240):
+A desk display built on an **ESP32-C3 Super Mini** or **ESP32-S3 Super Mini** with a round **GC9A01 1.28"** display (240×240):
 nearby aircraft (ADS-B) with logo and route, weather forecast and alerts, the animated ČHMI weather radar
 with an analysis of “when will it start raining at your place”, the spot electricity price and a clock with name days.
 It is set up from your phone through a WiFi hotspot and updates itself from GitHub Releases (OTA).
@@ -14,7 +14,7 @@ Detailed illustrated guide (7 languages, switcher at the top): [`docs/navod.html
 
 ## Screens and controls
 
-Everything is controlled with one **BOOT** button (GPIO 9):
+Everything is controlled with one **BOOT** button soldered on the board (GPIO 9 on the C3, GPIO 0 on the S3):
 
 - **Short press:** next enabled screen.
 - **Long press (0.7–5 s):** an action depending on the screen, see the table.
@@ -25,7 +25,7 @@ Everything is controlled with one **BOOT** button (GPIO 9):
 | **Aircraft radar** | aircraft around your home, coloured by altitude, the nearest one at the bottom | range 10 / 25 / 50 / 100 km |
 | **Aircraft detail** | airline logo and name, callsign, route (PRG → LHR), type, registration, altitude, speed, track, distance. What is shown is chosen on the web. Aircraft in range can cycle automatically (interval set on the web) | next aircraft |
 | **Forecast** | current weather with an icon and alerts (rain starts in X min, frost, black ice, strong wind, thunderstorms, snow, heat), outlook for 2–8 h | refresh |
-| **ČHMI weather radar** | animation of precipitation over the last 30 min on an outline map. Below is an analysis, e.g. “Rain 12 km W, arrives in ~25 min”, plus the speed and direction of movement | radius 25 / 50 / 100 / 200 km |
+| **ČHMI weather radar** | animation of precipitation over the last 30 min (1 h on the S3) on an outline map. Below is an analysis, e.g. “Rain 12 km W, arrives in ~25 min”, plus the speed and direction of movement | radius 25 / 50 / 100 / 200 km |
 | **ČHMI station measurements** | temperature, humidity, pressure, wind, precipitation (off by default) | refresh |
 | **Clock** | time, date, name day, public holidays (including Easter), temperature, number of aircraft (only when Radar or Detail is enabled too), IP address | refresh |
 | **Spot electricity price** | current quarter hour in CZK/kWh (3 decimal places), next quarter hour, chart of the day in 15-min steps, cheapest and most expensive time (off by default) | tomorrow for 30 s |
@@ -72,7 +72,7 @@ If the device fails to connect to the saved WiFi three times after power-on (abo
 **Save and restart** stores the settings and restarts the device. The page waits until the device is back up (a few seconds) and returns to the settings by itself; with a password set it shows the user name to log in with. During the first setup through the hotspot the device moves to your home network and you can simply close the page.
 
 **Brightness and backlight pin:**
-- **Module with a BL/BLK pin:** connect it to a free GPIO (5, 6, 7, 20 or 21) and select it in the settings. Brightness is then controlled by PWM on the backlight.
+- **Module with a BL/BLK pin:** connect it to a free GPIO (on the C3 5, 6, 7, 20 or 21, on the S3 5–9 or 11–13) and select it in the settings. Brightness is then controlled by PWM on the backlight.
 - **Module without a BL pin** (most 7-pin ones): the backlight is always on and only the image is dimmed. A black background therefore still glows slightly.
 
 **System information** (`http://<device IP>/system`) refreshes every 2 s. It shows:
@@ -95,13 +95,14 @@ At the top is the **Screen** section: it shows what is on the display right now 
 
 ### Releasing a new version
 
-Change the number in the **`VERSION`** file (e.g. `0.11.0`) and push to `main`. You can also do it in the GitHub editor. The number must go up. GitHub Actions (`.github/workflows/firmware.yml`) then creates the tag `v0.11.0` and a Release with three files:
+Change the number in the **`VERSION`** file (e.g. `0.11.0`) and push to `main`. You can also do it in the GitHub editor. The number must go up. GitHub Actions (`.github/workflows/firmware.yml`) then creates the tag `v0.11.0` and a Release with the files sorted by board:
 
 | File | Purpose |
 |---|---|
-| `firmware.bin` | update over WiFi (OTA), downloaded by the devices |
-| `firmware-full.bin` | complete image for the first flash over USB (address `0x0`) |
-| `esp32-stand-system-arduino-vX.Y.Z.zip` | the `firmware/` folder for the Arduino IDE with the version number and a guide |
+| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: folder `esp32-c3/` with `firmware-full-ESP32-C3-vX.Y.Z.bin` for the first flash over USB (address `0x0`), the guide `NAHRANI.txt` and the `arduino/firmware/` folder for the Arduino IDE (with the version and board included) |
+| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: the same for the S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
+| `firmware.bin` | ESP32-C3: update over WiFi (OTA), the devices fetch it themselves. The name must stay for devices running older versions |
+| `firmware-s3.bin` | ESP32-S3: update over WiFi (OTA), the devices fetch it themselves |
 
 Pushing a `vX.Y.Z` tag by hand works too. Every push to `main` is built automatically. Before the build, checks run that stop the release on error:
 - `tools/check_web_js.py` – JavaScript syntax of the web pages in all 7 languages (a wrong character in a translation would break the map and controls),
@@ -110,35 +111,57 @@ Pushing a `vX.Y.Z` tag by hand works too. Every push to `main` is built automati
 
 ## Wiring
 
-| Display | ESP32-C3 |
-|---|---|
-| VCC | 3V3 |
-| GND | GND |
-| RST | GPIO 0 |
-| CS | GPIO 1 |
-| DC | GPIO 10 |
-| SDA (MOSI) | GPIO 3 |
-| SCL (SCLK) | GPIO 4 |
-| BL (if present) | optionally GPIO 5/6/7/20/21 |
+| Display | ESP32-C3 Super Mini | ESP32-S3 Super Mini |
+|---|---|---|
+| VCC | 3V3 | 3V3 |
+| GND | GND | GND |
+| RST | GPIO 0 | **GPIO 2** (or directly 3V3) |
+| CS | GPIO 1 | GPIO 1 |
+| DC | GPIO 10 | GPIO 10 |
+| SDA (MOSI) | GPIO 3 | GPIO 3 |
+| SCL (SCLK) | GPIO 4 | GPIO 4 |
+| BL (if present) | optionally GPIO 5/6/7/20/21 | optionally GPIO 5–9/11–13 |
+| BOOT button (on the board) | GPIO 9 | GPIO 0 |
 
-The display pins are configured in `firmware/display.h`.
+**ESP32-S3:** the wiring is the same as on the C3, only the display RST goes to GPIO 2. On the S3, GPIO 0 is the BOOT button and pressing it would reset the display. Do not put the backlight on GPIO 19/20, those belong to USB.
+
+Pins and other board differences are in `firmware/board.h`, the display configuration in `firmware/display.h`.
+
+### ESP32-C3 vs. ESP32-S3
+
+The code is shared; the board is detected at build time from the chip (PlatformIO `esp32c3` / `esp32s3`, in the Arduino IDE from the selected board).
+
+| | ESP32-C3 Super Mini | ESP32-S3 Super Mini |
+|---|---|---|
+| CPU | 1 core 160 MHz | 2 cores 240 MHz with FPU |
+| Radar animation | 6 frames (30 min) | 12 frames (1 h) |
+| Display SPI | 40 MHz | 80 MHz (smoother animation) |
+| Own aircraft receiver | every 5 s | every 2 s |
+| Flight route cache | 6 | 12 |
+| WiFi TX power | reduced (poor antenna) | full |
+| Release files | `esp32-c3-vX.Y.Z.zip`, OTA `firmware.bin` | `esp32-s3-vX.Y.Z.zip`, OTA `firmware-s3.bin` |
+
+The S3 build targets the common variant with 4 MB flash and 2 MB PSRAM (ESP32-S3FH4R2 chip) and also works on boards with more flash. Public aircraft APIs (15 s), the ČHMI radar (5 min) and weather (10 min) are fetched equally often on both boards, because the data is not published more often or the APIs do not allow it.
 
 ## First flash over USB
 
-**A) Prebuilt image from a Release (easiest).** Download `firmware-full.bin` and flash it to address `0x0` in the browser via https://espressif.github.io/esptool-js/, or with:
+**A) Prebuilt image from a Release (easiest).** Download the package for your board, `esp32-c3-vX.Y.Z.zip` or `esp32-s3-vX.Y.Z.zip`, unzip it and flash `firmware-full-ESP32-C3-vX.Y.Z.bin` or `firmware-full-ESP32-S3-vX.Y.Z.bin` to address `0x0` in the browser via https://espressif.github.io/esptool-js/, or with:
 
 ```bash
-esptool.py --chip esp32c3 write_flash 0x0 firmware-full.bin
+esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full-ESP32-C3-vX.Y.Z.bin   # ESP32-C3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z.bin   # ESP32-S3
 ```
 
-**B) Arduino IDE.** Download `esp32-stand-system-arduino-vX.Y.Z.zip` from the Release, unzip it and open `firmware/firmware.ino`. The code is in the `.cpp`/`.h` files in the same folder. `fw_version.h` carries the version number, so automatic updates work too.
+**B) Arduino IDE.** Download the package for your board from the Release (`esp32-c3-vX.Y.Z.zip` or `esp32-s3-vX.Y.Z.zip`), unzip it and open `arduino/firmware/firmware.ino`. If a different board is selected in the Arduino IDE, the build stops with an error saying what to choose. The code is in the `.cpp`/`.h` files in the same folder. `fw_version.h` carries the version number, so automatic updates work too.
 - Board (esp32 by Espressif 2.0.17): **ESP32C3 Dev Module**, *USB CDC On Boot: Enabled*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
+- For the ESP32-S3: **ESP32S3 Dev Module**, *USB CDC On Boot: Enabled*, *Flash Size: 4MB*, *PSRAM: QSPI PSRAM*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - Libraries: **LovyanGFX 1.2.7**, **ArduinoJson 7.2.1**, **PNGdec 1.1.7**.
 
 **C) PlatformIO**
 
 ```bash
-pio run -t upload && pio device monitor
+pio run -e esp32c3 -t upload && pio device monitor   # ESP32-C3
+pio run -e esp32s3 -t upload && pio device monitor   # ESP32-S3
 ```
 
 If the board does not want to flash, hold BOOT, press RESET and release BOOT.
@@ -186,7 +209,8 @@ All of them are free and need no registration.
 | `docs/src/navod.cs.html` | the guide – **source** in Czech (edit it here) |
 | `docs/i18n/navod.<lang>.json` | guide translations (en, de, it, pt, es, vi) per paragraph, keyed by the Czech text |
 | `tools/make_docs.py` | builds `docs/navod.html` (all languages + switcher) and lists untranslated paragraphs; `--dump` prints the Czech blocks |
-| `firmware/display.h` | display pins and configuration |
+| `firmware/board.h` | ESP32-C3 / ESP32-S3 differences (pins, button, limits, OTA file) |
+| `firmware/display.h` | display configuration |
 | `firmware/fonts_cz.h` | font with accents, generated by `tools/make_fonts.py` |
 | `firmware/mapdata.h` | outline map, generated by `tools/make_map.py` |
 | `firmware/namedays.h` | Czech name day calendar |
@@ -194,7 +218,7 @@ All of them are free and need no registration.
 
 ## Memory
 
-The ESP32-C3 has no PSRAM and every encrypted connection needs about 45 kB of RAM. Therefore:
+The following applies mainly to the ESP32-C3 (the S3 has more RAM and higher limits in `board.h`). The ESP32-C3 has no PSRAM and every encrypted connection needs about 45 kB of RAM. Therefore:
 - the display is drawn **in thirds** into a 19 kB buffer instead of 57 kB,
 - there is **one static PNG decoder** and PNGs are decoded while downloading,
 - aircraft and electricity prices are read from JSON **one item at a time**,

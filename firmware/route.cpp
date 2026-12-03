@@ -1,10 +1,11 @@
 #include "route.h"
+#include "board.h"
 #include "http_body.h"
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
 
-static const int CACHE = 6;
+static const int CACHE = BOARD_ROUTE_CACHE;
 
 struct Entry {
   char cs[10];

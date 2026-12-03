@@ -2,8 +2,12 @@ name: Firmware
 
 # Každý push / PR: kontrolní build.
 # Nová verze: změň soubor VERSION (např. 0.2.0) a pushni do main – workflow
-# vytvoří tag v0.2.0 a GitHub Release s firmware.bin (pro OTA)
-# a firmware-full.bin (pro první nahrání přes USB na adresu 0x0).
+# vytvoří tag v0.2.0 a GitHub Release se soubory roztříděnými podle desky:
+#   esp32-c3-v0.2.0.zip / esp32-s3-v0.2.0.zip – složka esp32-c3/ resp. esp32-s3/
+#       s firmware-full-ESP32-C3-v0.2.0.bin resp. ...-ESP32-S3-... (první nahrání přes USB na 0x0),
+#       NAHRANI.txt a složkou arduino/firmware/ pro Arduino IDE (s verzí a deskou)
+#   firmware.bin (ESP32-C3) a firmware-s3.bin (ESP32-S3) – aktualizace přes WiFi,
+#       stahují si je zařízení sama (název firmware.bin musí zůstat kvůli starším C3)
 # Funguje i ruční push tagu vX.Y.Z.
 on:
   push:
@@ -69,31 +73,52 @@ jobs:
           VER: ${{ steps.ver.outputs.version }}
         run: |
           export PLATFORMIO_BUILD_FLAGS="-DFW_VERSION=\\\"$VER\\\""
-          pio run -e esp32c3
+          pio run -e esp32c3 -e esp32s3
 
       - name: Sestavení výstupů
         env:
           VER: ${{ steps.ver.outputs.version }}
         run: |
-          B=.pio/build/esp32c3
           BOOT_APP0=$(find ~/.platformio/packages/framework-arduinoespressif32 -name boot_app0.bin | head -1)
-          mkdir dist
-          cp $B/firmware.bin dist/firmware.bin
-          python -m esptool --chip esp32c3 merge_bin -o dist/firmware-full.bin \
-            --flash_mode dio --flash_size 4MB \
-            0x0 $B/bootloader.bin 0x8000 $B/partitions.bin 0xe000 "$BOOT_APP0" 0x10000 $B/firmware.bin
-          # balíček pro Arduino IDE: složka firmware/ (firmware.ino + .cpp/.h) s vloženou verzí
-          mkdir -p pkg/firmware
-          cp firmware/*.ino firmware/*.cpp firmware/*.h pkg/firmware/
-          echo "#define FW_VERSION \"$VER\"" > pkg/firmware/fw_version.h
-          cp docs/ARDUINO_IDE.txt pkg/firmware/ARDUINO_IDE.txt
-          (cd pkg && zip -qr ../dist/esp32-stand-system-arduino-$VER.zip firmware)
-          ls -la dist
+          mkdir -p dist boards
+          # env:přípona OTA souboru:složka:deska:RST displeje:tlačítko BOOT
+          # (OTA soubor C3 se jmenuje firmware.bin kvůli zařízením se staršími verzemi)
+          for E in "esp32c3::esp32-c3:ESP32-C3:GPIO 0:GPIO 9" \
+                   "esp32s3:-s3:esp32-s3:ESP32-S3:GPIO 2:GPIO 0"; do
+            IFS=: read -r ENV SUF DIR NAME RST BTN <<< "$E"
+            B=.pio/build/$ENV
+            mkdir -p boards/$DIR
+            cp $B/firmware.bin dist/firmware$SUF.bin
+            cp $B/firmware.bin boards/$DIR/firmware$SUF.bin
+            FULL=firmware-full-$NAME-$VER.bin
+            python -m esptool --chip $ENV merge_bin -o boards/$DIR/$FULL \
+              --flash_mode dio --flash_size 4MB \
+              0x0 $B/bootloader.bin 0x8000 $B/partitions.bin 0xe000 "$BOOT_APP0" 0x10000 $B/firmware.bin
+            sed -e "s/@VER@/$VER/; s/@BOARD@/$NAME Super Mini/; s/@FULL@/$FULL/g; s/@CHIP@/$ENV/g; s/@RST@/$RST/g; s/@BTN@/$BTN/g" \
+              docs/NAHRANI.txt > boards/$DIR/NAHRANI.txt
+            # Arduino IDE: složka firmware/ (firmware.ino + .cpp/.h) s vloženou verzí a deskou
+            A=boards/$DIR/arduino/firmware
+            mkdir -p $A
+            cp firmware/*.ino firmware/*.cpp firmware/*.h $A/
+            echo "#define FW_VERSION \"$VER\"" > $A/fw_version.h
+            echo "#define FW_BOARD_${ENV^^}" > $A/fw_board.h
+            KEEP=${NAME#ESP32-}   # C3 / S3
+            sed -e "/^\(C3\|S3\)|/{/^$KEEP|/!d}; s/^$KEEP|//" \
+                -e "s/@VER@/$VER/; s/@BOARD@/$NAME Super Mini/g; s/@RST@/$RST/g; s/@BTN@/$BTN/g" \
+              docs/ARDUINO_IDE.txt > $A/ARDUINO_IDE.txt
+            (cd boards && zip -qr ../dist/$DIR-$VER.zip $DIR -x "$DIR/firmware$SUF.bin")
+          done
+          ls -la dist boards/*
 
+      # sestavení ke stažení z Actions: každá deska jako samostatná složka
       - uses: actions/upload-artifact@v4
         with:
-          name: firmware
-          path: dist/*
+          name: esp32-c3
+          path: boards/esp32-c3/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esp32-s3
+          path: boards/esp32-s3/
 
       - name: GitHub Release
         if: steps.ver.outputs.release == '1'

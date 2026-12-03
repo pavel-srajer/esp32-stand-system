@@ -1,4 +1,5 @@
 #include "ota.h"
+#include "board.h"
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
 #include <HTTPUpdate.h>
@@ -61,13 +62,13 @@ void otaCheck(bool install) {
   strlcpy(gOta.latest, tag, sizeof gOta.latest);
   String url;
   for (JsonObject a : doc["assets"].as<JsonArray>())
-    if (!strcmp(a["name"] | "", "firmware.bin")) url = (const char*)(a["browser_download_url"] | "");
+    if (!strcmp(a["name"] | "", BOARD_FW_ASSET)) url = (const char*)(a["browser_download_url"] | "");
 
   long cur = parseVer(FW_VERSION), latest = parseVer(tag);
   Serial.printf("[OTA] běží %s, na GitHubu %s\n", FW_VERSION, tag);
   if (latest < 0 || !url.length()) {
     gOta.state = OTA_FAILED;
-    strlcpy(gOta.msg, latest < 0 ? "žádný release" : "release bez firmware.bin", sizeof gOta.msg);
+    strlcpy(gOta.msg, latest < 0 ? "žádný release" : "release bez " BOARD_FW_ASSET, sizeof gOta.msg);
     return;
   }
   if (cur >= 0 && latest <= cur) {

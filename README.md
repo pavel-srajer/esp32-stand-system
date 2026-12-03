@@ -2,7 +2,7 @@
 
 **Česky** · [English](README.en.md)
 
-Stolní displej na **ESP32-C3 Super Mini** s kulatým displejem **GC9A01 1,28"** (240×240):
+Stolní displej na **ESP32-C3 Super Mini** nebo **ESP32-S3 Super Mini** s kulatým displejem **GC9A01 1,28"** (240×240):
 letadla v okolí (ADS-B) s logem a trasou, předpověď a upozornění na počasí, animovaný meteoradar ČHMI
 s vyhodnocením „kdy u tebe začne pršet“, spotová cena elektřiny a hodiny se jmeninami.
 Nastavuje se z telefonu přes WiFi hotspot a sám se aktualizuje z GitHub Releases (OTA).
@@ -12,7 +12,7 @@ Podrobný návod s obrázky (7 jazyků, přepínač nahoře): [`docs/navod.html`
 
 ## Obrazovky a ovládání
 
-Ovládá se jedním tlačítkem **BOOT** (GPIO 9):
+Ovládá se jedním tlačítkem **BOOT** připájeným na desce (GPIO 9 u C3, GPIO 0 u S3):
 
 - **Krátký stisk:** další zapnutá obrazovka.
 - **Dlouhý stisk (0,7–5 s):** akce podle obrazovky, viz tabulka.
@@ -23,7 +23,7 @@ Ovládá se jedním tlačítkem **BOOT** (GPIO 9):
 | **Radar letadel** | letadla kolem domova, barva podle výšky, dole nejbližší letadlo | dosah 10 / 25 / 50 / 100 km |
 | **Detail letadla** | logo a název společnosti, volací znak, trasa (PRG → LHR), typ, registrace, výška, rychlost, kurz, vzdálenost. Co se zobrazí, se volí na webu. Letadla v dosahu se mohou automaticky střídat (interval na webu) | další letadlo |
 | **Předpověď** | aktuální počasí s ikonou a upozornění (začne pršet za X min, mráz, náledí, silný vítr, bouřky, sněžení, horko), výhled na 2–8 h | obnovit |
-| **Meteoradar ČHMI** | animace srážek za posledních 30 min na obrysové mapě. Dole je vyhodnocení, např. „Déšť 12 km Z, dorazí asi za 25 min“, a rychlost a směr postupu | poloměr 25 / 50 / 100 / 200 km |
+| **Meteoradar ČHMI** | animace srážek za posledních 30 min (na S3 za 1 h) na obrysové mapě. Dole je vyhodnocení, např. „Déšť 12 km Z, dorazí asi za 25 min“, a rychlost a směr postupu | poloměr 25 / 50 / 100 / 200 km |
 | **Měření ze stanice ČHMI** | teplota, vlhkost, tlak, vítr, srážky (ve výchozím stavu vypnuté) | obnovit |
 | **Hodiny** | čas, datum, kdo má svátek, státní svátky (i Velikonoce), teplota, počet letadel (jen když je zapnutý i Radar nebo Detail), IP adresa | obnovit |
 | **Spotová cena elektřiny** | aktuální čtvrthodina v Kč/kWh (na 3 desetinná místa), další čtvrthodina, graf dne po 15 min, nejlevnější a nejdražší čas (ve výchozím stavu vypnutá) | zítřek na 30 s |
@@ -70,7 +70,7 @@ Když se zařízení po zapnutí třikrát nepřipojí k uložené WiFi (asi 1 m
 Tlačítko **Uložit a restartovat** uloží nastavení a restartuje zařízení. Stránka počká, až zařízení znovu naběhne (pár sekund), a sama se vrátí do nastavení; při zapnutém hesle ukáže, pod jakým jménem se přihlásit. Při prvním nastavení přes hotspot se zařízení přesune do domácí sítě a stránku stačí zavřít.
 
 **Jas a pin podsvícení:**
-- **Modul s pinem BL/BLK:** připoj ho na volný GPIO (5, 6, 7, 20 nebo 21) a vyber ho v nastavení. Jas se pak řídí PWM podsvícením.
+- **Modul s pinem BL/BLK:** připoj ho na volný GPIO (u C3 5, 6, 7, 20 nebo 21, u S3 5–9 nebo 11–13) a vyber ho v nastavení. Jas se pak řídí PWM podsvícením.
 - **Modul bez pinu BL** (většina 7pinových): podsvícení svítí stále a ztmavuje se jen obraz. Černé pozadí proto dál slabě prosvítá.
 
 **Systémové informace** (`http://<IP zařízení>/system`) se obnovují každé 2 s. Ukazují:
@@ -93,13 +93,14 @@ Nahoře je sekce **Obrazovka**: ukazuje, co je právě na displeji, a tlačítky
 
 ### Jak vydat novou verzi
 
-Změň číslo v souboru **`VERSION`** (např. `0.11.0`) a pushni do `main`. Jde to i v editoru na GitHubu. Číslo musí stoupat. GitHub Actions (`.github/workflows/firmware.yml`) pak vytvoří tag `v0.11.0` a Release se třemi soubory:
+Změň číslo v souboru **`VERSION`** (např. `0.11.0`) a pushni do `main`. Jde to i v editoru na GitHubu. Číslo musí stoupat. GitHub Actions (`.github/workflows/firmware.yml`) pak vytvoří tag `v0.11.0` a Release se soubory roztříděnými podle desky:
 
 | Soubor | K čemu |
 |---|---|
-| `firmware.bin` | aktualizace přes WiFi (OTA), stahují ho zařízení |
-| `firmware-full.bin` | kompletní obraz pro první nahrání přes USB (adresa `0x0`) |
-| `esp32-stand-system-arduino-vX.Y.Z.zip` | složka `firmware/` pro Arduino IDE s vloženým číslem verze a návodem |
+| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: složka `esp32-c3/` s `firmware-full-ESP32-C3-vX.Y.Z.bin` pro první nahrání přes USB (adresa `0x0`), návodem `NAHRANI.txt` a složkou `arduino/firmware/` pro Arduino IDE (s vloženou verzí a deskou) |
+| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: totéž pro S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
+| `firmware.bin` | ESP32-C3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama. Název musí zůstat kvůli zařízením se staršími verzemi |
+| `firmware-s3.bin` | ESP32-S3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
 
 Ruční push tagu `vX.Y.Z` funguje taky. Každý push do `main` se automaticky zkusí přeložit. Před překladem běží kontroly, které při chybě vydání zastaví:
 - `tools/check_web_js.py` – syntaxe JavaScriptu webových stránek ve všech 7 jazycích (chybný znak v překladu by rozbil mapu a ovládání),
@@ -108,35 +109,57 @@ Ruční push tagu `vX.Y.Z` funguje taky. Každý push do `main` se automaticky z
 
 ## Zapojení
 
-| Displej | ESP32-C3 |
-|---|---|
-| VCC | 3V3 |
-| GND | GND |
-| RST | GPIO 0 |
-| CS | GPIO 1 |
-| DC | GPIO 10 |
-| SDA (MOSI) | GPIO 3 |
-| SCL (SCLK) | GPIO 4 |
-| BL (pokud je) | volitelně GPIO 5/6/7/20/21 |
+| Displej | ESP32-C3 Super Mini | ESP32-S3 Super Mini |
+|---|---|---|
+| VCC | 3V3 | 3V3 |
+| GND | GND | GND |
+| RST | GPIO 0 | **GPIO 2** (nebo přímo 3V3) |
+| CS | GPIO 1 | GPIO 1 |
+| DC | GPIO 10 | GPIO 10 |
+| SDA (MOSI) | GPIO 3 | GPIO 3 |
+| SCL (SCLK) | GPIO 4 | GPIO 4 |
+| BL (pokud je) | volitelně GPIO 5/6/7/20/21 | volitelně GPIO 5–9/11–13 |
+| tlačítko BOOT (na desce) | GPIO 9 | GPIO 0 |
 
-Piny displeje jsou nastavené ve `firmware/display.h`.
+**ESP32-S3:** zapojení je stejné jako u C3, jen RST displeje jde na GPIO 2. Na GPIO 0 je u S3 tlačítko BOOT a jeho stisk by displej resetoval. Podsvícení nedávej na GPIO 19/20, ty patří USB.
+
+Piny a další rozdíly desek jsou ve `firmware/board.h`, konfigurace displeje ve `firmware/display.h`.
+
+### Rozdíly ESP32-C3 a ESP32-S3
+
+Kód je společný, deska se pozná při sestavení podle čipu (PlatformIO `esp32c3` / `esp32s3`, v Arduino IDE podle vybrané desky).
+
+| | ESP32-C3 Super Mini | ESP32-S3 Super Mini |
+|---|---|---|
+| Procesor | 1 jádro 160 MHz | 2 jádra 240 MHz s FPU |
+| Animace radaru | 6 snímků (30 min) | 12 snímků (1 h) |
+| SPI displeje | 40 MHz | 80 MHz (plynulejší animace) |
+| Vlastní přijímač letadel | každých 5 s | každé 2 s |
+| Cache tras letadel | 6 | 12 |
+| Vysílací výkon WiFi | snížený (špatná anténa) | plný |
+| Soubory v Release | `esp32-c3-vX.Y.Z.zip`, OTA `firmware.bin` | `esp32-s3-vX.Y.Z.zip`, OTA `firmware-s3.bin` |
+
+Sestavení S3 je pro běžnou variantu se 4 MB flash a 2 MB PSRAM (čip ESP32-S3FH4R2) a funguje i na deskách s větší flash. Veřejná API letadel (15 s), radar ČHMI (5 min) a počasí (10 min) se stahují stejně často na obou deskách, častěji data nevycházejí nebo to API nedovolí.
 
 ## První nahrání přes USB
 
-**A) Hotový obraz z Release (nejjednodušší).** Stáhni `firmware-full.bin` a nahraj ho na adresu `0x0` v prohlížeči přes https://espressif.github.io/esptool-js/, nebo příkazem:
+**A) Hotový obraz z Release (nejjednodušší).** Stáhni balíček pro svou desku, `esp32-c3-vX.Y.Z.zip` nebo `esp32-s3-vX.Y.Z.zip`, rozbal ho a soubor `firmware-full-ESP32-C3-vX.Y.Z.bin` nebo `firmware-full-ESP32-S3-vX.Y.Z.bin` nahraj na adresu `0x0` v prohlížeči přes https://espressif.github.io/esptool-js/, nebo příkazem:
 
 ```bash
-esptool.py --chip esp32c3 write_flash 0x0 firmware-full.bin
+esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full-ESP32-C3-vX.Y.Z.bin   # ESP32-C3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z.bin   # ESP32-S3
 ```
 
-**B) Arduino IDE.** Stáhni z Release `esp32-stand-system-arduino-vX.Y.Z.zip`, rozbal ho a otevři `firmware/firmware.ino`. Kód je v `.cpp`/`.h` souborech ve stejné složce. Soubor `fw_version.h` nese číslo verze, takže fungují i automatické aktualizace.
+**B) Arduino IDE.** Stáhni z Release balíček pro svou desku (`esp32-c3-vX.Y.Z.zip` nebo `esp32-s3-vX.Y.Z.zip`), rozbal ho a otevři `arduino/firmware/firmware.ino`. Při výběru jiné desky v Arduino IDE překlad skončí chybou s popisem, co vybrat. Kód je v `.cpp`/`.h` souborech ve stejné složce. Soubor `fw_version.h` nese číslo verze, takže fungují i automatické aktualizace.
 - Deska (esp32 od Espressif 2.0.17): **ESP32C3 Dev Module**, *USB CDC On Boot: Enabled*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
+- Pro ESP32-S3: **ESP32S3 Dev Module**, *USB CDC On Boot: Enabled*, *Flash Size: 4MB*, *PSRAM: QSPI PSRAM*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - Knihovny: **LovyanGFX 1.2.7**, **ArduinoJson 7.2.1**, **PNGdec 1.1.7**.
 
 **C) PlatformIO**
 
 ```bash
-pio run -t upload && pio device monitor
+pio run -e esp32c3 -t upload && pio device monitor   # ESP32-C3
+pio run -e esp32s3 -t upload && pio device monitor   # ESP32-S3
 ```
 
 Pokud se deska nechce nahrávat, podrž BOOT, stiskni RESET a BOOT pusť.
@@ -184,7 +207,8 @@ Všechny jsou zdarma a bez registrace.
 | `docs/src/navod.cs.html` | návod – **zdroj** v češtině (upravuje se tady) |
 | `docs/i18n/navod.<jazyk>.json` | překlady návodu (en, de, it, pt, es, vi) po odstavcích, klíčem je český text |
 | `tools/make_docs.py` | sestaví `docs/navod.html` (všechny jazyky + přepínač) a vypíše odstavce bez překladu; `--dump` vypíše české bloky |
-| `firmware/display.h` | piny a konfigurace displeje |
+| `firmware/board.h` | rozdíly desek ESP32-C3 / ESP32-S3 (piny, tlačítko, limity, soubor pro OTA) |
+| `firmware/display.h` | konfigurace displeje |
 | `firmware/fonts_cz.h` | písmo s diakritikou, generuje `tools/make_fonts.py` |
 | `firmware/mapdata.h` | obrysová mapa, generuje `tools/make_map.py` |
 | `firmware/namedays.h` | česká jména v kalendáři |
@@ -192,7 +216,7 @@ Všechny jsou zdarma a bez registrace.
 
 ## Paměť
 
-ESP32-C3 nemá PSRAM a každé šifrované spojení potřebuje asi 45 kB RAM. Proto:
+Následující platí hlavně pro ESP32-C3 (S3 má víc RAM a limity v `board.h` má vyšší). ESP32-C3 nemá PSRAM a každé šifrované spojení potřebuje asi 45 kB RAM. Proto:
 - se displej kreslí **po třetinách** do 19kB bufferu místo 57 kB,
 - dekodér PNG je **jeden a statický** a PNG se dekóduje rovnou při stahování,
 - letadla i ceny elektřiny se z JSON čtou **po jedné položce**,
