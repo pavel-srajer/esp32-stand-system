@@ -99,8 +99,9 @@ Změň číslo v souboru **`VERSION`** (např. `0.11.0`) a pushni do `main`. Jde
 |---|---|
 | `esp32-c3-vX.Y.Z.zip` | ESP32-C3: složka `esp32-c3/` s `firmware-full-ESP32-C3-vX.Y.Z.bin` pro první nahrání přes USB (adresa `0x0`), návodem `NAHRANI.txt` a složkou `arduino/firmware/` pro Arduino IDE (s vloženou verzí a deskou) |
 | `esp32-s3-vX.Y.Z.zip` | ESP32-S3: totéž pro S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
-| `firmware.bin` | ESP32-C3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama. Název musí zůstat kvůli zařízením se staršími verzemi |
-| `firmware-s3.bin` | ESP32-S3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
+| `firmware-ota-ESP32-C3-vX.Y.Z.bin` | ESP32-C3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
+| `firmware-ota-ESP32-S3-vX.Y.Z.bin` | ESP32-S3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
+| `firmware.bin` | kopie OTA pro ESP32-C3 se starší verzí (do v0.19.x), které hledají jen tento název. Po první aktualizaci už ho nepotřebují |
 
 Ruční push tagu `vX.Y.Z` funguje taky. Každý push do `main` se automaticky zkusí přeložit. Před překladem běží kontroly, které při chybě vydání zastaví:
 - `tools/check_web_js.py` – syntaxe JavaScriptu webových stránek ve všech 7 jazycích (chybný znak v překladu by rozbil mapu a ovládání),
@@ -137,7 +138,7 @@ Kód je společný, deska se pozná při sestavení podle čipu (PlatformIO `esp
 | Vlastní přijímač letadel | každých 5 s | každé 2 s |
 | Cache tras letadel | 6 | 12 |
 | Vysílací výkon WiFi | snížený (špatná anténa) | plný |
-| Soubory v Release | `esp32-c3-vX.Y.Z.zip`, OTA `firmware.bin` | `esp32-s3-vX.Y.Z.zip`, OTA `firmware-s3.bin` |
+| Soubory v Release | `esp32-c3-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-C3-vX.Y.Z.bin` | `esp32-s3-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-S3-vX.Y.Z.bin` |
 
 Sestavení S3 je pro běžnou variantu se 4 MB flash a 2 MB PSRAM (čip ESP32-S3FH4R2) a funguje i na deskách s větší flash. Veřejná API letadel (15 s), radar ČHMI (5 min) a počasí (10 min) se stahují stejně často na obou deskách, častěji data nevycházejí nebo to API nedovolí.
 

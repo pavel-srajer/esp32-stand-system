@@ -101,8 +101,9 @@ Change the number in the **`VERSION`** file (e.g. `0.11.0`) and push to `main`. 
 |---|---|
 | `esp32-c3-vX.Y.Z.zip` | ESP32-C3: folder `esp32-c3/` with `firmware-full-ESP32-C3-vX.Y.Z.bin` for the first flash over USB (address `0x0`), the guide `NAHRANI.txt` and the `arduino/firmware/` folder for the Arduino IDE (with the version and board included) |
 | `esp32-s3-vX.Y.Z.zip` | ESP32-S3: the same for the S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
-| `firmware.bin` | ESP32-C3: update over WiFi (OTA), the devices fetch it themselves. The name must stay for devices running older versions |
-| `firmware-s3.bin` | ESP32-S3: update over WiFi (OTA), the devices fetch it themselves |
+| `firmware-ota-ESP32-C3-vX.Y.Z.bin` | ESP32-C3: update over WiFi (OTA), the devices fetch it themselves |
+| `firmware-ota-ESP32-S3-vX.Y.Z.bin` | ESP32-S3: update over WiFi (OTA), the devices fetch it themselves |
+| `firmware.bin` | OTA copy for ESP32-C3 devices on older versions (up to v0.19.x) that only look for this name. After their first update they no longer need it |
 
 Pushing a `vX.Y.Z` tag by hand works too. Every push to `main` is built automatically. Before the build, checks run that stop the release on error:
 - `tools/check_web_js.py` – JavaScript syntax of the web pages in all 7 languages (a wrong character in a translation would break the map and controls),
@@ -139,7 +140,7 @@ The code is shared; the board is detected at build time from the chip (PlatformI
 | Own aircraft receiver | every 5 s | every 2 s |
 | Flight route cache | 6 | 12 |
 | WiFi TX power | reduced (poor antenna) | full |
-| Release files | `esp32-c3-vX.Y.Z.zip`, OTA `firmware.bin` | `esp32-s3-vX.Y.Z.zip`, OTA `firmware-s3.bin` |
+| Release files | `esp32-c3-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-C3-vX.Y.Z.bin` | `esp32-s3-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-S3-vX.Y.Z.bin` |
 
 The S3 build targets the common variant with 4 MB flash and 2 MB PSRAM (ESP32-S3FH4R2 chip) and also works on boards with more flash. Public aircraft APIs (15 s), the ČHMI radar (5 min) and weather (10 min) are fetched equally often on both boards, because the data is not published more often or the APIs do not allow it.
 
