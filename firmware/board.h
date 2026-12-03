@@ -36,7 +36,7 @@
 #define BOARD_RADAR_POOL 32768      // S3 má 512 kB RAM, vejde se i bez PSRAM
 #define BOARD_ROUTE_CACHE 12
 #define BOARD_FB_PARTS 1            // celý snímek 240×240 najednou (57 kB) -> obraz se kreslí jedním průchodem
-#define BOARD_FW_ASSET "firmware-s3.bin"  // soubor v GitHub Release pro OTA
+#define BOARD_FW_ASSET "firmware-ota-ESP32-S3-"  // + verze + ".bin" = soubor v GitHub Release pro OTA
 
 #else
 // ---------------- ESP32-C3 Super Mini ----------------
@@ -57,5 +57,8 @@
 #define BOARD_RADAR_POOL 12288      // každý kB tu chybí šifrovanému spojení
 #define BOARD_ROUTE_CACHE 6
 #define BOARD_FB_PARTS 3            // obraz po třetinách (19 kB), celý snímek by chyběl pro TLS
-#define BOARD_FW_ASSET "firmware.bin"
+#define BOARD_FW_ASSET "firmware-ota-ESP32-C3-"
+// Starší verze (do v0.19.x) hledají firmware.bin – Release ho pro C3 obsahuje i nadále
+// a nová verze ho použije, kdyby soubor s novým názvem chyběl.
+#define BOARD_FW_LEGACY "firmware.bin"
 #endif
