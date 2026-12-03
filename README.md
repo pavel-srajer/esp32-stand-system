@@ -103,7 +103,6 @@ Změň číslo v souboru **`VERSION`** (např. `0.11.0`) a pushni do `main`. Jde
 | `esp32-s3-vX.Y.Z.zip` | ESP32-S3: totéž pro S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
 | `firmware-ota-ESP32-C3-vX.Y.Z.bin` | ESP32-C3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
 | `firmware-ota-ESP32-S3-vX.Y.Z.bin` | ESP32-S3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
-| `firmware.bin` | kopie OTA pro ESP32-C3 se starší verzí (do v0.19.x), které hledají jen tento název. Po první aktualizaci už ho nepotřebují |
 
 Ruční push tagu `vX.Y.Z` funguje taky. Každý push do `main` se automaticky zkusí přeložit. Před překladem běží kontroly, které při chybě vydání zastaví:
 - `tools/check_web_js.py` – syntaxe JavaScriptu webových stránek ve všech 7 jazycích (chybný znak v překladu by rozbil mapu a ovládání),

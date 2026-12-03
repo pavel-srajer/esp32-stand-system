@@ -8,8 +8,6 @@ name: Firmware
 #       NAHRANI.txt a složkou arduino/firmware/ pro Arduino IDE (s verzí a deskou)
 #   firmware-ota-ESP32-C3-v0.2.0.bin a firmware-ota-ESP32-S3-v0.2.0.bin – aktualizace přes WiFi,
 #       stahují si je zařízení sama
-#   firmware.bin – kopie OTA pro ESP32-C3 se staršími verzemi (do v0.19.x), které hledají
-#       jen tento název. Po aktualizaci už ho nepotřebují.
 # Funguje i ruční push tagu vX.Y.Z.
 on:
   push:
@@ -92,8 +90,6 @@ jobs:
             mkdir -p boards/$DIR
             cp $B/firmware.bin dist/$OTA
             cp $B/firmware.bin boards/$DIR/$OTA
-            # ESP32-C3 se starší verzí (do v0.19.x) hledá jen firmware.bin
-            [ "$ENV" = esp32c3 ] && cp $B/firmware.bin dist/firmware.bin
             FULL=firmware-full-$NAME-$VER.bin
             python -m esptool --chip $ENV merge_bin -o boards/$DIR/$FULL \
               --flash_mode dio --flash_size 4MB \

@@ -105,7 +105,6 @@ Change the number in the **`VERSION`** file (e.g. `0.11.0`) and push to `main`. 
 | `esp32-s3-vX.Y.Z.zip` | ESP32-S3: the same for the S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
 | `firmware-ota-ESP32-C3-vX.Y.Z.bin` | ESP32-C3: update over WiFi (OTA), the devices fetch it themselves |
 | `firmware-ota-ESP32-S3-vX.Y.Z.bin` | ESP32-S3: update over WiFi (OTA), the devices fetch it themselves |
-| `firmware.bin` | OTA copy for ESP32-C3 devices on older versions (up to v0.19.x) that only look for this name. After their first update they no longer need it |
 
 Pushing a `vX.Y.Z` tag by hand works too. Every push to `main` is built automatically. Before the build, checks run that stop the release on error:
 - `tools/check_web_js.py` – JavaScript syntax of the web pages in all 7 languages (a wrong character in a translation would break the map and controls),

@@ -2,7 +2,7 @@
 #include <Arduino.h>
 
 // Aktualizace firmwaru z GitHub Releases.
-// GitHub Actions při tagu vX.Y.Z sestaví firmware a přiloží firmware.bin k Release.
+// GitHub Actions při tagu vX.Y.Z sestaví firmware a přiloží firmware-ota-<deska>-vX.Y.Z.bin k Release.
 // Zařízení se dívá na .../releases/latest a pokud je tam novější verze, stáhne ji.
 
 #define GITHUB_REPO "pavel-srajer/esp32-stand-system"
@@ -31,7 +31,7 @@ extern volatile bool gOtaRequest;  // požadavek z webu: zkontrolovat a nainstal
 // Zjistí poslední verzi; pokud je novější a install==true, nainstaluje ji (a restartuje).
 void otaCheck(bool install);
 
-// Stažení a instalace firmware.bin z dané adresy (po restartu, viz gOtaBootMode).
+// Stažení a instalace firmwaru z dané adresy (po restartu, viz gOtaBootMode).
 // Přesměrování GitHubu řeší sama, aby bylo otevřené vždy jen jedno TLS spojení.
 void otaInstall(const String& url);
 

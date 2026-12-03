@@ -64,15 +64,10 @@ void otaCheck(bool install) {
   // soubor pro OTA: firmware-ota-<deska>-<verze>.bin, např. firmware-ota-ESP32-S3-v0.20.0.bin
   char want[64];
   snprintf(want, sizeof want, "%s%s.bin", BOARD_FW_ASSET, tag);
-  String legacy;
   for (JsonObject a : doc["assets"].as<JsonArray>()) {
     const char* n = a["name"] | "";
     if (!strcmp(n, want)) url = (const char*)(a["browser_download_url"] | "");
-#ifdef BOARD_FW_LEGACY
-    else if (!strcmp(n, BOARD_FW_LEGACY)) legacy = (const char*)(a["browser_download_url"] | "");
-#endif
   }
-  if (!url.length()) url = legacy;
 
   long cur = parseVer(FW_VERSION), latest = parseVer(tag);
   Serial.printf("[OTA] běží %s, na GitHubu %s\n", FW_VERSION, tag);
