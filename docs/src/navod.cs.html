@@ -690,7 +690,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <p>O sestavení a vydání se stará GitHub Actions. Stačí zvýšit číslo verze.</p></header>
   <ol class="steps">
     <li><div><p>Udělej změny ve firmwaru a pushni je do větve <code>main</code>. Každý push se automaticky zkusí přeložit, takže chyba se ukáže hned.</p></div></li>
-    <li><div><p>V souboru <code>VERSION</code> zvyš číslo, např. z <code>0.1.2</code> na <code>0.2.0</code>, a pushni. Jde to i přímo v editoru na webu GitHubu (ikona tužky).</p></div></li>
+    <li><div><p>Do <code>CHANGELOG.md</code> a <code>CHANGELOG.en.md</code> zapiš, co je v nové verzi nového, co je vylepšené a jaké chyby jsou opravené. Z toho se složí text vydání. Pak v souboru <code>VERSION</code> zvyš číslo, např. z <code>0.1.2</code> na <code>0.2.0</code>, a pushni. Jde to i přímo v editoru na webu GitHubu (ikona tužky).</p></div></li>
     <li><div><p>GitHub Actions přeloží firmware pro obě desky a vytvoří Release <code>v0.2.0</code>. V něm jsou balíčky <code>esp32-c3-v0.2.0.zip</code> a <code>esp32-s3-v0.2.0.zip</code> (každý se složkou pro svou desku s <code>firmware-full-ESP32-xx-v0.2.0.bin</code> pro USB a zdrojáky pro Arduino IDE s vloženou verzí) a soubory <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> pro OTA. Trvá to asi tři minuty.</p></div></li>
     <li><div><p>Zařízení si novou verzi stáhne při nejbližší denní kontrole. Hned ji nainstaluješ restartem zařízení nebo tlačítkem ve webovém nastavení.</p></div></li>
   </ol>

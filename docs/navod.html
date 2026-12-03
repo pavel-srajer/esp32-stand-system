@@ -700,7 +700,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <p>O sestavení a vydání se stará GitHub Actions. Stačí zvýšit číslo verze.</p></header>
   <ol class="steps">
     <li><div><p>Udělej změny ve firmwaru a pushni je do větve <code>main</code>. Každý push se automaticky zkusí přeložit, takže chyba se ukáže hned.</p></div></li>
-    <li><div><p>V souboru <code>VERSION</code> zvyš číslo, např. z <code>0.1.2</code> na <code>0.2.0</code>, a pushni. Jde to i přímo v editoru na webu GitHubu (ikona tužky).</p></div></li>
+    <li><div><p>Do <code>CHANGELOG.md</code> a <code>CHANGELOG.en.md</code> zapiš, co je v nové verzi nového, co je vylepšené a jaké chyby jsou opravené. Z toho se složí text vydání. Pak v souboru <code>VERSION</code> zvyš číslo, např. z <code>0.1.2</code> na <code>0.2.0</code>, a pushni. Jde to i přímo v editoru na webu GitHubu (ikona tužky).</p></div></li>
     <li><div><p>GitHub Actions přeloží firmware pro obě desky a vytvoří Release <code>v0.2.0</code>. V něm jsou balíčky <code>esp32-c3-v0.2.0.zip</code> a <code>esp32-s3-v0.2.0.zip</code> (každý se složkou pro svou desku s <code>firmware-full-ESP32-xx-v0.2.0.bin</code> pro USB a zdrojáky pro Arduino IDE s vloženou verzí) a soubory <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> pro OTA. Trvá to asi tři minuty.</p></div></li>
     <li><div><p>Zařízení si novou verzi stáhne při nejbližší denní kontrole. Hned ji nainstaluješ restartem zařízení nebo tlačítkem ve webovém nastavení.</p></div></li>
   </ol>
@@ -1307,7 +1307,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <p>GitHub Actions takes care of building and releasing. You only need to raise the version number.</p></header>
   <ol class="steps">
     <li><div><p>Make your changes to the firmware and push them to the <code>main</code> branch. Every push is built automatically, so errors show up right away.</p></div></li>
-    <li><div><p>Raise the number in the <code>VERSION</code> file, e.g. from <code>0.1.2</code> to <code>0.2.0</code>, and push. You can also do it directly in the editor on the GitHub website (pencil icon).</p></div></li>
+    <li><div><p>In <code>CHANGELOG.md</code> and <code>CHANGELOG.en.md</code>, write what is new in the version, what is improved and which bugs are fixed. The release text is built from this. Then raise the number in the <code>VERSION</code> file, e.g. from <code>0.1.2</code> to <code>0.2.0</code>, and push. You can also do it right in the GitHub web editor (pencil icon).</p></div></li>
     <li><div><p>GitHub Actions builds the firmware for both boards and creates Release <code>v0.2.0</code>. It contains the packages <code>esp32-c3-v0.2.0.zip</code> and <code>esp32-s3-v0.2.0.zip</code> (each with a folder for its board holding <code>firmware-full-ESP32-xx-v0.2.0.bin</code> for USB and the sources for the Arduino IDE with the version included) and the files <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> for OTA. It takes about three minutes.</p></div></li>
     <li><div><p>Devices download the new version at their next daily check. To install it right away, restart the device or use the button in the web settings.</p></div></li>
   </ol>
@@ -1911,7 +1911,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <p>Bauen und Veröffentlichen übernimmt GitHub Actions. Es genügt, die Versionsnummer zu erhöhen.</p></header>
   <ol class="steps">
     <li><div><p>Ändere die Firmware und pushe in den Branch <code>main</code>. Jeder Push wird automatisch gebaut, Fehler zeigen sich also sofort.</p></div></li>
-    <li><div><p>Erhöhe die Zahl in der Datei <code>VERSION</code>, z. B. von <code>0.1.2</code> auf <code>0.2.0</code>, und pushe. Das geht auch direkt im Editor auf der GitHub-Website (Stift-Symbol).</p></div></li>
+    <li><div><p>Trage in <code>CHANGELOG.md</code> und <code>CHANGELOG.en.md</code> ein, was in der neuen Version neu ist, was verbessert wurde und welche Fehler behoben sind. Daraus entsteht der Release-Text. Erhöhe dann die Nummer in der Datei <code>VERSION</code>, z. B. von <code>0.1.2</code> auf <code>0.2.0</code>, und pushe. Das geht auch direkt im Editor auf der GitHub-Website (Stift-Symbol).</p></div></li>
     <li><div><p>GitHub Actions baut die Firmware für beide Boards und erstellt das Release <code>v0.2.0</code>. Es enthält die Pakete <code>esp32-c3-v0.2.0.zip</code> und <code>esp32-s3-v0.2.0.zip</code> (jeweils mit einem Ordner für das Board mit <code>firmware-full-ESP32-xx-v0.2.0.bin</code> für USB und den Quellen für die Arduino IDE mit eingetragener Version) und die Dateien <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> für OTA. Das dauert etwa drei Minuten.</p></div></li>
     <li><div><p>Die Geräte holen die neue Version bei der nächsten täglichen Prüfung. Sofort installierst du sie mit einem Neustart des Geräts oder der Taste in den Web-Einstellungen.</p></div></li>
   </ol>
@@ -2515,7 +2515,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <p>Della compilazione e della pubblicazione si occupa GitHub Actions. Basta aumentare il numero di versione.</p></header>
   <ol class="steps">
     <li><div><p>Fai le modifiche al firmware e fai push nel branch <code>main</code>. Ogni push viene compilato automaticamente, quindi gli errori si vedono subito.</p></div></li>
-    <li><div><p>Nel file <code>VERSION</code> aumenta il numero, ad es. da <code>0.1.2</code> a <code>0.2.0</code>, e fai push. Si può fare anche direttamente nell’editor sul sito di GitHub (icona della matita).</p></div></li>
+    <li><div><p>In <code>CHANGELOG.md</code> e <code>CHANGELOG.en.md</code> scrivi cosa c’è di nuovo nella versione, cosa è migliorato e quali errori sono corretti. Da qui nasce il testo della release. Poi aumenta il numero nel file <code>VERSION</code>, ad es. da <code>0.1.2</code> a <code>0.2.0</code>, e fai push. Si può fare anche direttamente nell’editor sul sito di GitHub (icona della matita).</p></div></li>
     <li><div><p>GitHub Actions compila il firmware per entrambe le schede e crea la Release <code>v0.2.0</code>. Contiene i pacchetti <code>esp32-c3-v0.2.0.zip</code> e <code>esp32-s3-v0.2.0.zip</code> (ognuno con una cartella per la sua scheda con <code>firmware-full-ESP32-xx-v0.2.0.bin</code> per l’USB e i sorgenti per Arduino IDE con la versione inclusa) e i file <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> per l’OTA. Ci vogliono circa tre minuti.</p></div></li>
     <li><div><p>I dispositivi scaricano la nuova versione al successivo controllo giornaliero. Per installarla subito riavvia il dispositivo o usa il pulsante nelle impostazioni web.</p></div></li>
   </ol>
@@ -3119,7 +3119,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <p>A compilação e a publicação ficam a cargo do GitHub Actions. Basta aumentar o número da versão.</p></header>
   <ol class="steps">
     <li><div><p>Faz as alterações ao firmware e faz push para o ramo <code>main</code>. Cada push é compilado automaticamente, por isso os erros aparecem logo.</p></div></li>
-    <li><div><p>No ficheiro <code>VERSION</code> aumenta o número, p. ex. de <code>0.1.2</code> para <code>0.2.0</code>, e faz push. Também dá diretamente no editor do site do GitHub (ícone do lápis).</p></div></li>
+    <li><div><p>Em <code>CHANGELOG.md</code> e <code>CHANGELOG.en.md</code>, escreve o que há de novo na versão, o que foi melhorado e que erros foram corrigidos. O texto da release é feito a partir daí. Depois aumenta o número no ficheiro <code>VERSION</code>, p. ex. de <code>0.1.2</code> para <code>0.2.0</code>, e faz push. Também dá para fazer diretamente no editor do site do GitHub (ícone do lápis).</p></div></li>
     <li><div><p>O GitHub Actions compila o firmware para as duas placas e cria a Release <code>v0.2.0</code>. Contém os pacotes <code>esp32-c3-v0.2.0.zip</code> e <code>esp32-s3-v0.2.0.zip</code> (cada um com uma pasta para a sua placa com o <code>firmware-full-ESP32-xx-v0.2.0.bin</code> para USB e o código para o Arduino IDE com a versão incluída) e os ficheiros <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> para OTA. Demora cerca de três minutos.</p></div></li>
     <li><div><p>Os dispositivos descarregam a nova versão na próxima verificação diária. Para a instalar já, reinicia o dispositivo ou usa o botão nas definições web.</p></div></li>
   </ol>
@@ -3723,7 +3723,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <p>De compilar y publicar se encarga GitHub Actions. Basta con subir el número de versión.</p></header>
   <ol class="steps">
     <li><div><p>Haz los cambios en el firmware y súbelos (push) a la rama <code>main</code>. Cada push se compila automáticamente, así que los errores se ven enseguida.</p></div></li>
-    <li><div><p>En el archivo <code>VERSION</code> sube el número, p. ej. de <code>0.1.2</code> a <code>0.2.0</code>, y haz push. También se puede hacer directamente en el editor de la web de GitHub (icono del lápiz).</p></div></li>
+    <li><div><p>En <code>CHANGELOG.md</code> y <code>CHANGELOG.en.md</code>, escribe qué hay de nuevo en la versión, qué se ha mejorado y qué errores se han corregido. Con ello se compone el texto de la release. Después sube el número en el archivo <code>VERSION</code>, p. ej. de <code>0.1.2</code> a <code>0.2.0</code>, y haz push. También se puede hacer directamente en el editor de la web de GitHub (icono del lápiz).</p></div></li>
     <li><div><p>GitHub Actions compila el firmware para ambas placas y crea la Release <code>v0.2.0</code>. Contiene los paquetes <code>esp32-c3-v0.2.0.zip</code> y <code>esp32-s3-v0.2.0.zip</code> (cada uno con una carpeta para su placa con <code>firmware-full-ESP32-xx-v0.2.0.bin</code> para USB y el código para Arduino IDE con la versión incluida) y los archivos <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> para OTA. Tarda unos tres minutos.</p></div></li>
     <li><div><p>Los dispositivos descargan la nueva versión en la siguiente comprobación diaria. Para instalarla ya, reinicia el dispositivo o usa el botón de la configuración web.</p></div></li>
   </ol>
@@ -4327,7 +4327,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <p>GitHub Actions lo việc biên dịch và phát hành. Bạn chỉ cần tăng số phiên bản.</p></header>
   <ol class="steps">
     <li><div><p>Sửa firmware và đẩy (push) lên nhánh <code>main</code>. Mỗi lần push đều được biên dịch tự động, nên lỗi hiện ra ngay.</p></div></li>
-    <li><div><p>Tăng số trong tệp <code>VERSION</code>, ví dụ từ <code>0.1.2</code> lên <code>0.2.0</code>, rồi push. Cũng có thể sửa trực tiếp trong trình soạn thảo trên trang GitHub (biểu tượng bút chì).</p></div></li>
+    <li><div><p>Trong <code>CHANGELOG.md</code> và <code>CHANGELOG.en.md</code>, ghi những gì mới trong phiên bản, những gì được cải thiện và lỗi nào đã được sửa. Nội dung bản phát hành được tạo từ đó. Sau đó tăng số trong tệp <code>VERSION</code>, ví dụ từ <code>0.1.2</code> lên <code>0.2.0</code>, rồi push. Cũng có thể làm trực tiếp trong trình soạn thảo trên web GitHub (biểu tượng bút chì).</p></div></li>
     <li><div><p>GitHub Actions biên dịch firmware cho cả hai bo mạch và tạo Release <code>v0.2.0</code>. Trong đó có các gói <code>esp32-c3-v0.2.0.zip</code> và <code>esp32-s3-v0.2.0.zip</code> (mỗi gói có một thư mục cho bo mạch của nó chứa <code>firmware-full-ESP32-xx-v0.2.0.bin</code> để nạp qua USB và mã nguồn cho Arduino IDE kèm số phiên bản) và các tệp <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> cho OTA. Mất khoảng ba phút.</p></div></li>
     <li><div><p>Các thiết bị tải phiên bản mới ở lần kiểm tra hằng ngày tiếp theo. Muốn cài ngay thì khởi động lại thiết bị hoặc dùng nút trong cài đặt web.</p></div></li>
   </ol>

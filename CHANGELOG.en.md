@@ -1,0 +1,39 @@
+# Changelog
+
+[Česky](CHANGELOG.md) · **English**
+
+Release notes. Each version has **New features**, **Improvements** and **Bug fixes** sections (empty ones are left out).
+The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](CHANGELOG.md) (`tools/release_notes.py`).
+
+Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
+(in both files). Without notes for the new version CI does not create the release.
+
+## Upcoming
+
+### Improvements
+- Releases no longer include the `firmware.bin` copy for ESP32-C3 devices on older versions (up to v0.19.x). Devices from v0.20.0 only download `firmware-ota-<board>-<version>.bin`.
+- Every release has notes (new features, improvements, bug fixes) in Czech and English, taken from this file.
+
+## v0.21.0 – 2026-12-03
+
+### New features
+- **Day and night display theme.** Selected screens can use a light theme during the day (white background, dark text). Colours are darkened to stay readable on white and airline logos are drawn without a black background. By default only Aircraft detail; the weather radar and note have their own colours.
+- Theme switching in the web settings: always dark (default), always light, by set times, or automatically by sunrise and sunset at the device location (calculated offline from the location, with an optional offset in minutes).
+
+### Improvements
+- The System page shows the current display theme and today's sunrise and sunset.
+- README and guide (7 languages) describe the day and night theme.
+
+### Bug fixes
+- Documentation: the System page refreshes every 3 s (the guide and README said 2 s).
+
+## v0.20.0 – 2026-12-03
+
+### New features
+- **ESP32-S3 Super Mini support.** One code base, two builds (`esp32c3`, `esp32s3`); board differences are in `firmware/board.h`. On the S3 the whole frame is drawn at once, the display SPI runs at 80 MHz, the weather radar keeps 1 h of history (12 frames), your own aircraft receiver is read every 2 s and WiFi transmits at full power.
+- Release files are sorted by board: `esp32-c3-vX.Y.Z.zip` and `esp32-s3-vX.Y.Z.zip` with the file for the first USB flash (`firmware-full-ESP32-xx-vX.Y.Z.bin`), `NAHRANI.txt` instructions and a folder for the Arduino IDE.
+- The guide (7 languages) has a board selector and shows wiring, files and settings for the selected board only.
+
+### Improvements
+- Files for updates over WiFi are named by board and version (`firmware-ota-ESP32-C3-vX.Y.Z.bin`, `firmware-ota-ESP32-S3-vX.Y.Z.bin`). A `firmware.bin` copy is included for ESP32-C3 devices on older versions.
+- Arduino IDE: a separate package per board with the version included; choosing a different board stops the build with a clear error.
