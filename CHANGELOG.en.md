@@ -8,6 +8,11 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
+## Upcoming
+
+### Improvements
+- The splash screen after power-on, the System page and the settings (Firmware section) show the board (ESP32-C3 / S3 Super Mini) and the display (e.g. GC9B72 2.1" 360x360). `/api/status` has `board` and `display` fields.
+
 ## v0.22.0 – 2026-12-04
 
 ### New features

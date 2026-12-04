@@ -269,7 +269,7 @@ function load(){if(busy)return;busy=true;clearTimeout(tmr);
  t('rams','{{free}} '+kb(h.free)+' / '+kb(h.total)+' · {{min}} '+kb(h.min)+' · {{block}} '+kb(h.block));
  var f=j.flash;t('fl',Math.round(f.used/f.slot*100)+' %');bar('flb',f.used/f.slot*100,80,92);
  t('fls',kb(f.used)+' / '+kb(f.slot)+' ({{part}} '+f.part+')');
- rows('dev',[['Firmware',esc(j.fw)],['{{built}}',esc(j.build)],['{{chip}}',esc(j.chip)+' rev '+j.rev+', '+j.mhz+' MHz'],
+ rows('dev',[['Firmware',esc(j.fw)],['{{built}}',esc(j.build)],['{{board}}',esc(j.board)],['{{display}}',esc(j.display)],['{{chip}}',esc(j.chip)+' rev '+j.rev+', '+j.mhz+' MHz'],
   ['{{flashtot}}',kb(f.size)+', '+f.mhz+' MHz'],['{{nvs}}',f.nvs_used+' / '+f.nvs_total],
   ['{{uptime}}',up(j.uptime)],['{{lastreset}}',esc(j.reset)]]);
  var w=j.wifi;rows('wifi',[['{{mode}}',esc(w.mode)+(w.connected?', {{connected}}':'')],['{{net}}',esc(w.ssid||'–')],
@@ -346,6 +346,8 @@ static const Tok TOKS[] = {
     {"part", {"oddíl", "partition", "Partition", "partizione"}},
     {"built", {"Sestaveno", "Built", "Erstellt", "Compilato"}},
     {"chip", {"Čip", "Chip", "Chip", "Chip"}},
+    {"board", {"Deska", "Board", "Board", "Scheda"}},
+    {"display", {"Displej", "Display", "Display", "Display"}},
     {"flashtot", {"Flash celkem", "Total flash", "Flash gesamt", "Flash totale"}},
     {"nvs", {"Nastavení (NVS)", "Settings (NVS)", "Einstellungen (NVS)", "Impostazioni (NVS)"}},
     {"uptime", {"Běží", "Uptime", "Laufzeit", "Attivo da"}},
@@ -1365,7 +1367,10 @@ static void handleRoot() {
   // --- Firmware ---
   h += F("<fieldset><legend>Firmware</legend><p><small>");
   h += tr("Verze", "Version", "Version", "Versione");
-  h += F(" <b>" FW_VERSION "</b>");
+  h += F(" <b>" FW_VERSION "</b> · " BOARD_NAME ", ");
+  h += tr("displej", "display", "Display", "display");
+  h += ' ';
+  h += sysinfoDisplayName();
   if (gOta.latest[0]) {
     h += ", ";
     h += tr("na GitHubu", "on GitHub", "auf GitHub", "su GitHub");

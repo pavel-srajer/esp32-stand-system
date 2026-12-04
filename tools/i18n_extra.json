@@ -1903,5 +1903,20 @@
   "Tema do ecrã",
   "Tema de la pantalla",
   "Giao diện màn hình"
+ ],
+ "Board": [
+  "Placa",
+  "Placa",
+  "Bo mạch"
+ ],
+ "Display": [
+  "Ecrã",
+  "Pantalla",
+  "Màn hình"
+ ],
+ "display": [
+  "ecrã",
+  "pantalla",
+  "màn hình"
  ]
 }

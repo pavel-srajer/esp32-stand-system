@@ -32,7 +32,7 @@ Everything is controlled with one **BOOT** button soldered on the board (GPIO 9 
 | **Cheap electricity** | up to 3 cheapest windows from your settings (e.g. washer 2 h between 8–22, car 4 h overnight): time from–to, today/tomorrow, average price. A window running right now is green (off by default) | – |
 | **Note** | your own text from the System page with optional text and background colour, size, bold, italic, underline and blinking. The text wraps to fit the circle (off by default) | stops blinking |
 
-- After power-on a **splash screen** with the firmware version is shown for 3 s. WiFi is already connecting meanwhile.
+- After power-on a **splash screen** with the firmware version, the board (ESP32-C3 / S3 Super Mini) and the display (e.g. “GC9B72 2.1" 360x360”) is shown for 3 s. WiFi is already connecting meanwhile.
 - Aircraft colours by altitude: green < 900 m, yellow < 3 km, orange < 6 km, pink < 9 km, blue higher, grey = on the ground.
 - A **red dot** at the top means WiFi is not connected.
 - **Day and night theme** (set on the web): during the day, selected screens such as Aircraft detail can switch to a white background with dark text. Colours are darkened to stay readable on white and airline logos are drawn without a black background. Switching is manual, by time, or by sunrise and sunset.
@@ -78,6 +78,7 @@ If the device fails to connect to the saved WiFi three times after power-on (abo
 - **Module without a BL pin** (most 7-pin ones): the backlight is always on and only the image is dimmed. A black background therefore still glows slightly.
 
 **System information** (`http://<device IP>/system`) refreshes every 3 s. It shows:
+- the board and display the firmware is built for (e.g. ESP32-S3 Super Mini, GC9B72 2.1" 360x360; `board` and `display` in the JSON),
 - chip temperature, CPU load, RAM (free, minimum, largest block) and flash,
 - WiFi (signal, channel, IP), uptime and the reason for the last restart,
 - the status of all data sources (ADS-B, forecast, weather radar, logos, routes, electricity price), cheapest windows, interesting aircraft in range, NTP and updates, the current display theme (light / dark, today’s sunrise and sunset),

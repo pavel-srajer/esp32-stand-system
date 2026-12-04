@@ -7,7 +7,7 @@ struct TrExtra {
   const char* t[3];  // pt, es, vi
 };
 
-static const TrExtra TR_EXTRA[381] = {
+static const TrExtra TR_EXTRA[384] = {
     {" (connection/RAM)", {" (ligação/RAM)", " (conexión/RAM)", " (kết nối/RAM)"}},
     {" (tomorrow)", {" (amanhã)", " (mañana)", " (ngày mai)"}},
     {" – downloading…", {" – a transferir…", " – descargando…", " – đang tải xuống…"}},
@@ -57,6 +57,7 @@ static const TrExtra TR_EXTRA[381] = {
     {"Backlight (display BL pin)", {"Retroiluminação (pino BL do ecrã)", "Retroiluminación (pin BL de la pantalla)", "Đèn nền (chân BL của màn hình)"}},
     {"Backup NTP server", {"Servidor NTP de reserva", "Servidor NTP de respaldo", "Máy chủ NTP dự phòng"}},
     {"Blink", {"Piscar", "Parpadeo", "Nhấp nháy"}},
+    {"Board", {"Placa", "Placa", "Bo mạch"}},
     {"Both ranges can also be changed by a long press on that screen.", {"Ambos os alcances também se mudam com um toque longo nesse ecrã.", "Ambos alcances también se cambian con una pulsación larga en esa pantalla.", "Có thể đổi cả hai tầm bằng cách nhấn giữ trên màn hình đó."}},
     {"Brightness", {"Brilho", "Brillo", "Độ sáng"}},
     {"Built", {"Compilado", "Compilado", "Biên dịch"}},
@@ -87,6 +88,7 @@ static const TrExtra TR_EXTRA[381] = {
     {"Day", {"Dia", "Día", "Ngày"}},
     {"Day / night theme", {"Tema dia / noite", "Tema día / noche", "Giao diện ngày / đêm"}},
     {"Device", {"Dispositivo", "Dispositivo", "Thiết bị"}},
+    {"Display", {"Ecrã", "Pantalla", "Màn hình"}},
     {"Display brightness", {"Brilho do ecrã", "Brillo de la pantalla", "Độ sáng màn hình"}},
     {"Display theme", {"Tema do ecrã", "Tema de la pantalla", "Giao diện màn hình"}},
     {"Distance and direction", {"Distância e direção", "Distancia y dirección", "Khoảng cách và hướng"}},
@@ -273,6 +275,7 @@ static const TrExtra TR_EXTRA[381] = {
     {"dark", {"escuro", "oscuro", "tối"}},
     {"day", {"dia", "día", "ngày"}},
     {"device not responding", {"o dispositivo não responde", "el dispositivo no responde", "thiết bị không phản hồi"}},
+    {"display", {"ecrã", "pantalla", "màn hình"}},
     {"do not power off", {"não desligar", "no apagar", "đừng tắt nguồn"}},
     {"drizzle", {"chuvisco", "llovizna", "mưa phùn"}},
     {"empty = open network", {"vazio = rede aberta", "vacío = red abierta", "để trống = mạng mở"}},
