@@ -995,15 +995,17 @@ static uint16_t lightColor(uint8_t r8, uint8_t g8, uint8_t b8) {
     return lgfx::color565(o[0], o[1], o[2]);
   }
   float s[3] = {c[0], c[1], c[2]};
-  if (s[0] >= s[1] && s[1] > s[2]) s[1] = s[2] + (s[1] - s[2]) * 0.7f;  // žlutá -> zlatá, ne olivová
-  float m = (s[0] + s[1] + s[2]) / 3;
-  for (float& x : s) x = constrain(m + (x - m) * 1.5f, 0.0f, 1.0f);  // sytější (ztmavené barvy jinak šednou)
-  // jas (přibližně, gama 2): barvy se ztmaví na nejvýš Y = 0,18 (kontrast s bílou ~4:1)
+  if (s[0] >= s[1] && s[1] > s[2]) s[1] = s[2] + (s[1] - s[2]) * 0.75f;  // žlutá -> zlatá, ne olivová
+  // plná sytost (nejslabší složka na 0), jinak ztmavené barvy v RGB332 šednou a působí vybledle
+  float smx = max(s[0], max(s[1], s[2])), smn = min(s[0], min(s[1], s[2]));
+  for (float& x : s) x = (x - smn) / (smx - smn + 1e-6f) * smx;
+  // jas (přibližně, gama 2): barvy se ztmaví na nejvýš Y = 0,26 (kontrast s bílou ~3:1, pořád živé)
   float Y = 0.2126f * s[0] * s[0] + 0.7152f * s[1] * s[1] + 0.0722f * s[2] * s[2];
-  float k = Y > 0.18f ? sqrtf(0.18f / Y) : 1.0f;
+  float k = Y > 0.26f ? sqrtf(0.26f / Y) : 1.0f;
+  float S2 = min(1.0f, S * 1.3f);  // i méně syté barvy (popisky) víc barevné než šedé
   uint8_t o[3];
   for (int i = 0; i < 3; i++) {
-    float v = S * (s[i] * k) + (1 - S) * (1 - c[i]);
+    float v = S2 * (s[i] * k) + (1 - S2) * (1 - c[i]);
     o[i] = (uint8_t)constrain(lroundf(v * 255), 0L, 255L);
   }
   return lgfx::color565(o[0], o[1], o[2]);
