@@ -3,11 +3,13 @@ name: Firmware
 # Každý push / PR: kontrolní build.
 # Nová verze: změň soubor VERSION (např. 0.2.0) a pushni do main – workflow
 # vytvoří tag v0.2.0 a GitHub Release se soubory roztříděnými podle desky:
-#   esp32-c3-v0.2.0.zip / esp32-s3-v0.2.0.zip – složka esp32-c3/ resp. esp32-s3/
-#       s firmware-full-ESP32-C3-v0.2.0.bin resp. ...-ESP32-S3-... (první nahrání přes USB na 0x0),
-#       NAHRANI.txt a složkou arduino/firmware/ pro Arduino IDE (s verzí a deskou)
-#   firmware-ota-ESP32-C3-v0.2.0.bin a firmware-ota-ESP32-S3-v0.2.0.bin – aktualizace přes WiFi,
-#       stahují si je zařízení sama
+#   esp32-c3-v0.2.0.zip / esp32-s3-v0.2.0.zip / esp32-s3-360-v0.2.0.zip – složka esp32-c3/,
+#       esp32-s3/ resp. esp32-s3-360/ (S3 s displejem 2,1" 360×360 GC9B72)
+#       s firmware-full-ESP32-C3-v0.2.0.bin resp. ...-ESP32-S3-... / ...-ESP32-S3-360-...
+#       (první nahrání přes USB na 0x0), NAHRANI.txt a složkou arduino/firmware/ pro Arduino IDE
+#       (s verzí a deskou)
+#   firmware-ota-ESP32-C3-v0.2.0.bin, firmware-ota-ESP32-S3-v0.2.0.bin a
+#       firmware-ota-ESP32-S3-360-v0.2.0.bin – aktualizace přes WiFi, stahují si je zařízení sama
 # Text vydání (novinky, vylepšení, opravy chyb česky i anglicky) se bere z CHANGELOG.md
 # a CHANGELOG.en.md – bez poznámek k nové verzi se vydání nevytvoří (tools/release_notes.py).
 # Funguje i ruční push tagu vX.Y.Z.
@@ -89,7 +91,7 @@ jobs:
           VER: ${{ steps.ver.outputs.version }}
         run: |
           export PLATFORMIO_BUILD_FLAGS="-DFW_VERSION=\\\"$VER\\\""
-          pio run -e esp32c3 -e esp32s3
+          pio run -e esp32c3 -e esp32s3 -e esp32s3_360
 
       - name: Sestavení výstupů
         env:
@@ -97,20 +99,23 @@ jobs:
         run: |
           BOOT_APP0=$(find ~/.platformio/packages/framework-arduinoespressif32 -name boot_app0.bin | head -1)
           mkdir -p dist boards
-          # env:složka:deska:RST displeje:tlačítko BOOT
-          for E in "esp32c3:esp32-c3:ESP32-C3:GPIO 0:GPIO 9" \
-                   "esp32s3:esp32-s3:ESP32-S3:GPIO 2:GPIO 0"; do
-            IFS=: read -r ENV DIR NAME RST BTN <<< "$E"
+          # env:složka:název v souborech:čip:popis desky:řádky návodu pro čip:řádky pro displej:RST displeje:tlačítko BOOT
+          for E in "esp32c3:esp32-c3:ESP32-C3:esp32c3:ESP32-C3 Super Mini:C3:D240:GPIO 0:GPIO 9" \
+                   "esp32s3:esp32-s3:ESP32-S3:esp32s3:ESP32-S3 Super Mini:S3:D240:GPIO 2:GPIO 0" \
+                   "esp32s3_360:esp32-s3-360:ESP32-S3-360:esp32s3:ESP32-S3 Super Mini + GC9B72 360x360:S3:D360:GPIO 2:GPIO 0"; do
+            IFS=: read -r ENV DIR NAME CHIP BOARD KEEP DISP RST BTN <<< "$E"
+            # řádky šablon s předponou "C3|", "S3|", "D240|" nebo "D360|" platí jen pro danou desku/displej
+            PICK=(-e "/^[A-Z0-9]*|/{/^\($KEEP\|$DISP\)|/!d}" -e "s/^\($KEEP\|$DISP\)|//")
             B=.pio/build/$ENV
             OTA=firmware-ota-$NAME-$VER.bin
             mkdir -p boards/$DIR
             cp $B/firmware.bin dist/$OTA
             cp $B/firmware.bin boards/$DIR/$OTA
             FULL=firmware-full-$NAME-$VER.bin
-            python -m esptool --chip $ENV merge_bin -o boards/$DIR/$FULL \
+            python -m esptool --chip $CHIP merge_bin -o boards/$DIR/$FULL \
               --flash_mode dio --flash_size 4MB \
               0x0 $B/bootloader.bin 0x8000 $B/partitions.bin 0xe000 "$BOOT_APP0" 0x10000 $B/firmware.bin
-            sed -e "s/@VER@/$VER/; s/@BOARD@/$NAME Super Mini/; s/@FULL@/$FULL/g; s/@CHIP@/$ENV/g; s/@RST@/$RST/g; s/@BTN@/$BTN/g" \
+            sed "${PICK[@]}" -e "s/@VER@/$VER/; s/@BOARD@/$BOARD/; s/@FULL@/$FULL/g; s/@CHIP@/$CHIP/g; s/@RST@/$RST/g; s/@BTN@/$BTN/g" \
               docs/NAHRANI.txt > boards/$DIR/NAHRANI.txt
             # Arduino IDE: složka firmware/ (firmware.ino + .cpp/.h) s vloženou verzí a deskou
             A=boards/$DIR/arduino/firmware
@@ -118,9 +123,8 @@ jobs:
             cp firmware/*.ino firmware/*.cpp firmware/*.h $A/
             echo "#define FW_VERSION \"$VER\"" > $A/fw_version.h
             echo "#define FW_BOARD_${ENV^^}" > $A/fw_board.h
-            KEEP=${NAME#ESP32-}   # C3 / S3
-            sed -e "/^\(C3\|S3\)|/{/^$KEEP|/!d}; s/^$KEEP|//" \
-                -e "s/@VER@/$VER/; s/@BOARD@/$NAME Super Mini/g; s/@NAME@/$NAME/g; s/@RST@/$RST/g; s/@BTN@/$BTN/g" \
+            sed "${PICK[@]}" \
+                -e "s/@VER@/$VER/; s/@BOARD@/$BOARD/g; s/@NAME@/$NAME/g; s/@RST@/$RST/g; s/@BTN@/$BTN/g" \
               docs/ARDUINO_IDE.txt > $A/ARDUINO_IDE.txt
             (cd boards && zip -qr ../dist/$DIR-$VER.zip $DIR -x "$DIR/$OTA")
           done
@@ -135,6 +139,10 @@ jobs:
         with:
           name: esp32-s3
           path: boards/esp32-s3/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esp32-s3-360
+          path: boards/esp32-s3-360/
 
       - name: GitHub Release
         if: steps.ver.outputs.release == '1'

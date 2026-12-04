@@ -14,9 +14,11 @@ Z příkazové řádky:
 
 Deska se nepřipojí? Podrž BOOT, krátce stiskni RESET a BOOT pusť.
 
-Zapojení displeje GC9A01:
+D240|Zapojení displeje GC9A01:
+D360|Zapojení displeje 2,1" 360×360 (GC9B72):
    VCC -> 3V3, GND -> GND, RST -> @RST@, CS -> GPIO 1, DC -> GPIO 10,
    SDA -> GPIO 3, SCL -> GPIO 4
+D360|   BL -> GPIO 5 (jas, pin se vybírá v nastavení), SDO a TE nezapojovat
 Ovládání: tlačítko BOOT na desce (@BTN@).
 
 Podrobný návod: https://github.com/pavel-srajer/esp32-stand-system
@@ -36,7 +38,9 @@ Command line:
 
 Board does not connect? Hold BOOT, briefly press RESET, release BOOT.
 
-GC9A01 display wiring:
+D240|GC9A01 display wiring:
+D360|2.1" 360×360 display (GC9B72) wiring:
    VCC -> 3V3, GND -> GND, RST -> @RST@, CS -> GPIO 1, DC -> GPIO 10,
    SDA -> GPIO 3, SCL -> GPIO 4
+D360|   BL -> GPIO 5 (brightness, pin is selected in the settings), leave SDO and TE unconnected
 Controls: the BOOT button on the board (@BTN@).

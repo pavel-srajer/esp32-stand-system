@@ -105,7 +105,10 @@ ol.steps > li > div { display: grid; gap: 6px; min-width: 0; padding-top: 4px; }
 .boardpick span { font-weight: 600; margin-right: 4px; }
 .boardpick button { font: 500 .9rem var(--f-body); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
 .boardpick button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
-html[data-board="c3"] .only-s3, html[data-board="s3"] .only-c3 { display: none !important; }
+/* only-s3 platí pro obě varianty S3; only-gc9a01 / only-gc9b72 podle displeje */
+html[data-board="c3"] .only-s3, html[data-board="c3"] .only-gc9b72,
+html[data-board="s3"] .only-c3, html[data-board="s3"] .only-gc9b72,
+html[data-board="s3-360"] .only-c3, html[data-board="s3-360"] .only-gc9a01 { display: none !important; }
 .note { border-left: 3px solid var(--amber); padding: 6px 0 6px 14px; color: var(--ink); }
 .note b { color: var(--amber); }
 
@@ -142,11 +145,11 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
 
 <header class="hero">
   <div>
-    <div class="eyebrow">ESP32-C3 / S3 · GC9A01 1,28″ · ADS-B · ČHMI · OTE</div>
+    <div class="eyebrow">ESP32-C3 / S3 · GC9A01 1,28″ / GC9B72 2,1″ · ADS-B · ČHMI · OTE</div>
     <h1>Radar letadel, počasí a cena elektřiny na stole</h1>
     <p class="lead">Malý kulatý displej ukazuje letadla, která právě letí kolem tvého domu, i s logem a trasou. Dál předpověď s upozorněním, že začne pršet, animovaný meteoradar ČHMI, spotovou cenu elektřiny a hodiny se jmeninami. Nastavuje se z telefonu, umí česky, anglicky, německy, italsky, portugalsky, španělsky i vietnamsky a nové verze si stahuje sám z GitHubu.</p>
-    <div class="meta"><span>repo: pavel-srajer/esp32-stand-system</span><span>firmware ≈ 1,6 MB</span><span>CZ · EN · DE · IT · PT · ES · VI</span><span>displej 240 × 240 px</span></div>
-    <div class="boardpick" role="group" aria-label="Volba desky"><span>Moje deska:</span><button type="button" data-board="c3">ESP32-C3 Super Mini</button><button type="button" data-board="s3">ESP32-S3 Super Mini</button></div>
+    <div class="meta"><span>repo: pavel-srajer/esp32-stand-system</span><span>firmware ≈ 1,6 MB</span><span>CZ · EN · DE · IT · PT · ES · VI</span><span>displej 240 × 240 nebo 360 × 360 px</span></div>
+    <div class="boardpick" role="group" aria-label="Volba desky"><span>Moje deska:</span><button type="button" data-board="c3">ESP32-C3 Super Mini</button><button type="button" data-board="s3">ESP32-S3 Super Mini</button><button type="button" data-board="s3-360">ESP32-S3 + displej 2,1″</button></div>
   </div>
   <svg viewBox="0 0 260 260" role="img" aria-label="Náhled radaru na kulatém displeji">
     <circle cx="130" cy="130" r="126" fill="var(--screen)" stroke="var(--line)" stroke-width="4"/>
@@ -201,8 +204,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <!-- displej + tlačítko -->
       <circle cx="110" cy="150" r="58" fill="var(--screen)" class="st-line" stroke-width="3"/>
       <circle cx="110" cy="150" r="38" fill="none" stroke="var(--screen-ring)"/><circle cx="110" cy="150" r="19" fill="none" stroke="var(--screen-ring)"/>
-      <text x="110" y="230" text-anchor="middle" class="s-ink" font-size="14" font-weight="600">Displej GC9A01</text>
-      <text x="110" y="248" text-anchor="middle" class="s-muted" font-size="12">240×240, sběrnice SPI</text>
+      <text x="110" y="230" text-anchor="middle" class="s-ink" font-size="14" font-weight="600">Displej GC9A01 / GC9B72</text>
+      <text x="110" y="248" text-anchor="middle" class="s-muted" font-size="12">240×240 / 360×360, sběrnice SPI</text>
       <line x1="300" y1="170" x2="172" y2="160" class="st-muted" stroke-width="1.6" marker-end="url(#ar)"/>
       <rect x="70" y="300" width="80" height="34" rx="17" class="s-paper st-ink" stroke-width="1.5"/>
       <text x="110" y="322" text-anchor="middle" class="mono s-ink" font-size="12">BOOT</text>
@@ -330,12 +333,14 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
 <section id="hw">
   <header><span class="eyebrow">Krok 1</span><h3>Součástky a zapojení</h3></header>
   <p>Vyber svou desku, návod pak ukáže zapojení a soubory jen pro ni.</p>
-  <div class="boardpick" role="group" aria-label="Volba desky"><span>Moje deska:</span><button type="button" data-board="c3">ESP32-C3 Super Mini</button><button type="button" data-board="s3">ESP32-S3 Super Mini</button></div>
+  <div class="boardpick" role="group" aria-label="Volba desky"><span>Moje deska:</span><button type="button" data-board="c3">ESP32-C3 Super Mini</button><button type="button" data-board="s3">ESP32-S3 Super Mini</button><button type="button" data-board="s3-360">ESP32-S3 + displej 2,1″</button></div>
   <ul class="plain">
     <li class="only-c3"><b>ESP32-C3 Super Mini</b> (s USB-C)</li>
     <li class="only-s3"><b>ESP32-S3 Super Mini</b> (s USB-C), varianta se 4 MB flash a 2 MB PSRAM</li>
-    <li><b>Kulatý displej GC9A01 1,28″</b>, 240×240, SPI</li>
-    <li>7 propojovacích vodičů a USB-C kabel s daty (ne jen nabíjecí)</li>
+    <li class="only-gc9a01"><b>Kulatý displej GC9A01 1,28″</b>, 240×240, SPI</li>
+    <li class="only-gc9b72"><b>Kulatý displej 2,1″ s řadičem GC9B72</b>, 360×360, SPI (modul s piny GND, VCC, SCL, SDA, RST, DC, CS, BL, SDO, TE)</li>
+    <li class="only-gc9a01">7 propojovacích vodičů a USB-C kabel s daty (ne jen nabíjecí)</li>
+    <li class="only-gc9b72">8 propojovacích vodičů a USB-C kabel s daty (ne jen nabíjecí)</li>
   </ul>
   <div class="two only-c3">
     <div class="tbl">
@@ -377,7 +382,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <figcaption>Barvy vodičů jsou jen pro přehlednost.</figcaption>
     </figure>
   </div>
-  <div class="two only-s3">
+  <div class="two only-s3 only-gc9a01">
     <div class="tbl">
       <table>
         <thead><tr><th>Displej</th><th>ESP32-S3</th><th>Funkce</th></tr></thead>
@@ -417,7 +422,51 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <figcaption>Barvy vodičů jsou jen pro přehlednost.</figcaption>
     </figure>
   </div>
-  <p class="note"><b>Pozor:</b> displej napájej z 3V3, ne z 5V. Pokud má modul vyvedený pin BL (podsvícení), připoj ho taky na 3V3.</p>
+  <div class="two only-gc9b72">
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Displej</th><th>ESP32-S3</th><th>Funkce</th></tr></thead>
+        <tbody>
+          <tr><td class="pin"><span class="dot" style="background:#d33"></span>VCC</td><td class="pin">3V3</td><td>napájení 3,3 V</td></tr>
+          <tr><td class="pin"><span class="dot" style="background:#333;border:1px solid var(--muted)"></span>GND</td><td class="pin">GND</td><td>zem</td></tr>
+          <tr><td class="pin"><span class="dot" style="background:#e08a00"></span>RST</td><td class="pin"><b>GPIO 2</b></td><td>reset displeje</td></tr>
+          <tr><td class="pin"><span class="dot" style="background:#c9b000"></span>CS</td><td class="pin">GPIO 1</td><td>výběr čipu</td></tr>
+          <tr><td class="pin"><span class="dot" style="background:#2a9d4a"></span>DC</td><td class="pin">GPIO 10</td><td>data / příkaz</td></tr>
+          <tr><td class="pin"><span class="dot" style="background:#2a6fd6"></span>SDA</td><td class="pin">GPIO 3</td><td>data (MOSI)</td></tr>
+          <tr><td class="pin"><span class="dot" style="background:#8a4fd6"></span>SCL</td><td class="pin">GPIO 4</td><td>hodiny (SCLK)</td></tr>
+          <tr><td class="pin"><span class="dot" style="background:#18a3a3"></span>BL</td><td class="pin"><b>GPIO 5</b></td><td>podsvícení (jas)</td></tr>
+          <tr><td class="pin">SDO, TE</td><td class="pin">–</td><td>nezapojovat</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="fig" style="padding:12px">
+      <svg viewBox="0 0 420 330" style="min-width:320px" role="img" aria-label="Schéma zapojení displeje 2,1″ k ESP32-S3">
+        <rect x="20" y="40" width="130" height="250" rx="8" class="s-panel st-ink" stroke-width="2"/>
+        <text x="85" y="30" text-anchor="middle" class="disp s-ink" font-size="16">GC9B72 2,1″</text>
+        <rect x="270" y="40" width="130" height="250" rx="8" class="s-panel st-ink" stroke-width="2"/>
+        <text x="335" y="30" text-anchor="middle" class="disp s-ink" font-size="16">ESP32-S3</text>
+        <g class="mono" font-size="12">
+          <text x="40" y="74" class="s-ink">VCC</text><text x="40" y="104" class="s-ink">GND</text><text x="40" y="134" class="s-ink">RST</text>
+          <text x="40" y="164" class="s-ink">CS</text><text x="40" y="194" class="s-ink">DC</text><text x="40" y="224" class="s-ink">SDA</text><text x="40" y="250" class="s-ink">SCL</text><text x="40" y="280" class="s-ink">BL</text>
+          <text x="380" y="74" text-anchor="end" class="s-ink">3V3</text><text x="380" y="104" text-anchor="end" class="s-ink">GND</text><text x="380" y="134" text-anchor="end" class="s-ink">GPIO 2</text>
+          <text x="380" y="164" text-anchor="end" class="s-ink">GPIO 1</text><text x="380" y="194" text-anchor="end" class="s-ink">GPIO 10</text><text x="380" y="224" text-anchor="end" class="s-ink">GPIO 3</text><text x="380" y="250" text-anchor="end" class="s-ink">GPIO 4</text><text x="380" y="280" text-anchor="end" class="s-ink">GPIO 5</text>
+        </g>
+        <g stroke-width="3" fill="none" stroke-linecap="round">
+          <line x1="150" y1="70" x2="270" y2="70" stroke="#d33"/>
+          <line x1="150" y1="100" x2="270" y2="100" stroke="#555"/>
+          <line x1="150" y1="130" x2="270" y2="130" stroke="#e08a00"/>
+          <line x1="150" y1="160" x2="270" y2="160" stroke="#c9b000"/>
+          <line x1="150" y1="190" x2="270" y2="190" stroke="#2a9d4a"/>
+          <line x1="150" y1="220" x2="270" y2="220" stroke="#2a6fd6"/>
+          <line x1="150" y1="246" x2="270" y2="246" stroke="#8a4fd6"/>
+          <line x1="150" y1="276" x2="270" y2="276" stroke="#18a3a3"/>
+        </g>
+      </svg>
+      <figcaption>Barvy vodičů jsou jen pro přehlednost.</figcaption>
+    </figure>
+  </div>
+  <p class="note only-gc9a01"><b>Pozor:</b> displej napájej z 3V3, ne z 5V. Pokud má modul vyvedený pin BL (podsvícení), připoj ho taky na 3V3.</p>
+  <p class="note only-gc9b72"><b>Displej 2,1″:</b> napájej ho z 3V3. Pin BL připoj na <b>GPIO 5</b>, firmware ho má nastavený jako výchozí, takže jas podsvícení se mění podle denní doby (Nastavení → Jas displeje, jde vybrat i jiný GPIO). SDO a TE nech nezapojené. Obrazovky vypadají stejně jako na malém displeji, jen se zvětší 1,5×.</p>
   <p class="note only-s3"><b>ESP32-S3 Super Mini:</b> displej se zapojuje na stejné piny jako u C3, jen RST jde na <b>GPIO 2</b>. Na GPIO 0 je u S3 tlačítko BOOT a jeho stisk by displej resetoval. RST můžeš připojit i přímo na 3V3. Ovládá se stejně jako C3 tlačítkem BOOT připájeným na desce.</p>
 </section>
 
@@ -426,22 +475,27 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <p>Stačí prohlížeč Chrome nebo Edge na počítači, nic se neinstaluje. Každá další verze už se nahraje sama přes WiFi.</p></header>
   <ol class="steps">
     <li><div><p class="only-c3">Otevři <a href="https://github.com/pavel-srajer/esp32-stand-system/releases/latest" target="_blank" rel="noopener">nejnovější Release na GitHubu</a> a stáhni balíček <code>esp32-c3-vX.Y.Z.zip</code>. Rozbal ho: ve složce <code>esp32-c3</code> je <code>firmware-full-ESP32-C3-vX.Y.Z.bin</code> a krátký návod.</p>
-      <p class="only-s3">Otevři <a href="https://github.com/pavel-srajer/esp32-stand-system/releases/latest" target="_blank" rel="noopener">nejnovější Release na GitHubu</a> a stáhni balíček <code>esp32-s3-vX.Y.Z.zip</code>. Rozbal ho: ve složce <code>esp32-s3</code> je <code>firmware-full-ESP32-S3-vX.Y.Z.bin</code> a krátký návod.</p>
+      <p class="only-s3 only-gc9a01">Otevři <a href="https://github.com/pavel-srajer/esp32-stand-system/releases/latest" target="_blank" rel="noopener">nejnovější Release na GitHubu</a> a stáhni balíček <code>esp32-s3-vX.Y.Z.zip</code>. Rozbal ho: ve složce <code>esp32-s3</code> je <code>firmware-full-ESP32-S3-vX.Y.Z.bin</code> a krátký návod.</p>
+      <p class="only-gc9b72">Otevři <a href="https://github.com/pavel-srajer/esp32-stand-system/releases/latest" target="_blank" rel="noopener">nejnovější Release na GitHubu</a> a stáhni balíček <code>esp32-s3-360-vX.Y.Z.zip</code>. Rozbal ho: ve složce <code>esp32-s3-360</code> je <code>firmware-full-ESP32-S3-360-vX.Y.Z.bin</code> a krátký návod.</p>
       <p class="muted">Soubory <code>firmware-ota-ESP32-xx-vX.Y.Z.bin</code> nestahuj. Jsou jen pro aktualizace přes WiFi a zařízení si je bere samo.</p></div></li>
     <li><div><p>Připoj desku USB kabelem a otevři <a href="https://espressif.github.io/esptool-js/" target="_blank" rel="noopener">esptool-js</a>. Klikni na <b>Connect</b> a vyber port (např. „USB JTAG/serial debug unit“).</p></div></li>
     <li><div><p class="only-c3">Do pole <b>Flash Address</b> napiš <code>0x0</code>, vyber <code>firmware-full-ESP32-C3-vX.Y.Z.bin</code> ze složky <code>esp32-c3</code> a klikni na <b>Program</b>.</p>
-      <p class="only-s3">Do pole <b>Flash Address</b> napiš <code>0x0</code>, vyber <code>firmware-full-ESP32-S3-vX.Y.Z.bin</code> ze složky <code>esp32-s3</code> a klikni na <b>Program</b>.</p></div></li>
+      <p class="only-s3 only-gc9a01">Do pole <b>Flash Address</b> napiš <code>0x0</code>, vyber <code>firmware-full-ESP32-S3-vX.Y.Z.bin</code> ze složky <code>esp32-s3</code> a klikni na <b>Program</b>.</p>
+      <p class="only-gc9b72">Do pole <b>Flash Address</b> napiš <code>0x0</code>, vyber <code>firmware-full-ESP32-S3-360-vX.Y.Z.bin</code> ze složky <code>esp32-s3-360</code> a klikni na <b>Program</b>.</p></div></li>
     <li><div><p>Po dokončení stiskni na desce <b>RESET</b> (nebo ji odpoj a znovu připoj). Na 3 sekundy se ukáže úvodní obrazovka s verzí a pak QR kód.</p></div></li>
   </ol>
   <p class="note"><b>Deska se nepřipojí?</b> Podrž BOOT, krátce stiskni RESET a BOOT pusť. Deska je tím v režimu nahrávání a port se objeví.</p>
   <details><summary>Pro vývojáře: Arduino IDE, PlatformIO nebo esptool z příkazové řádky</summary>
     <div style="display:grid;gap:10px">
       <div class="cmd only-c3"><pre>esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full-ESP32-C3-vX.Y.Z.bin</pre><button type="button" data-copy>Kopírovat</button></div>
-      <div class="cmd only-s3"><pre>esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z.bin</pre><button type="button" data-copy>Kopírovat</button></div>
+      <div class="cmd only-s3 only-gc9a01"><pre>esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z.bin</pre><button type="button" data-copy>Kopírovat</button></div>
+      <div class="cmd only-gc9b72"><pre>esptool.py --chip esp32s3 write_flash 0x0 esp32-s3-360/firmware-full-ESP32-S3-360-vX.Y.Z.bin</pre><button type="button" data-copy>Kopírovat</button></div>
       <div class="cmd only-c3"><pre>pio run -e esp32c3 -t upload &amp;&amp; pio device monitor</pre><button type="button" data-copy>Kopírovat</button></div>
-      <div class="cmd only-s3"><pre>pio run -e esp32s3 -t upload &amp;&amp; pio device monitor</pre><button type="button" data-copy>Kopírovat</button></div>
+      <div class="cmd only-s3 only-gc9a01"><pre>pio run -e esp32s3 -t upload &amp;&amp; pio device monitor</pre><button type="button" data-copy>Kopírovat</button></div>
+      <div class="cmd only-gc9b72"><pre>pio run -e esp32s3_360 -t upload &amp;&amp; pio device monitor</pre><button type="button" data-copy>Kopírovat</button></div>
       <p class="muted only-c3"><b>Arduino IDE:</b> v balíčku <code>esp32-c3-vX.Y.Z.zip</code> otevři <code>arduino/firmware/firmware.ino</code>. Je v něm i číslo verze, takže fungují automatické aktualizace, a návod <code>ARDUINO_IDE.txt</code>. Deska <i>ESP32C3 Dev Module</i>, <i>USB CDC On Boot: Enabled</i>, <i>Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)</i>, <i>Flash Mode: DIO</i>. Knihovny LovyanGFX 1.2.7, ArduinoJson 7.2.1 a PNGdec 1.1.7.</p>
-      <p class="muted only-s3"><b>Arduino IDE:</b> v balíčku <code>esp32-s3-vX.Y.Z.zip</code> otevři <code>arduino/firmware/firmware.ino</code>. Je v něm i číslo verze, takže fungují automatické aktualizace, a návod <code>ARDUINO_IDE.txt</code>. Deska <i>ESP32S3 Dev Module</i>, <i>USB CDC On Boot: Enabled</i>, <i>Flash Size: 4MB</i>, <i>PSRAM: QSPI PSRAM</i>, <i>Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)</i>, <i>Flash Mode: DIO</i>. Knihovny LovyanGFX 1.2.7, ArduinoJson 7.2.1 a PNGdec 1.1.7.</p>
+      <p class="muted only-s3 only-gc9a01"><b>Arduino IDE:</b> v balíčku <code>esp32-s3-vX.Y.Z.zip</code> otevři <code>arduino/firmware/firmware.ino</code>. Je v něm i číslo verze, takže fungují automatické aktualizace, a návod <code>ARDUINO_IDE.txt</code>. Deska <i>ESP32S3 Dev Module</i>, <i>USB CDC On Boot: Enabled</i>, <i>Flash Size: 4MB</i>, <i>PSRAM: QSPI PSRAM</i>, <i>Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)</i>, <i>Flash Mode: DIO</i>. Knihovny LovyanGFX 1.2.7, ArduinoJson 7.2.1 a PNGdec 1.1.7.</p>
+      <p class="muted only-gc9b72"><b>Arduino IDE:</b> v balíčku <code>esp32-s3-360-vX.Y.Z.zip</code> otevři <code>arduino/firmware/firmware.ino</code>. Je v něm i číslo verze, takže fungují automatické aktualizace, a návod <code>ARDUINO_IDE.txt</code>. Deska <i>ESP32S3 Dev Module</i>, <i>USB CDC On Boot: Enabled</i>, <i>Flash Size: 4MB</i>, <i>PSRAM: QSPI PSRAM</i>, <i>Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)</i>, <i>Flash Mode: DIO</i>. Knihovny LovyanGFX 1.2.7, ArduinoJson 7.2.1 a PNGdec 1.1.7.</p>
     </div>
   </details>
 </section>
@@ -728,7 +782,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
     <details><summary>Na obrazovce počasí chybí některá hodnota</summary>
       <p>Ne každá stanice měří všechno: vítr, srážky nebo tlak můžou chybět. Na sériové lince (115200 baud) se po každém stažení vypíšou všechny dostupné veličiny s kódy. Podle nich jde případně upravit kódy nahoře v <code>main.cpp</code>.</p></details>
     <details><summary>Barvy na displeji jsou obrácené nebo divné</summary>
-      <p>Některé moduly GC9A01 mají jinou inverzi barev. V souboru <code>firmware/display.h</code> přepni <code>cfg.invert</code> na <code>false</code>.</p></details>
+      <p>Některé moduly GC9A01 mají jinou inverzi barev. V souboru <code>firmware/display.h</code> přepni <code>cfg.invert</code> na <code>false</code>.</p>
+      <p class="only-gc9b72">U displeje 2,1″ (GC9B72) je to naopak: <code>cfg.invert</code> je <code>false</code>. Obrácené barvy oprav přepnutím na <code>true</code>, prohozenou červenou a modrou přepnutím <code>cfg.rgb_order</code>.</p></details>
     <details><summary>Displej svítí, ale je prázdný nebo bílý</summary>
       <p>Firmware neběží. Nejčastěji byl nahraný <code>firmware-ota-ESP32-xx-vX.Y.Z.bin</code> místo <code>firmware-full-ESP32-xx-vX.Y.Z.bin</code>, nebo na jinou adresu než <code>0x0</code>. Druhá možnost je chyba v zapojení: zkontroluj CS, DC a RST.</p></details>
     <details><summary>Jak se podívat do sériové linky</summary>
@@ -754,7 +809,7 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
     } catch (e) { selectText(pre); }
   });
 });
-// volba desky (C3 / S3) – platí pro všechny jazyky, pamatuje si ji prohlížeč
+// volba desky (C3 / S3 / S3 s displejem 2,1″) – platí pro všechny jazyky, pamatuje si ji prohlížeč
 (function () {
   function pick(b) {
     document.documentElement.setAttribute('data-board', b);
@@ -769,7 +824,7 @@ document.querySelectorAll('[data-copy]').forEach(function (b) {
   });
   var saved = null;
   try { saved = localStorage.getItem('navod-board'); } catch (e) {}
-  pick(saved === 's3' ? 's3' : 'c3');
+  pick(saved === 's3' || saved === 's3-360' ? saved : 'c3');
 })();
 function selectText(el) {
   var r = document.createRange(); r.selectNodeContents(el);

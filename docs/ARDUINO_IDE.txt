@@ -1,9 +1,10 @@
 esp32-stand-system @VER@ – sestavení v Arduino IDE pro @BOARD@
 =====================================================================
 
-Tento balíček je pro @BOARD@. Pro druhou desku stáhni z Release
-balíček esp32-c3-… nebo esp32-s3-…. Při výběru špatné desky v Arduino IDE
-překlad skončí chybou s popisem, jakou desku vybrat.
+Tento balíček je pro @BOARD@. Pro jinou desku stáhni z Release
+balíček esp32-c3-…, esp32-s3-… (displej GC9A01) nebo esp32-s3-360-… (displej
+2,1" 360×360 GC9B72). Při výběru špatné desky v Arduino IDE překlad skončí
+chybou s popisem, jakou desku vybrat.
 
 1) V rozbaleném balíčku je složka arduino/firmware se souborem firmware.ino
    a dalšími .cpp/.h soubory. Všechny musí zůstat pohromadě v této složce.
@@ -18,8 +19,11 @@ S3|     PSRAM:            QSPI PSRAM
      Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)
      Flash Mode:       DIO
 
-   Zapojení displeje GC9A01: VCC 3V3, GND GND, RST @RST@, CS GPIO 1,
-   DC GPIO 10, SDA GPIO 3, SCL GPIO 4. Tlačítko BOOT na desce (@BTN@).
+D240|   Zapojení displeje GC9A01: VCC 3V3, GND GND, RST @RST@, CS GPIO 1,
+D240|   DC GPIO 10, SDA GPIO 3, SCL GPIO 4. Tlačítko BOOT na desce (@BTN@).
+D360|   Zapojení displeje 2,1" 360×360 (GC9B72): VCC 3V3, GND GND, RST @RST@,
+D360|   CS GPIO 1, DC GPIO 10, SDA GPIO 3, SCL GPIO 4, BL GPIO 5, SDO a TE
+D360|   nezapojovat. Tlačítko BOOT na desce (@BTN@).
 
 3) Knihovny (Library Manager, nebo ZIP z GitHubu), přesně tyto verze:
      LovyanGFX    1.2.7   (lovyan03/LovyanGFX)
