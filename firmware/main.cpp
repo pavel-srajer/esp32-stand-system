@@ -976,8 +976,7 @@ static const int CX = 120, CY = 120;
 // ---------------- Denní (světlý) / noční (tmavý) motiv ----------------
 // Obrazovky se kreslí barvami pro černé pozadí. Ve světlém motivu se každá barva z rgb()
 // přepočítá pro bílé pozadí: šedé odstíny se obrátí (bílý text -> černý, tmavá mřížka ->
-// světle šedá, šedý text -> tmavě šedý), barevné zůstanou jako v tmavém motivu, jen se
-// světlé ztmaví natolik, aby byly na bílé čitelné.
+// světle šedá, šedý text -> tmavě šedý), barevné zůstanou stejné jako v tmavém motivu.
 static bool gLight = false;  // právě se kreslí obrazovka ve světlém motivu
 
 static uint16_t rgbRaw(uint8_t r, uint8_t g, uint8_t b) { return lgfx::color565(r, g, b); }
@@ -1002,11 +1001,9 @@ static uint16_t lightColor(uint8_t r8, uint8_t g8, uint8_t b8) {
     for (int i = 0; i < 3; i++) o[i] = (uint8_t)constrain(lroundf((1 - c[i]) * 0.55f * 255), 0L, 255L);
     return lgfx::color565(o[0], o[1], o[2]);
   }
-  // barvy si nechají odstín i poměr složek jako v tmavém motivu, jen se ztmaví na nejvýš
-  // Y = 0,30 (jas přibližně, gama 2), aby šly světlé (žlutá, světle modrá) na bílé přečíst
-  float Y = 0.2126f * c[0] * c[0] + 0.7152f * c[1] * c[1] + 0.0722f * c[2] * c[2];
-  float k = Y > 0.30f ? sqrtf(0.30f / Y) : 1.0f;
-  for (int i = 0; i < 3; i++) o[i] = (uint8_t)constrain(lroundf(c[i] * k * 255), 0L, 255L);
+  // barevné zůstanou přesně jako v tmavém motivu (odstín je přednější než kontrast,
+  // světlé jako žlutá jsou proto na bílé hůř čitelné)
+  for (int i = 0; i < 3; i++) o[i] = (uint8_t)lroundf(c[i] * 255);
   return lgfx::color565(o[0], o[1], o[2]);
 }
 
