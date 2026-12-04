@@ -11,7 +11,7 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 ## Upcoming
 
 ### New features
-- **Round display stand** in `hardware/krabicka`: a parametric OpenSCAD model (round bezel on a small base, tilted back), no screws (snap-fit back cover and rear wall), BOOT and RESET buttons on top, ready STL files for the ESP32-C3 and ESP32-S3 Super Mini with the 1.28" GC9A01 and 2.1" GC9B72 displays, previews and assembly instructions.
+- **Round display stand** in `hardware/krabicka`: a parametric OpenSCAD model (round bezel on a low base, tilted back), no screws (snap-fit display cover and base cover), raised flexible BOOT and RESET keys in the lid, ready STL files for the ESP32-C3 and ESP32-S3 Super Mini with the 1.28" GC9A01 and 2.1" GC9B72 displays, previews and assembly instructions.
 - **ESP32-S3 Super Mini with a round 2.1" 360×360 display (GC9B72).** New `esp32s3_360` build with its own package `esp32-s3-360-vX.Y.Z.zip` and OTA file `firmware-ota-ESP32-S3-360-vX.Y.Z.bin`. Wiring is the same as for the S3, plus BL on GPIO 5 (default backlight pin, brightness by time of day). The screens are enlarged 1.5× with smoothing. The guide has its own board choice for this variant.
 
 ### Improvements

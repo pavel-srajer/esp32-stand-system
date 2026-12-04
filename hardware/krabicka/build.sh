@@ -19,7 +19,7 @@ for disp in GC9A01_128 GC9B72_21; do
     bn=$(echo $board | tr 'A-Z' 'a-z')
     out=stl/$bn-$dn
     mkdir -p $out
-    for part in front disc back rods; do
+    for part in front disc cover; do
       openscad -q -o $out/$part.stl -D "part=\"$part\"" -D "board=\"$board\"" -D "display=\"$disp\"" \
         -D "tilt=$TILT" $SCAD
     done

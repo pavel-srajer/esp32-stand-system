@@ -11,7 +11,7 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 ## Připravuje se
 
 ### Novinky
-- **Stojánek s kulatým displejem** ve složce `hardware/krabicka`: parametrický model v OpenSCADu (kulatý rámeček na podstavci, nakloněný dozadu), bez šroubků (víčko a zadní stěna na zacvaknutí), tlačítka BOOT a RESET nahoře, hotová STL pro ESP32-C3 i ESP32-S3 Super Mini a displeje 1,28" GC9A01 a 2,1" GC9B72, náhledy a návod na sestavení.
+- **Stojánek s kulatým displejem** ve složce `hardware/krabicka`: parametrický model v OpenSCADu (kulatý rámeček na nízkém podstavci, nakloněný dozadu), bez šroubků (víčko displeje a kryt podstavce na zacvaknutí), vystouplá pružná tlačítka BOOT a RESET ve víku, hotová STL pro ESP32-C3 i ESP32-S3 Super Mini a displeje 1,28" GC9A01 a 2,1" GC9B72, náhledy a návod na sestavení.
 - **ESP32-S3 Super Mini s kulatým displejem 2,1" 360×360 (GC9B72).** Nové sestavení `esp32s3_360` s vlastním balíčkem `esp32-s3-360-vX.Y.Z.zip` a OTA souborem `firmware-ota-ESP32-S3-360-vX.Y.Z.bin`. Zapojení je stejné jako u S3, navíc BL na GPIO 5 (výchozí pin podsvícení, jas podle denní doby). Obrazovky se zvětší 1,5× s vyhlazením. Návod má pro tuto variantu vlastní volbu desky.
 
 ### Vylepšení

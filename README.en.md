@@ -152,7 +152,7 @@ The S3 build targets the common variant with 4 MB flash and 2 MB PSRAM (ESP32-S3
 
 ### Stand
 
-A printable stand (round display bezel on a small base, tilted back, USB-C at the rear, BOOT and RESET buttons on the top,
+A printable stand (round display bezel on a low base, tilted back, USB-C at the rear, raised flexible BOOT and RESET keys in the lid,
 no screws) is in [`hardware/krabicka`](hardware/krabicka/README.md) (instructions in Czech): a parametric OpenSCAD model,
 ready STL files for the ESP32-C3 and ESP32-S3 Super Mini with the 1.28" GC9A01 and 2.1" GC9B72 displays, and previews.
 
