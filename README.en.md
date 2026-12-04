@@ -150,9 +150,9 @@ The code is shared; the board is detected at build time from the chip (PlatformI
 
 The S3 build targets the common variant with 4 MB flash and 2 MB PSRAM (ESP32-S3FH4R2 chip) and also works on boards with more flash. Public aircraft APIs (15 s), the ČHMI radar (5 min) and weather (10 min) are fetched equally often on both boards, because the data is not published more often or the APIs do not allow it.
 
-### Enclosure
+### Stand
 
-A printable enclosure that sits under a monitor (display tilted back, USB-C at the rear, BOOT and RESET buttons on the top,
+A printable stand (round display bezel on a small base, tilted back, USB-C at the rear, BOOT and RESET buttons on the top,
 no screws) is in [`hardware/krabicka`](hardware/krabicka/README.md) (instructions in Czech): a parametric OpenSCAD model,
 ready STL files for the ESP32-C3 and ESP32-S3 Super Mini with the 1.28" GC9A01 and 2.1" GC9B72 displays, and previews.
 

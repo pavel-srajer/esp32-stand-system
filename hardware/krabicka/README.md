@@ -1,9 +1,9 @@
-# Krabička pod monitor
+# Stojánek s kulatým displejem
 
-Tisknutelná krabička pro zařízení z tohoto repozitáře. Stojí na stole pod monitorem a displej je nakloněný dozadu
-(výchozí náklon je 25° od svislice), takže na něj vidíš z místa u počítače. Kabel USB-C vede ze zadní strany,
-tlačítka BOOT a RESET jsou nahoře na víku. Krabička drží pohromadě **bez šroubků**: dno se zacvakne, displej
-drží nalisované příložky a čelní deska sedí v rámečku na tření.
+Tisknutelný stojánek pro zařízení z tohoto repozitáře: kulatý rámeček s displejem sedí na malém hranatém
+podstavci, ve kterém je deska ESP32. Hlava je nakloněná o 15° dozadu, aby na displej bylo dobře vidět i pod
+monitorem. Kabel USB-C vede zezadu, tlačítka **BOOT** a **RESET** jsou nahoře na podstavci a celé to drží
+pohromadě **bez šroubků**: zadní víčko displeje i zadní stěna podstavce se zacvaknou.
 
 | 1,28" GC9A01 (240×240) | 2,1" GC9B72 (360×360) |
 |---|---|
@@ -13,17 +13,16 @@ drží nalisované příložky a čelní deska sedí v rámečku na tření.
 
 > Firmware pro 2,1" GC9B72 je sestavení `esp32s3_360` (deska ESP32-S3 Super Mini).
 
-## Varianty a rozměry (při náklonu 25°)
+## Varianty a rozměry (náklon 15°)
 
-| Displej | Deska | Výška | Šířka × hloubka | STL |
-|---|---|---|---|---|
-| GC9A01 1,28" | ESP32-C3 Super Mini | 55 mm | 50 × 60 mm | [`stl/c3-gc9a01-1.28/`](stl/c3-gc9a01-1.28/) |
-| GC9A01 1,28" | ESP32-S3 Super Mini | 55 mm | 50 × 60 mm | [`stl/s3-gc9a01-1.28/`](stl/s3-gc9a01-1.28/) |
-| GC9B72 2,1" | ESP32-C3 Super Mini | 74 mm | 70 × 67 mm | [`stl/c3-gc9b72-2.1/`](stl/c3-gc9b72-2.1/) |
-| GC9B72 2,1" | ESP32-S3 Super Mini | 74 mm | 70 × 67 mm | [`stl/s3-gc9b72-2.1/`](stl/s3-gc9b72-2.1/) |
+| Displej | Deska | Výška | Rámeček | Podstavec (š × h) | STL |
+|---|---|---|---|---|---|
+| GC9A01 1,28" | ESP32-C3 Super Mini | 52 mm | Ø 43 mm | 32 × 38 mm | [`stl/c3-gc9a01-1.28/`](stl/c3-gc9a01-1.28/) |
+| GC9A01 1,28" | ESP32-S3 Super Mini | 52 mm | Ø 43 mm | 32 × 38 mm | [`stl/s3-gc9a01-1.28/`](stl/s3-gc9a01-1.28/) |
+| GC9B72 2,1" | ESP32-C3 Super Mini | 73 mm | Ø 64 mm | 38 × 38 mm | [`stl/c3-gc9b72-2.1/`](stl/c3-gc9b72-2.1/) |
+| GC9B72 2,1" | ESP32-S3 Super Mini | 73 mm | Ø 64 mm | 38 × 38 mm | [`stl/s3-gc9b72-2.1/`](stl/s3-gc9b72-2.1/) |
 
-Desky C3 a S3 se liší jen délkou (22,52 vs. 23,5 mm). Liší se proto jen dno (lůžko desky), ostatní díly jsou stejné.
-Při větším náklonu je krabička nižší (např. 30° → o 2–4 mm), při menším vyšší.
+Desky C3 a S3 se liší jen délkou (22,52 vs. 23,5 mm), proto se liší jen lůžko desky v předním dílu.
 
 ## Díly a tisk
 
@@ -31,13 +30,13 @@ V každé složce `stl/<deska>-<displej>/` je:
 
 | Soubor | Co to je | Kusů | Jak tisknout |
 |---|---|---|---|
-| `shell.stl` | tělo krabičky | 1 | víkem dolů (už je otočené), bez podpor |
-| `bezel.stl` | čelní deska s oknem a čtyřmi kolíčky pro příložky | 1 | čelem dolů, bez podpor; tmavý filament vypadá nejlíp |
-| `clamp.stl` | příložka, která tiskne displej k čelní desce | **2** | plochou stranou dolů |
-| `base.stl` | dno s lůžkem desky a čtyřmi západkami | 1 | jak leží, bez podpor |
-| `rods.stl` | tlačítka BOOT a RESET (kolíky), od každé délky dva kusy (−0,5 / 0 / +0,5 mm) | 1 sada | naležato na seříznuté straně |
+| `front.stl` | rámeček displeje a podstavec v jednom kuse | 1 | čelem dolů (už je otočený), bez podpor |
+| `disc.stl` | zadní víčko displeje, přitlačí displej k rámečku | 1 | vnější stranou dolů |
+| `back.stl` | zadní stěna podstavce s otvorem pro USB-C a dvěma západkami | 1 | vnější stranou dolů, západky nahoru |
+| `rods.stl` | tlačítka BOOT a RESET (kolíky s nákružkem), od každé délky dva kusy (−0,5 / 0 / +0,5 mm) | 1 sada | naležato na seříznuté straně |
 
-Žádný díl nepotřebuje podpory. Všechny se vejdou na podložku 220 × 220 mm.
+Žádný díl nepotřebuje podpory a všechno se vejde na podložku 220 × 220 mm. Čelo předního dílu leží na
+podložce, takže bude hladké (na texturovaném plátu dostane jeho texturu).
 
 ### Nastavení pro Ender 3 V2 Neo a PETG
 
@@ -47,40 +46,42 @@ V každé složce `stl/<deska>-<displej>/` je:
 | vrstva | 0,2 mm (kolíky klidně 0,16 mm) |
 | teplota trysky / podložky | 235–240 °C / 75–80 °C |
 | ventilátor | 30–50 % (u můstků nad okénky a otvory klidně víc) |
-| perimetry / výplň | 3 / 20 % (tělo), dno a příložky 4 perimetry |
+| perimetry / výplň | 3 / 20 %, zadní stěna 4 perimetry (západky) |
 | rychlost | 40–50 mm/s, první vrstva 20 mm/s |
 | retrakce | 5–6 mm při 40 mm/s (Bowden), PETG jinak táhne vlásky |
 | přilnavost | brim 4–5 mm u kolíků; PETG drží na plátu Enderu dobře, na hladkém PEI použij tenkou vrstvu lepidla jako separátor |
 
-Než vytiskneš celé tělo, vyplatí se zkušební tisk `clamp.stl` a `bezel.stl`: ověříš, jestli příložka jde na
-kolíčky ztuha (má jít), a jestli displej sedí v kroužku.
+Než vytiskneš všechno, vyplatí se vytisknout `disc.stl` a jen přední díl: ověříš, jestli displej sedí
+v rámečku a víčko zacvakne (má jít ztuha).
 
 ## Co budeš potřebovat
 
-- displej a desku propojené **připájenými drátky** (asi 10–12 cm, nejlépe lanko 0,14–0,25 mm²);
+- displej a desku propojené **připájenými drátky** (asi 6–8 cm, nejlépe silikonové lanko 28–30 AWG);
   zapojení je v hlavním [README](../../README.md#zapojení),
-- žádné šrouby; volitelně kapku vteřinového lepidla a 4 samolepicí nožičky.
+- žádné šrouby; volitelně kapku lepidla a 4 samolepicí nožičky.
 
 ## Sestavení
 
-1. **Drátky.** Připájej drátky k displeji (z boku nebo zezadu na ploškách výstupku, kolíkovou lištu nepájej)
-   a k desce. Spoje na desce veď tak, aby nic netrčelo pod ní víc než 3 mm (výška podpěry).
-2. **Displej na čelní desku.** Vlož displej sklem do okna čelní desky, výstupkem nahoru do mezery ve vymezovacím
-   kroužku. Na kolíčky nasaď obě příložky výstupky k displeji a zatlač je až na doraz (ztuha, případně jemně
-   poklepej). Když příložka drží volně, kápni na kolíček vteřinové lepidlo, nebo konec kolíčku roztav
-   hrotem páječky, aby vznikla hlavička.
-3. **Čelní deska do těla.** Drátky protáhni otvorem v čele dovnitř a čelní desku s displejem zatlač zepředu
-   do rámečku, dokud nedosedne na horní doraz. Drží na tření, případně ji zajisti kapkou lepidla po stranách.
-4. **Tlačítka.** Otoč tělo víkem dolů a zevnitř zasuň oba kolíky do vodítek (tenčím hrotem dovnitř krabičky).
-   Nákružek jim nedovolí vypadnout víkem ven.
-5. **Deska do dna.** Polož desku součástkami nahoru na podpěru na dně, konektorem USB-C k zadní hraně a druhým
-   koncem k zarážce. Můžeš ji přichytit tenkou oboustrannou páskou nebo kapkou tavného lepidla u zarážky.
-6. **Dno.** Zasuň dno do těla tak, aby konektor USB-C seděl v otvoru v zadní stěně, a zatlač, až všechny čtyři
-   západky cvaknou do okének v bocích. Krabičku otoč a připoj kabel USB-C zezadu.
+1. **Drátky.** Připájej drátky k displeji (na plošky výstupku, kolíkovou lištu nepájej) a k desce.
+   Pod deskou nesmí nic trčet víc než 3 mm (výška podpěry).
+2. **Displej.** Vlož displej zezadu sklem do rámečku, výstupkem s drátky dolů do průchodu do podstavce.
+   Drátky protáhni dolů do podstavce.
+3. **Víčko displeje.** Zatlač víčko zezadu do rámečku výřezem dolů (nad průchod s drátky), až zacvakne
+   do drážky. Mezikruží na víčku tlačí na okraj desky displeje. Ven jde víčko vypáčit zářezem nahoře.
+4. **Tlačítka.** Zevnitř podstavce zasuň oba kolíky do vodítek pod horní stěnou, tenčím hrotem dolů.
+   Nákružek jim nedovolí vypadnout ven.
+5. **Deska.** Zasuň desku zezadu do podstavce součástkami nahoru, konektorem USB-C dozadu, až dosedne
+   na zarážku. Hroty kolíků mají ležet na tlačítkách BOOT a RESET. Desku můžeš přichytit kouskem tenké
+   oboustranné pásky na podpěře.
+6. **Zadní stěna.** Nasaď zadní stěnu tak, aby konektor USB-C seděl v otvoru, a zatlač, až obě západky
+   cvaknou do okének v bocích. Připoj kabel USB-C.
 
-Kolíky leží volně na tlačítkách desky a horní konec vyčnívá asi 0,7 mm nad víko. Když tlačítko nereaguje, dej
-delší kolík; když je kolík zapuštěný pod víkem nebo tlačítko zůstává stisknuté, kratší.
-Dno jde zase ven: malým plochým šroubovákem zatlač zuby západek přes okénka v bocích dovnitř.
+Kolíky leží volně na tlačítkách a nahoře vyčnívají asi 0,7 mm. Když tlačítko nereaguje, dej delší kolík;
+když je kolík zapuštěný nebo tlačítko zůstává stisknuté, kratší. Zadní stěna jde ven, když malým plochým
+šroubovákem zatlačíš zuby západek přes okénka v bocích dovnitř.
+
+Pokud je obraz otočený vzhůru nohama (výstupek displeje je dole), stačí to změnit ve firmwaru
+(`setRotation`), krabičku není potřeba měnit.
 
 ## Úpravy v OpenSCADu
 
@@ -91,20 +92,19 @@ nastav, co potřebuješ. Nejdůležitější parametry:
 |---|---|---|
 | `board` | `C3` | deska `C3` nebo `S3` |
 | `display` | `GC9A01_128` | displej `GC9A01_128` nebo `GC9B72_21` |
-| `tilt` | 25 | náklon displeje dozadu od svislice (°). Čím větší, tím nižší krabička |
-| `extra_height` | 0 | přidá výšku nad displej, když chceš vyšší krabičku |
-| `tab_up` | `true` | výstupek s kolíky nahoru (dole by konektory narážely do dna) |
-| `boot_side` | −1 | na které straně USB-C je tlačítko BOOT (−1 vlevo, 1 vpravo při pohledu shora, USB vzadu) |
+| `tilt` | 15 | náklon hlavy dozadu od svislice (°), 0 = svisle |
+| `box_depth` | 38 | hloubka podstavce |
+| `boot_side` | −1 | na které straně USB-C je tlačítko BOOT (−1 vlevo, 1 vpravo při pohledu zepředu) |
 | `disp_t_override` | 0 | změřená tloušťka modulu displeje, když se liší od tabulky |
-| `fit` | 0,2 | vůle čelní desky v rámečku (čím volnější tiskárna, tím menší) |
-| `rod_head_gap` | 0,7 | o kolik tlačítka (kolíky) vyčnívají nad víko |
-| `peg_hole` | 2,6 | otvor v příložce pro kolíček Ø 2,5 (když příložka nejde nasadit, zvětši o 0,1) |
-| `clip_bump` | 0,8 | jak hluboko zapadne zub západky dna (menší = dno jde lehčeji) |
-| `label` | `true` | vyrýt nápisy BOOT a RST na víko |
+| `fit` | 0,2 | vůle mezi díly (čím přesnější tiskárna, tím menší) |
+| `snap` | 0,4 | jak hluboko víčko displeje zacvakne do drážky |
+| `clip_bump` | 0,7 | jak hluboko zapadnou zuby západek zadní stěny |
+| `rod_head_gap` | 0,7 | o kolik kolíky vyčnívají nad podstavec |
+| `label` | `true` | vyrýt nápisy BOOT a RST na podstavec |
 
-Pro výšku pod monitorem je rozhodující `tilt`: OpenSCAD po vykreslení vypíše výšku krabičky.
-Pak `part` přepni na jednotlivé díly (F6, Export STL), nebo spusť `./build.sh` (např. `TILT=30 ./build.sh`),
-který vygeneruje STL všech variant a náhledy.
+OpenSCAD po vykreslení vypíše výšku stojánku a délku kolíků. Díly vyexportuješ přepnutím `part`
+(F6, Export STL), nebo spusť `./build.sh` (např. `TILT=10 ./build.sh`), který vygeneruje STL všech variant
+a náhledy.
 
 ## Z čeho jsou rozměry
 
@@ -121,6 +121,6 @@ Co žádný zdroj v číslech neuvádí, a je proto odhadnuté (před tiskem ov�
 - **poloha tlačítek BOOT a RESET na desce** (model počítá s tlačítky po stranách USB-C, střed 2,6 mm od hrany
   a 6,6 mm od osy desky) a strana, na které je BOOT (`boot_side`),
 - **tloušťka DPS desky** (1,0 mm) a **výška konektoru USB-C** (3,3 mm),
-- **šířka výstupku s kolíky u 1,28" displeje** (18 mm; ovlivňuje jen mezeru ve vymezovacím kroužku).
+- **šířka výstupku s kolíky u 1,28" displeje** (18 mm; podle ní je široký průchod z rámečku do podstavce).
 
 Rozměry desek a polohu tlačítek uprav ve funkci `board_dims()` v `krabicka.scad`, rozměry displejů v `disp_dims()`.
