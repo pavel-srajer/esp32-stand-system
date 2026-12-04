@@ -8,6 +8,11 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
+## v0.23.2 – 2026-12-04
+
+### Vylepšení
+- Světlý motiv: výraznější kontrast. Šedé texty (adresa IP, datum, názvy měst na radaru) jsou tmavě šedé místo světle šedých, barevné texty tmavší a čitelné i malým písmem, žlutá je oranžová místo hnědé.
+
 ## v0.23.1 – 2026-12-04
 
 ### Vylepšení
