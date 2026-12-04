@@ -2269,7 +2269,11 @@ static void drawPrice(uint32_t now) {
     int yv = yOf(v);
     uint16_t c = colOf(v);
     if (!showTom && i == slot) c = rgb(255, 255, 255);
-    else if (!showTom && i < slot) c = lgfx::color565(((c >> 11) & 31) * 3, ((c >> 5) & 63) * 1, (c & 31) * 3);  // minulost tlumeně
+    else if (!showTom && i < slot) {  // minulost tlumeně: v tmavém motivu ztmavená, ve světlém zesvětlená
+      int r5 = (c >> 11) & 31, g6 = (c >> 5) & 63, b5 = c & 31;
+      if (gLight) c = lgfx::color565((r5 + 31) * 4, (g6 + 63) * 2, (b5 + 31) * 4);
+      else c = lgfx::color565(r5 * 3, g6 * 1, b5 * 3);
+    }
     int ya = min(yv, y0), yb = max(yv, y0);
     spr.fillRect(gx + i * 2, ya, 2, max(1, yb - ya), c);
   }

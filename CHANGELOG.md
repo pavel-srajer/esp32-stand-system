@@ -12,6 +12,7 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 
 ### Vylepšení
 - Světlý motiv: bledé barevné texty (rychlost, vzdálenost, svátek) mají stejný odstín v plné sytosti, takže jsou na bílém pozadí čitelné.
+- Světlý motiv: v grafu spotové ceny jsou uplynulé čtvrthodiny zesvětlené místo ztmavených.
 
 ## v0.23.3 – 2026-12-04
 
