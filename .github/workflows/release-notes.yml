@@ -1,14 +1,18 @@
 name: Poznámky k vydání
 
-# Ručně (Actions -> Poznámky k vydání -> Run workflow): přepíše text už vydaného
-# GitHub Release podle CHANGELOG.md a CHANGELOG.en.md. Hodí se po opravě poznámek
-# nebo pro starší verze, které poznámky ještě neměly. Soubory vydání se nemění.
+# Přepíše text už vydaných GitHub Release podle CHANGELOG.md a CHANGELOG.en.md.
+# Spouští se samo po každé změně CHANGELOGu v main (aktualizuje všechny vydané verze,
+# které v CHANGELOGu mají sekci), nebo ručně (Actions -> Poznámky k vydání -> Run workflow).
+# Soubory vydání se nemění.
 on:
+  push:
+    branches: [main]
+    paths: ['CHANGELOG.md', 'CHANGELOG.en.md', 'tools/release_notes.py', '.github/workflows/release-notes.yml']
   workflow_dispatch:
     inputs:
       tags:
-        description: 'Verze oddělené mezerou (např. v0.20.0 v0.21.0)'
-        required: true
+        description: 'Verze oddělené mezerou (prázdné = všechny z CHANGELOGu)'
+        required: false
 
 permissions:
   contents: write
@@ -23,8 +27,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAGS: ${{ inputs.tags }}
         run: |
+          [ -n "$TAGS" ] || TAGS=$(grep -oE '^## v[0-9]+\.[0-9]+\.[0-9]+' CHANGELOG.md | cut -c4-)
           for T in $TAGS; do
             [[ "$T" == v* ]] || T="v$T"
+            if ! gh release view "$T" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "$T: vydání zatím neexistuje, přeskakuji"; continue
+            fi
             python3 tools/release_notes.py "$T" > notes.md
             gh release edit "$T" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
             echo "$T: text vydání aktualizován"
