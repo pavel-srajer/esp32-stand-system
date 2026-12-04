@@ -47,14 +47,16 @@ Nastavení se ukládá do flash paměti a aktualizace ho nesmažou. Později ho 
 - v prohlížeči na **IP adrese zařízení** (je vidět dole na obrazovce Hodiny),
 - nebo podržením tlačítka 5 s, které znovu spustí hotspot.
 
-Když se zařízení po zapnutí třikrát nepřipojí k uložené WiFi (asi 1 min), přepne se samo do hotspotu. Pokud v hotspotu 5 minut nikdo nic nenastaví, zkusí znovu uloženou WiFi.
+Když se zařízení po zapnutí třikrát nepřipojí k uložené WiFi (asi 1 min, se záložní sítí asi 2 min), přepne se samo do hotspotu. Pokud v hotspotu 5 minut nikdo nic nenastaví, zkusí znovu uloženou WiFi.
+
+**Záložní WiFi:** v nastavení lze kromě hlavní sítě uložit i druhou (např. hotspot v mobilu). Když hlavní síť není dostupná, zařízení se připojí k záložní; když nejde ani ta, zkouší je střídavě. Na záložní síti každých 15 minut ověří, jestli už je hlavní zase vidět, a případně se na ni vrátí. Prázdný název záložní sítě = bez zálohy. Po aktualizaci zůstává dosavadní síť jako hlavní.
 
 ## Webové nastavení
 
 | Sekce | Co se tam nastavuje |
 |---|---|
 | **Jazyk** | čeština / English / Deutsch / Italiano / Português / Español / Tiếng Việt (displej i web). Jmeniny jsou jen česky, státní svátky se překládají |
-| **WiFi** | síť ze seznamu nalezených, heslo |
+| **WiFi** | síť ze seznamu nalezených, heslo; volitelně **záložní síť** (SSID a heslo) |
 | **Poloha** | souřadnice, nebo kliknutí do mapy (OpenStreetMap) či vyhledání adresy. Mapa jde jen tehdy, když je telefon online (v domácí síti). Při kliknutí se sama vybere nejbližší stanice ČHMI. Tlačítko **📍 Moje poloha** dá na stránce `http://` (zařízení) jen přibližnou polohu podle IP adresy – zpřesni ji kliknutím do mapy nebo adresou. Podle této polohy se počítá radar letadel, meteoradar i předpověď Open-Meteo |
 | **Obrazovky** | které obrazovky se zobrazují a **v jakém pořadí** (přetažením za úchyt ☰), dosah radaru letadel (10–100 km), poloměr meteoradaru (25–200 km), automatické přepínání (vypnuto / 10–60 s; po stisku tlačítka minutu pauza), podklad mapy pro oba radary (žádný / hranice a města / hranice, řeky a města) |
 | **Detail letadla** | které údaje se zobrazí (logo, název společnosti, trasa, typ a registrace, výška v m, ft a FL, rychlost a kurz, vzdálenost a směr, pořadí), automatické přepínání letadel v dosahu (vypnuto / každých 3–30 s), jednotky rychlosti (km/h, kt, mph), zobrazení trasy (IATA PRG → LHR / ICAO LKPR → EGLL / město / název letiště) |

@@ -9,6 +9,8 @@ void settingsLoad() {
   Settings d;
   gCfg.ssid = prefs.getString("ssid", "");
   gCfg.pass = prefs.getString("pass", "");
+  gCfg.ssid2 = prefs.getString("ssid2", "");
+  gCfg.pass2 = prefs.getString("pass2", "");
   gCfg.lat = prefs.getFloat("lat", d.lat);
   gCfg.lon = prefs.getFloat("lon", d.lon);
   gCfg.wsi = prefs.getString("wsi", d.wsi);
@@ -83,6 +85,8 @@ void settingsSave() {
   prefs.begin("cfg", false);
   prefs.putString("ssid", gCfg.ssid);
   prefs.putString("pass", gCfg.pass);
+  prefs.putString("ssid2", gCfg.ssid2);
+  prefs.putString("pass2", gCfg.pass2);
   prefs.putFloat("lat", gCfg.lat);
   prefs.putFloat("lon", gCfg.lon);
   prefs.putString("wsi", gCfg.wsi);
@@ -249,6 +253,8 @@ void settingsToJson(JsonObject o, bool secrets) {
   if (secrets) {
     o["ssid"] = gCfg.ssid;
     o["pass"] = gCfg.pass;
+    o["ssid2"] = gCfg.ssid2;
+    o["pass2"] = gCfg.pass2;
     o["webPass"] = gCfg.webPass;
   }
 }
@@ -269,6 +275,8 @@ void settingsFromJson(JsonObjectConst o) {
   }
   getField(o, "ssid", gCfg.ssid);
   getField(o, "pass", gCfg.pass);
+  getField(o, "ssid2", gCfg.ssid2);
+  getField(o, "pass2", gCfg.pass2);
   getField(o, "webPass", gCfg.webPass);
   settingsSave();
   settingsSaveNote();

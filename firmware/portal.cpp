@@ -129,6 +129,8 @@ var s=document.getElementById('st'),c=document.getElementById('custom');
 function u(){c.className=s.value=='-1'?'':'hide'}s.onchange=u;u();
 var n=document.getElementById('ssid_sel'),m=document.getElementById('ssid');
 n.onchange=function(){if(n.value)m.value=n.value;};
+var n2=document.getElementById('ssid_sel2'),m2=document.getElementById('ssid2');
+if(n2)n2.onchange=function(){if(n2.value)m2.value=n2.value;};
 // řazení obrazovek přetažením za úchyt ☰ (Pointer Events: myš i dotyk)
 (function(){var box=document.getElementById('sord');if(!box)return;var drag=null;
  box.addEventListener('pointerdown',function(e){var h=e.target.closest('.hd');if(!h)return;
@@ -668,7 +670,13 @@ static void handleRoot() {
     h += tr("Připojeno k", "Connected to", "Verbunden mit", "Connesso a");
     h += F(" <b>");
     h += esc(WiFi.SSID());
-    h += F("</b>, IP ");
+    h += F("</b>");
+    if (gCfg.ssid2.length() && WiFi.SSID() == gCfg.ssid2 && gCfg.ssid2 != gCfg.ssid) {
+      h += F(" (");
+      h += tr("záložní síť", "backup network", "Ersatznetz", "rete di riserva");
+      h += F(")");
+    }
+    h += F(", IP ");
     h += WiFi.localIP().toString();
     h += F("</small></p>");
   }
@@ -704,6 +712,38 @@ static void handleRoot() {
   h += F("</label><input name='pass' type='password' autocomplete='off' placeholder='");
   h += gCfg.pass.length() ? tr("beze změny", "unchanged", "unverändert", "invariata")
                           : tr("prázdné = otevřená síť", "empty = open network", "leer = offenes Netz", "vuota = rete aperta");
+  h += F("'>");
+  // záložní síť (nepovinná): zkusí se, když hlavní není k dispozici
+  h += F("<p><small><b>");
+  h += tr("Záložní WiFi (nepovinné)", "Backup WiFi (optional)", "Ersatz-WLAN (optional)", "WiFi di riserva (facoltativo)");
+  h += F("</b><br>");
+  h += tr("Když se zařízení nepřipojí k hlavní síti, zkusí tuto. Prázdný název = bez záložní sítě.",
+          "If the device cannot connect to the main network, it tries this one. Empty name = no backup network.",
+          "Wenn sich das Gerät nicht mit dem Hauptnetz verbinden kann, versucht es dieses. Leerer Name = kein Ersatznetz.",
+          "Se il dispositivo non riesce a connettersi alla rete principale, prova questa. Nome vuoto = nessuna rete di riserva.");
+  h += F("</small></p><select id='ssid_sel2'><option value=''>— ");
+  h += tr("vyber síť", "select network", "Netz wählen", "scegli rete");
+  h += F(" —</option>");
+  for (auto& n : gNets) {
+    h += F("<option value=\"");
+    h += esc(n.ssid);
+    h += "\"";
+    if (gCfg.ssid2.length() && n.ssid == gCfg.ssid2) h += F(" selected");
+    h += ">";
+    h += esc(n.ssid);
+    h += F(" (");
+    h += String(constrain(2 * (n.rssi + 100), 0, 100));
+    h += F(" %)</option>");
+  }
+  h += F("</select><label>");
+  h += tr("Název záložní sítě (SSID)", "Backup network name (SSID)", "Name des Ersatznetzes (SSID)", "Nome rete di riserva (SSID)");
+  h += F("</label><input id='ssid2' name='ssid2' value=\"");
+  h += esc(gCfg.ssid2);
+  h += F("\"><label>");
+  h += tr("Heslo záložní sítě", "Backup network password", "Passwort des Ersatznetzes", "Password rete di riserva");
+  h += F("</label><input name='pass2' type='password' autocomplete='off' placeholder='");
+  h += gCfg.pass2.length() ? tr("beze změny", "unchanged", "unverändert", "invariata")
+                           : tr("prázdné = otevřená síť", "empty = open network", "leer = offenes Netz", "vuota = rete aperta");
   h += F("'></fieldset>");
 
   // --- Poloha ---
@@ -1426,6 +1466,15 @@ static void handleSave() {
   String pass = server.arg("pass");
   if (pass.length() || ssid != gCfg.ssid) gCfg.pass = pass;  // prázdné heslo u stejné sítě = beze změny
   gCfg.ssid = ssid;
+  // záložní síť: prázdný název = bez zálohy; prázdné heslo u stejné sítě = beze změny
+  if (server.hasArg("ssid2")) {
+    String ssid2 = server.arg("ssid2");
+    ssid2.trim();
+    String pass2 = server.arg("pass2");
+    if (!ssid2.length()) gCfg.pass2 = "";
+    else if (pass2.length() || ssid2 != gCfg.ssid2) gCfg.pass2 = pass2;
+    gCfg.ssid2 = ssid2;
+  }
 
   String la = server.arg("lat"), lo = server.arg("lon");
   la.replace(',', '.');

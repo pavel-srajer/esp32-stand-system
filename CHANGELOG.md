@@ -10,6 +10,9 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 
 ## Připravuje se
 
+### Novinky
+- **Záložní WiFi.** V nastavení lze kromě hlavní sítě uložit i druhou (SSID a heslo). Když hlavní síť není dostupná, zařízení se připojí k záložní; na ní každých 15 minut ověří, jestli už je hlavní zase vidět, a vrátí se na ni. Do hotspotu přejde, až když nejde ani jedna. Dosavadní uložená síť zůstává po aktualizaci hlavní, záloha nastavení (s hesly) obsahuje obě sítě (`ssid2`, `pass2`).
+
 ### Vylepšení
 - Úvodní obrazovka po zapnutí, stránka Systém a nastavení (sekce Firmware) ukazují desku (ESP32-C3 / S3 Super Mini) a displej (např. GC9B72 2,1" 360x360). V `/api/status` jsou pole `board` a `display`.
 

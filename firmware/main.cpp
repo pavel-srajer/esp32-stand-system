@@ -777,20 +777,68 @@ static void requestPortal() {
   ESP.restart();
 }
 
+// Hlavní a záložní WiFi: když se k jedné nepodaří připojit, zkusí se druhá.
+// Zůstává se u té, která naposledy fungovala. Na záložní síti se jednou za čas
+// ověří, jestli už je hlavní zase vidět, a pokud ano, přepne se zpátky.
+static int sWifiIdx = 0;  // 0 hlavní, 1 záložní síť
+static const uint32_t WIFI_PRIMARY_CHECK_MS = 15 * 60 * 1000UL;
+
+static bool hasBackupWifi() { return gCfg.ssid2.length() > 0 && gCfg.ssid2 != gCfg.ssid; }
+
+static bool wifiTry(int idx) {
+  const String& ssid = idx ? gCfg.ssid2 : gCfg.ssid;
+  const String& pass = idx ? gCfg.pass2 : gCfg.pass;
+  Serial.printf("[WiFi] připojuji k %s%s...\n", ssid.c_str(), idx ? " (záložní)" : "");
+  WiFi.disconnect();
+  WiFi.begin(ssid.c_str(), pass.c_str());
+  if (WIFI_LOW_TX_POWER) WiFi.setTxPower(WIFI_POWER_8_5dBm);
+  uint32_t t0 = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - t0 < 20000) {
+    vTaskDelay(pdMS_TO_TICKS(250));
+    // síť není vidět / špatné heslo: se zálohou nečekat celých 20 s
+    wl_status_t st = WiFi.status();
+    if (hasBackupWifi() && millis() - t0 > 8000 && (st == WL_NO_SSID_AVAIL || st == WL_CONNECT_FAILED)) break;
+  }
+  return WiFi.status() == WL_CONNECTED;
+}
+
 static void ensureWiFi() {
   static bool everConnected = false;
   static int failures = 0;
-  if (WiFi.status() == WL_CONNECTED) return;
-  Serial.printf("[WiFi] připojuji k %s...\n", gCfg.ssid.c_str());
-  WiFi.disconnect();
-  WiFi.begin(gCfg.ssid.c_str(), gCfg.pass.c_str());
-  if (WIFI_LOW_TX_POWER) WiFi.setTxPower(WIFI_POWER_8_5dBm);
-  uint32_t t0 = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - t0 < 20000) vTaskDelay(pdMS_TO_TICKS(250));
+  static uint32_t lastPrimaryCheck = 0;
   if (WiFi.status() == WL_CONNECTED) {
+    // na záložní síti: je hlavní zase dostupná?
+    if (sWifiIdx == 1 && millis() - lastPrimaryCheck >= WIFI_PRIMARY_CHECK_MS) {
+      lastPrimaryCheck = millis();
+      int n = WiFi.scanNetworks(false, false, false, 300, 0, gCfg.ssid.c_str());
+      bool seen = false;
+      for (int i = 0; i < n; i++)
+        if (WiFi.SSID(i) == gCfg.ssid && WiFi.RSSI(i) > -80) seen = true;
+      WiFi.scanDelete();
+      if (seen) {
+        Serial.println("[WiFi] hlavní síť je zase dostupná – přepínám");
+        if (wifiTry(0)) {
+          sWifiIdx = 0;
+          Serial.printf("[WiFi] OK, IP %s, RSSI %d\n", WiFi.localIP().toString().c_str(), WiFi.RSSI());
+        } else {
+          wifiTry(1);  // zpátky na záložní (jinak to dořeší další průchod)
+        }
+      }
+    }
+    return;
+  }
+  if (!hasBackupWifi()) sWifiIdx = 0;
+  bool ok = wifiTry(sWifiIdx);
+  if (!ok && hasBackupWifi()) {
+    sWifiIdx ^= 1;  // zkusit druhou síť
+    ok = wifiTry(sWifiIdx);
+  }
+  if (ok) {
     everConnected = true;
     failures = 0;
-    Serial.printf("[WiFi] OK, IP %s, RSSI %d\n", WiFi.localIP().toString().c_str(), WiFi.RSSI());
+    lastPrimaryCheck = millis();
+    Serial.printf("[WiFi] OK%s, IP %s, RSSI %d\n", sWifiIdx ? " (záložní síť)" : "",
+                  WiFi.localIP().toString().c_str(), WiFi.RSSI());
   } else {
     Serial.println("[WiFi] nepodařilo se připojit");
     // od zapnutí se ještě nikdy nepřipojilo (špatné heslo, jiná síť...) -> hotspot

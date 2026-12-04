@@ -10,6 +10,9 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 
 ## Upcoming
 
+### New features
+- **Backup WiFi.** Besides the main network the settings can store a second one (SSID and password). When the main network is not available the device connects to the backup one; while on it, it checks every 15 minutes whether the main one is visible again and switches back. It only falls back to the hotspot when neither works. The network saved so far stays the main one after an update, and the settings backup (with passwords) includes both networks (`ssid2`, `pass2`).
+
 ### Improvements
 - The splash screen after power-on, the System page and the settings (Firmware section) show the board (ESP32-C3 / S3 Super Mini) and the display (e.g. GC9B72 2.1" 360x360). `/api/status` has `board` and `display` fields.
 
