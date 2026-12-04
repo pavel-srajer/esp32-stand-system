@@ -146,6 +146,14 @@ The code is shared; the board is detected at build time from the chip (PlatformI
 
 The S3 build targets the common variant with 4 MB flash and 2 MB PSRAM (ESP32-S3FH4R2 chip) and also works on boards with more flash. Public aircraft APIs (15 s), the ČHMI radar (5 min) and weather (10 min) are fetched equally often on both boards, because the data is not published more often or the APIs do not allow it.
 
+### Enclosure
+
+A printable enclosure that sits under a monitor (display tilted back, USB-C at the rear, BOOT button pressed by a pin
+on the top) is in [`hardware/krabicka`](hardware/krabicka/README.md) (instructions in Czech): a parametric OpenSCAD model,
+ready STL files for the ESP32-C3 and ESP32-S3 Super Mini with the 1.28" GC9A01 and 2.1" GC9B72 displays, and previews.
+
+![Enclosure](hardware/krabicka/nahled/gc9a01-1.28-predek.png)
+
 ## First flash over USB
 
 **A) Prebuilt image from a Release (easiest).** Download the package for your board, `esp32-c3-vX.Y.Z.zip` or `esp32-s3-vX.Y.Z.zip`, unzip it and flash `firmware-full-ESP32-C3-vX.Y.Z.bin` or `firmware-full-ESP32-S3-vX.Y.Z.bin` to address `0x0` in the browser via https://espressif.github.io/esptool-js/, or with:

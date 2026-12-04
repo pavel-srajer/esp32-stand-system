@@ -10,6 +10,9 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 
 ## Připravuje se
 
+### Novinky
+- **Krabička pod monitor** ve složce `hardware/krabicka`: parametrický model v OpenSCADu s nakloněným displejem, hotová STL pro ESP32-C3 i ESP32-S3 Super Mini a displeje 1,28" GC9A01 a 2,1" GC9B72, náhledy a návod na sestavení.
+
 ### Vylepšení
 - Vydání už neobsahuje kopii `firmware.bin` pro ESP32-C3 se starší verzí (do v0.19.x). Zařízení od v0.20.0 stahují jen `firmware-ota-<deska>-<verze>.bin`.
 - Každé vydání má poznámky (novinky, vylepšení, opravy chyb) česky i anglicky, převzaté z tohoto souboru. Text už vydané verze jde přepsat ručně spuštěným workflow „Poznámky k vydání“.
