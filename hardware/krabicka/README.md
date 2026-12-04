@@ -11,7 +11,7 @@ drží nalisované příložky a čelní deska sedí v rámečku na tření.
 | ![1,28" zezadu](nahled/gc9a01-1.28-zadek.png) | ![2,1" zezadu](nahled/gc9b72-2.1-zadek.png) |
 | ![1,28" řez](nahled/gc9a01-1.28-rez.png) | ![2,1" řez](nahled/gc9b72-2.1-rez.png) |
 
-> Podpora displeje 2,1" GC9B72 ve firmwaru přibývá v samostatném PR (sestavení `esp32s3_360`).
+> Firmware pro 2,1" GC9B72 je sestavení `esp32s3_360` (deska ESP32-S3 Super Mini).
 
 ## Varianty a rozměry (při náklonu 25°)
 

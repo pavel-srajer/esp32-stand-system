@@ -12,10 +12,11 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 
 ### New features
 - **Under-monitor enclosure** in `hardware/krabicka`: a parametric OpenSCAD model with a tilted display, no screws (snap-fit bottom), BOOT and RESET buttons on top, ready STL files for the ESP32-C3 and ESP32-S3 Super Mini with the 1.28" GC9A01 and 2.1" GC9B72 displays, previews and assembly instructions.
+- **ESP32-S3 Super Mini with a round 2.1" 360×360 display (GC9B72).** New `esp32s3_360` build with its own package `esp32-s3-360-vX.Y.Z.zip` and OTA file `firmware-ota-ESP32-S3-360-vX.Y.Z.bin`. Wiring is the same as for the S3, plus BL on GPIO 5 (default backlight pin, brightness by time of day). The screens are enlarged 1.5× with smoothing. The guide has its own board choice for this variant.
 
 ### Improvements
 - Releases no longer include the `firmware.bin` copy for ESP32-C3 devices on older versions (up to v0.19.x). Devices from v0.20.0 only download `firmware-ota-<board>-<version>.bin`.
-- Every release has notes (new features, improvements, bug fixes) in Czech and English, taken from this file. The text of an already published version can be rewritten by manually running the “Poznámky k vydání” workflow.
+- Every release has notes (new features, improvements, bug fixes) in Czech and English, taken from this file. After a CHANGELOG change in main, the text of already published versions updates itself (the “Poznámky k vydání” workflow).
 
 ## v0.21.0 – 2026-12-03
 

@@ -12,10 +12,11 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 
 ### Novinky
 - **Krabička pod monitor** ve složce `hardware/krabicka`: parametrický model v OpenSCADu s nakloněným displejem bez šroubků (dno na zacvaknutí), tlačítky BOOT a RESET na víku, hotová STL pro ESP32-C3 i ESP32-S3 Super Mini a displeje 1,28" GC9A01 a 2,1" GC9B72, náhledy a návod na sestavení.
+- **ESP32-S3 Super Mini s kulatým displejem 2,1" 360×360 (GC9B72).** Nové sestavení `esp32s3_360` s vlastním balíčkem `esp32-s3-360-vX.Y.Z.zip` a OTA souborem `firmware-ota-ESP32-S3-360-vX.Y.Z.bin`. Zapojení je stejné jako u S3, navíc BL na GPIO 5 (výchozí pin podsvícení, jas podle denní doby). Obrazovky se zvětší 1,5× s vyhlazením. Návod má pro tuto variantu vlastní volbu desky.
 
 ### Vylepšení
 - Vydání už neobsahuje kopii `firmware.bin` pro ESP32-C3 se starší verzí (do v0.19.x). Zařízení od v0.20.0 stahují jen `firmware-ota-<deska>-<verze>.bin`.
-- Každé vydání má poznámky (novinky, vylepšení, opravy chyb) česky i anglicky, převzaté z tohoto souboru. Text už vydané verze jde přepsat ručně spuštěným workflow „Poznámky k vydání“.
+- Každé vydání má poznámky (novinky, vylepšení, opravy chyb) česky i anglicky, převzaté z tohoto souboru. Po změně CHANGELOGu v main se text už vydaných verzí sám aktualizuje (workflow „Poznámky k vydání“).
 
 ## v0.21.0 – 2026-12-03
 

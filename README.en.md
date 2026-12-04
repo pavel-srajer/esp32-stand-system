@@ -2,7 +2,7 @@
 
 [Česky](README.md) · **English**
 
-A desk display built on an **ESP32-C3 Super Mini** or **ESP32-S3 Super Mini** with a round **GC9A01 1.28"** display (240×240):
+A desk display built on an **ESP32-C3 Super Mini** or **ESP32-S3 Super Mini** with a round **GC9A01 1.28"** display (240×240), on the S3 also the larger **2.1" GC9B72** (360×360):
 nearby aircraft (ADS-B) with logo and route, weather forecast and alerts, the animated ČHMI weather radar
 with an analysis of “when will it start raining at your place”, the spot electricity price and a clock with name days.
 It is set up from your phone through a WiFi hotspot and updates itself from GitHub Releases (OTA).
@@ -103,8 +103,10 @@ Write the notes for the new version into [`CHANGELOG.md`](CHANGELOG.md) and [`CH
 |---|---|
 | `esp32-c3-vX.Y.Z.zip` | ESP32-C3: folder `esp32-c3/` with `firmware-full-ESP32-C3-vX.Y.Z.bin` for the first flash over USB (address `0x0`), the guide `NAHRANI.txt` and the `arduino/firmware/` folder for the Arduino IDE (with the version and board included) |
 | `esp32-s3-vX.Y.Z.zip` | ESP32-S3: the same for the S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
+| `esp32-s3-360-vX.Y.Z.zip` | ESP32-S3 with the 2.1" 360×360 display (GC9B72): the same (`firmware-full-ESP32-S3-360-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
 | `firmware-ota-ESP32-C3-vX.Y.Z.bin` | ESP32-C3: update over WiFi (OTA), the devices fetch it themselves |
 | `firmware-ota-ESP32-S3-vX.Y.Z.bin` | ESP32-S3: update over WiFi (OTA), the devices fetch it themselves |
+| `firmware-ota-ESP32-S3-360-vX.Y.Z.bin` | ESP32-S3 with the 2.1" display: update over WiFi (OTA) |
 
 Pushing a `vX.Y.Z` tag by hand works too. Every push to `main` is built automatically. Before the build, checks run that stop the release on error:
 - `tools/check_web_js.py` – JavaScript syntax of the web pages in all 7 languages (a wrong character in a translation would break the map and controls),
@@ -127,6 +129,8 @@ Pushing a `vX.Y.Z` tag by hand works too. Every push to `main` is built automati
 | BOOT button (on the board) | GPIO 9 | GPIO 0 |
 
 **ESP32-S3:** the wiring is the same as on the C3, only the display RST goes to GPIO 2. On the S3, GPIO 0 is the BOOT button and pressing it would reset the display. Do not put the backlight on GPIO 19/20, those belong to USB.
+
+**ESP32-S3 with the round 2.1" 360×360 display (GC9B72 controller, module with pins GND VCC SCL SDA RST DC CS BL SDO TE):** same wiring as the S3 above, plus **BL → GPIO 5** (default backlight pin, brightness is PWM-controlled by time of day). SDO and TE stay unconnected. It is a separate build (`esp32s3_360`, package `esp32-s3-360-…`): the screens are drawn at 240×240 and enlarged 1.5× with smoothing when sent to the display, so the layout stays the same. The display SPI runs at 40 MHz.
 
 Pins and other board differences are in `firmware/board.h`, the display configuration in `firmware/display.h`.
 
@@ -161,9 +165,10 @@ ready STL files for the ESP32-C3 and ESP32-S3 Super Mini with the 1.28" GC9A01 a
 ```bash
 esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full-ESP32-C3-vX.Y.Z.bin   # ESP32-C3
 esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z.bin   # ESP32-S3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3-360/firmware-full-ESP32-S3-360-vX.Y.Z.bin   # ESP32-S3 + 2.1" GC9B72
 ```
 
-**B) Arduino IDE.** Download the package for your board from the Release (`esp32-c3-vX.Y.Z.zip` or `esp32-s3-vX.Y.Z.zip`), unzip it and open `arduino/firmware/firmware.ino`. If a different board is selected in the Arduino IDE, the build stops with an error saying what to choose. The code is in the `.cpp`/`.h` files in the same folder. `fw_version.h` carries the version number, so automatic updates work too.
+**B) Arduino IDE.** Download the package for your board from the Release (`esp32-c3-vX.Y.Z.zip`, `esp32-s3-vX.Y.Z.zip` or `esp32-s3-360-vX.Y.Z.zip` for the 2.1" display), unzip it and open `arduino/firmware/firmware.ino`. If a different board is selected in the Arduino IDE, the build stops with an error saying what to choose. The code is in the `.cpp`/`.h` files in the same folder. `fw_version.h` carries the version number, so automatic updates work too.
 - Board (esp32 by Espressif 2.0.17): **ESP32C3 Dev Module**, *USB CDC On Boot: Enabled*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - For the ESP32-S3: **ESP32S3 Dev Module**, *USB CDC On Boot: Enabled*, *Flash Size: 4MB*, *PSRAM: QSPI PSRAM*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - Libraries: **LovyanGFX 1.2.7**, **ArduinoJson 7.2.1**, **PNGdec 1.1.7**.
@@ -173,6 +178,7 @@ esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z
 ```bash
 pio run -e esp32c3 -t upload && pio device monitor   # ESP32-C3
 pio run -e esp32s3 -t upload && pio device monitor   # ESP32-S3
+pio run -e esp32s3_360 -t upload && pio device monitor   # ESP32-S3 + 2.1" GC9B72
 ```
 
 If the board does not want to flash, hold BOOT, press RESET and release BOOT.
@@ -220,7 +226,7 @@ All of them are free and need no registration.
 | `docs/src/navod.cs.html` | the guide – **source** in Czech (edit it here) |
 | `docs/i18n/navod.<lang>.json` | guide translations (en, de, it, pt, es, vi) per paragraph, keyed by the Czech text |
 | `tools/make_docs.py` | builds `docs/navod.html` (all languages + switcher) and lists untranslated paragraphs; `--dump` prints the Czech blocks |
-| `CHANGELOG.md`, `CHANGELOG.en.md`, `tools/release_notes.py` | release notes (new features, improvements, bug fixes) from which the GitHub Release text is built. The manually run workflow `.github/workflows/release-notes.yml` rewrites the text of an already published version |
+| `CHANGELOG.md`, `CHANGELOG.en.md`, `tools/release_notes.py` | release notes (new features, improvements, bug fixes) from which the GitHub Release text is built. After a CHANGELOG change in `main` the workflow `.github/workflows/release-notes.yml` rewrites the text of already published versions |
 | `firmware/board.h` | ESP32-C3 / ESP32-S3 differences (pins, button, limits, OTA file) |
 | `firmware/display.h` | display configuration |
 | `firmware/fonts_cz.h` | font with accents, generated by `tools/make_fonts.py` |

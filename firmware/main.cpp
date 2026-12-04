@@ -2285,6 +2285,37 @@ static void pushHalf(int half) {
   if (soft != gLutPct) buildLut(soft);
   static const int LINES = 4;  // řádků najednou (dřív 12 = o 3,8 kB RAM víc)
   static_assert(HALF % LINES == 0, "HALF musí být dělitelné LINES");
+#if BOARD_PANEL_SIZE == 360
+  // Displej 360×360: snímek 240×240 se zvětší 1,5× – každé 2 pixely (řádky) dají 3,
+  // prostřední je průměr sousedů, takže písmo i čáry zůstanou stejnoměrné (bez "schodů").
+  static const int OUT = 360, OLINES = LINES * 3 / 2;
+  static uint16_t line[OUT * OLINES];
+  auto avg = [](uint16_t a, uint16_t b) -> uint16_t {  // průměr dvou barev RGB565
+    return (a & b) + (((a ^ b) & 0xF7DE) >> 1);
+  };
+  auto widen = [&](const uint8_t* src, uint16_t* dst) {
+    for (int i = 0; i < 240; i += 2, dst += 3) {
+      uint16_t a = gLut[src[i]], b = gLut[src[i + 1]];
+      dst[0] = a;
+      dst[1] = avg(a, b);
+      dst[2] = b;
+    }
+  };
+  tft.startWrite();
+  for (int y = 0; y < HALF; y += LINES) {
+    for (int p = 0; p < LINES; p += 2) {
+      uint16_t* r0 = line + (p * 3 / 2) * OUT;
+      uint16_t* r1 = r0 + OUT;
+      uint16_t* r2 = r1 + OUT;
+      widen(gFb + (y + p) * 240, r0);
+      widen(gFb + (y + p + 1) * 240, r2);
+      for (int i = 0; i < OUT; i++) r1[i] = avg(r0[i], r2[i]);
+    }
+    tft.setAddrWindow(0, (half * HALF + y) * 3 / 2, OUT, OLINES);
+    tft.writePixels(line, OUT * OLINES, true);
+  }
+  tft.endWrite();
+#else
   static uint16_t line[240 * LINES];
   tft.startWrite();
   for (int y = 0; y < HALF; y += LINES) {
@@ -2294,6 +2325,7 @@ static void pushHalf(int half) {
     tft.writePixels(line, 240 * LINES, true);
   }
   tft.endWrite();
+#endif
 }
 
 // nakreslí celou obrazovku: draw() se zavolá dvakrát (pro horní a dolní polovinu)
