@@ -152,6 +152,14 @@ Kód je společný, deska se pozná při sestavení podle čipu (PlatformIO `esp
 
 Sestavení S3 je pro běžnou variantu se 4 MB flash a 2 MB PSRAM (čip ESP32-S3FH4R2) a funguje i na deskách s větší flash. Veřejná API letadel (15 s), radar ČHMI (5 min) a počasí (10 min) se stahují stejně často na obou deskách, častěji data nevycházejí nebo to API nedovolí.
 
+### Krabička
+
+Tisknutelný stojánek (kulatý rámeček s displejem na nízkém podstavci, nakloněný dozadu, USB-C zezadu, vystouplá pružná tlačítka BOOT a RESET ve víku, bez šroubků) je ve složce
+[`hardware/krabicka`](hardware/krabicka/README.md): parametrický model v OpenSCADu, hotová STL pro ESP32-C3 i ESP32-S3
+Super Mini a displeje 1,28" GC9A01 a 2,1" GC9B72, náhledy a návod na sestavení.
+
+![Krabička](hardware/krabicka/nahled/gc9a01-1.28-predek.png)
+
 ## První nahrání přes USB
 
 **A) Hotový obraz z Release (nejjednodušší).** Stáhni balíček pro svou desku, `esp32-c3-gc9a01-vX.Y.Z.zip` nebo `esp32-s3-gc9a01-vX.Y.Z.zip`, rozbal ho a soubor `firmware-full-ESP32-C3-GC9A01-vX.Y.Z.bin` nebo `firmware-full-ESP32-S3-GC9A01-vX.Y.Z.bin` nahraj na adresu `0x0` v prohlížeči přes https://espressif.github.io/esptool-js/, nebo příkazem:

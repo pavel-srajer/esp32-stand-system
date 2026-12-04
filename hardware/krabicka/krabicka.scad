@@ -1,0 +1,295 @@
+// Stojánek pro kulatý displej GC9A01 1,28" nebo GC9B72 2,1" + ESP32-C3 / ESP32-S3 Super Mini
+// Kulatý rámeček s displejem (nakloněný dozadu o tilt) sedí na nízkém hranatém podstavci s deskou.
+// Bez šroubků: zadní víčko displeje a zadní stěna podstavce se zacvaknou.
+// Tlačítka BOOT a RESET jsou pružné jazýčky ve vrchu podstavce s vystouplým hmatníkem.
+//
+// Díly: front (rámeček + podstavec v jednom kuse), disc (zadní víčko displeje),
+//       cover (kryt podstavce: víko s tlačítky + zadní stěna s otvorem pro USB-C).
+// STL a náhledy: ./build.sh
+//
+// Svět: x = šířka, y = hloubka (0 = spodní hrana čela, roste dozadu), z = výška, z = 0 je stůl.
+// "Hlava" = rámeček displeje ve vlastních souřadnicích (bez náklonu), převod tilted()/untilt().
+// Rozměry a zdroje viz README.md.
+
+/* [Volby] */
+board = "C3";        // [C3, S3]
+display = "GC9A01_128"; // [GC9A01_128, GC9B72_21]
+part = "assembly";   // [assembly, section, front, disc, cover]
+tilt = 15;           // náklon displeje dozadu od svislice ve stupních [0:1:30]
+wall = 2;            // tloušťka stěn
+fit = 0.2;           // vůle mezi díly
+box_depth = 40;      // hloubka podstavce
+box_r = 3;           // zaoblení horních hran podstavce
+label = true;        // vyrýt BOOT / RST na podstavec
+
+/* [Displej] */
+win_chamfer = 1.2;   // zkosení okna zepředu
+clamp_gap = 2.5;     // místo za DPS displeje (součástky, konektor FPC)
+clamp_squeeze = 0.3; // o kolik víčko tlačí na displej
+disp_t_override = 0; // změřená tloušťka modulu (sklo + DPS), 0 = podle tabulky
+snap = 0.4;          // výstupek víčka, který zacvakne do drážky v rámečku
+
+/* [Deska] */
+pcb_t = 1.0;         // tloušťka DPS desky
+rib_h = 1.5;         // výška podpěry pod deskou (cín zespodu)
+floor_t = 1.6;       // tloušťka dna
+usb_hole_w = 12.5;   // otvor pro koncovku kabelu USB-C
+usb_hole_h = 7.5;
+boot_side = -1;      // na které straně USB-C je BOOT (-1 vlevo, 1 vpravo při pohledu zepředu)
+
+/* [Tlačítka v krytu] */
+btn_h = 1.5;         // výška hmatníku tlačítka na desce nad DPS
+key_d = 6;           // průměr vystouplého hmatníku nahoře
+key_h = 1.5;         // o kolik hmatník vystupuje
+key_gap = 0.4;       // mezera mezi kolíčkem jazýčku a tlačítkem na desce
+tongue_w = 8;        // šířka pružného jazýčku
+tongue_len = 13;     // délka jazýčku (pruží od přední strany)
+tongue_t = 1.2;      // tloušťka jazýčku
+slot = 0.6;          // šířka prořezu kolem jazýčku
+
+/* [Kryt – západky] */
+clip_len = 9;
+clip_t = 1.6;
+clip_w = 6;
+clip_bump = 0.7;
+
+/* [Hidden] */
+section_x = 0;
+$fn = 96;
+t = tilt;
+eps = 0.01;
+
+// Desky: [délka, šířka, výška USB-C, šířka USB-C, tlačítko: od hrany s USB, od osy]
+// Délky/šířky: espboards.dev (C3 22,52 × 18, S3 23,5 × 18), TH3D datasheet C3.
+// Poloha tlačítek není v žádném zdroji v číslech – odhad (po stranách USB-C), ověř posuvkou.
+function board_dims(b) = b == "S3"
+    ? [23.5, 18, 3.3, 9.0, 2.6, 6.6]
+    : [22.52, 18, 3.3, 9.0, 2.6, 6.6];
+B = board_dims(board);
+b_len = B[0]; b_w = B[1]; usb_h = B[2]; usb_w = B[3]; btn_from_usb = B[4]; btn_off = B[5];
+
+// Displeje: [průměr kulaté DPS, délka DPS s výstupkem, tloušťka, průměr skla, aktivní plocha, okno, šířka výstupku]
+// GC9A01 1,28": 38 × 45,5 × 4,5 mm, aktivní Ø 32,4 (datasheet 1,28" TFT, protosupplies.com);
+//   šířka výstupku 18 mm je odhad. GC9B72 2,1": výkres TZT 59,24 × 67,47, LCM Ø 55,92,
+//   AA Ø 52,92, tl. 3,51, výstupek 30 mm.
+function disp_dims(d) = d == "GC9B72_21"
+    ? [59.24, 67.47, 3.51, 55.92, 52.92, 53.6, 30]
+    : [38, 45.5, 4.5, 35.6, 32.4, 33, 18];
+DD = disp_dims(display);
+disp_d = DD[0]; disp_len = DD[1]; disp_glass = DD[3]; win_d = DD[5]; tab_w = DD[6];
+disp_t = disp_t_override > 0 ? disp_t_override : DD[2];
+
+// ---------- rámeček (souřadnice hlavy) ----------
+R = disp_d / 2;
+r_in = R + 0.3;
+R_out = r_in + wall;
+lip = wall;
+tab_len = disp_len - R;
+disc_t = 2;
+ring_d = lip + disp_t + clamp_gap + disc_t;
+
+module tilted() multmatrix([[1, 0, 0, 0], [0, cos(t), sin(t), 0], [0, -sin(t), cos(t), 0], [0, 0, 0, 1]]) children();
+module untilt() multmatrix([[1, 0, 0, 0], [0, cos(t), -sin(t), 0], [0, sin(t), cos(t), 0], [0, 0, 0, 1]]) children();
+function h2w(p) = [p[0], p[1] * cos(t) + p[2] * sin(t), -p[1] * sin(t) + p[2] * cos(t)];
+
+// ---------- podstavec (svět) ----------
+bw = max(36, ceil(tab_w + 2 * wall + 4));
+cav_x = bw / 2 - wall;
+Db = box_depth;
+back_in = Db - wall - fit;                 // vnitřní plocha zadní stěny
+pcb_z = floor_t + rib_h;
+pcb_top = pcb_z + pcb_t;
+usb_edge_y = back_in - 0.3;
+usb_cz = pcb_top + usb_h / 2;
+btn_top = pcb_top + btn_h;
+boot_x = boot_side * btn_off;
+rst_x = -boot_x;
+btn_y = usb_edge_y - btn_from_usb;
+// výška podstavce: víko nad konektorem USB-C a nad otvorem pro kabel
+hb = ceil((max(usb_cz + usb_hole_h / 2 + 1, pcb_top + usb_h + 1) + wall) * 2) / 2;
+plate_top = hb - wall;
+
+// střed displeje: výstupek musí končit nad dnem
+zc = max((hb + 1) / cos(t), (floor_t + 2 + (lip + disp_t) * sin(t)) / cos(t) + tab_len);
+H = h2w([0, 0, zc + R_out])[2];
+
+echo(str("Stojánek ", display, " + ", board, ": výška ", H, " mm, rámeček Ø ", 2 * R_out,
+         " mm, podstavec ", bw, " × ", Db, " × ", hb, " mm, náklon ", t, "°"));
+
+module ycyl(r, y0, y1, z = zc) translate([0, y0, z]) rotate([-90, 0, 0]) cylinder(r = r, h = y1 - y0);
+module box_xz(hw, top, r, bot = -1) {
+    hull() {
+        for (sx = [-1, 1]) translate([sx * (hw - r), top - r]) circle(r = r, $fn = 32);
+        translate([-hw, bot]) square([2 * hw, 1]);
+    }
+}
+// průřez x-z protažený po y (svět)
+module box_y(hw, top, r, y0, y1, bot = -1) translate([0, y1, 0]) rotate([90, 0, 0]) linear_extrude(y1 - y0) box_xz(hw, top, r, bot);
+// poloprostor za čelní rovinou (hlava y >= y0)
+module behind(y0) tilted() translate([-100, y0, -100]) cube([200, 300, 300]);
+
+module ring_outer() tilted() ycyl(R_out, 0, ring_d);
+module ring_cavity() tilted() {
+    translate([0, -eps, zc]) rotate([-90, 0, 0]) cylinder(d1 = win_d + 2 * win_chamfer, d2 = win_d, h = win_chamfer + eps);
+    ycyl(win_d / 2, -1, lip + 1);
+    ycyl(r_in, lip, ring_d + 1);
+    ycyl(r_in + snap + 0.1, ring_d - disc_t / 2 - 0.5, ring_d - disc_t / 2 + 0.5);
+    // zářez na páčení víčka nahoře
+    translate([-3, ring_d - 1.2, zc + r_in - 1]) cube([6, 2, wall + 2]);
+}
+module box_outer() intersection() { box_y(bw / 2, hb, box_r, -20, Db, 0); behind(0); }
+module box_cavity() intersection() { box_y(cav_x, hb - wall, max(0.5, box_r - wall), -20, Db + 1, -1); behind(lip); }
+
+// ---------- přední díl ----------
+module front() {
+    difference() {
+        union() {
+            difference() {
+                union() { ring_outer(); box_outer(); }
+                ring_cavity();
+                box_cavity();
+                // průchod výstupku displeje do podstavce (jen uvnitř obrysu rámečku, vrch podstavce vedle zůstane)
+                intersection() {
+                    tilted() translate([-(tab_w / 2 + 1), lip, -10]) cube([tab_w + 2, ring_d - disc_t - lip, zc + 10]);
+                    tilted() ycyl(R_out - 0.4, -1, ring_d + 1);
+                }
+                translate([-100, -100, -100]) cube([200, 300, 100]);   // pod stolem
+            }
+            // dno
+            intersection() { box_cavity(); translate([-100, -100, 0]) cube([200, back_in + 100, floor_t]); }
+            board_bed();
+            // dorazy zadní stěny krytu
+            for (sx = [-1, 1])
+                translate([sx > 0 ? cav_x - 1.2 : -cav_x, back_in - 1.25, floor_t - eps]) cube([1.2, 1.2, clip_z - clip_w / 2 - floor_t - 0.3]);
+            // lišty, na kterých leží víko
+            intersection() {
+                for (sx = [-1, 1]) translate([sx > 0 ? cav_x - 1 : -cav_x, -20, hb - wall - 1]) cube([1, back_in - 0.1 + 20, 1]);
+                behind(ring_d + 3);
+            }
+        }
+        // otevřený vrch za rámečkem (zavře ho kryt); tudy se vkládá displej a deska
+        intersection() {
+            translate([-cav_x, -20, hb - wall - eps]) cube([2 * cav_x, Db + 30, wall + 1]);
+            behind(ring_d);
+        }
+        // ostré horní rohy v místě zadní stěny krytu
+        translate([-cav_x, back_in - 0.1, hb - wall - 1.2]) cube([2 * cav_x, Db - back_in + 1, wall + 2]);
+        for (sx = [-1, 1]) clip_window(sx);
+        // důlky pro výstupky víka
+        for (sx = [-1, 1]) translate([sx * cav_x, lid_front_y + 3, hb - wall / 2]) sphere(r = 0.7, $fn = 16);
+    }
+}
+
+// přední hrana víka (svět y) – rovina zadní strany rámečku ve výšce spodku víka
+lid_front_y = (ring_d + fit + (hb - wall) * sin(t)) / cos(t);
+
+// prořez kolem jazýčku (otevřený dopředu = ohyb vpředu) a ztenčení jazýčku
+module tongue_cut(x) {
+    y0 = btn_y - tongue_len + 3;   // ohyb
+    y1 = btn_y + 3;                 // volný konec
+    translate([x, 0, hb - wall - 1]) linear_extrude(wall + 2) difference() {
+        translate([-tongue_w / 2 - slot, y0]) square([tongue_w + 2 * slot, y1 - y0 + slot]);
+        translate([-tongue_w / 2, y0 - 1]) square([tongue_w, y1 - y0 + 1]);
+    }
+    translate([x - tongue_w / 2, y0, hb - wall - 1]) cube([tongue_w, y1 - y0, 1 + wall - tongue_t]);
+}
+
+module board_bed() {
+    by0 = usb_edge_y - b_len;
+    translate([-3, by0, floor_t - eps]) cube([6, b_len, rib_h + eps]);
+    translate([-5, by0 - 0.3 - 2, floor_t - eps]) cube([10, 2, rib_h + pcb_t + 1.5]);
+    for (sx = [-1, 1]) translate([sx * (b_w / 2 + 0.3) + (sx > 0 ? 0 : -1.2), by0 - 2.3, floor_t - eps])
+        cube([1.2, 4, rib_h + pcb_t + 1]);
+}
+
+clip_z = (floor_t + plate_top) / 2;
+clip_y0 = back_in - clip_len;
+module clip_window(sx) {
+    translate([sx > 0 ? bw / 2 - wall - 1 : -bw / 2 - 1, clip_y0 - 0.1, clip_z - clip_w / 2 - 0.3])
+        cube([wall + 2, 2.0, clip_w + 0.6]);
+}
+
+// ---------- zadní víčko displeje (tiskne se vnější stranou dolů) ----------
+module disc() {
+    rd = r_in - fit;
+    pad = clamp_gap + clamp_squeeze;
+    difference() {
+        union() {
+            cylinder(r = rd, h = disc_t);
+            translate([0, 0, disc_t / 2 - 0.5]) cylinder(r1 = rd + snap, r2 = rd, h = 1);
+            difference() {
+                cylinder(r = R - 1.5, h = disc_t + pad);
+                translate([0, 0, -1]) cylinder(r = R - 4, h = disc_t + pad + 2);
+            }
+        }
+    }
+}
+
+// ---------- kryt podstavce: víko s tlačítky + zadní stěna (svět) ----------
+module cover() {
+    hw = cav_x - fit;
+    difference() {
+        union() {
+            // víko
+            intersection() {
+                translate([-hw, -20, hb - wall]) cube([2 * hw, Db + 20, wall]);
+                behind(ring_d + fit);
+            }
+            // zadní stěna
+            translate([0, Db, 0]) rotate([90, 0, 0]) linear_extrude(wall + fit)
+                translate([-hw, fit]) square([2 * hw, hb - fit]);
+            arm(hw);
+            mirror([1, 0, 0]) arm(hw);
+            // výstupky do důlků v bocích
+            for (sx = [-1, 1]) translate([sx * hw, lid_front_y + 3, hb - wall / 2]) sphere(r = 0.5, $fn = 16);
+            // kolíčky jazýčků a vystouplé hmatníky
+            for (x = [boot_x, rst_x]) {
+                translate([x, btn_y, btn_top + key_gap]) cylinder(d = 3, h = hb - tongue_t - btn_top - key_gap + eps);
+                translate([x, btn_y, hb - eps]) cylinder(d1 = key_d, d2 = key_d - 1, h = key_h + eps);
+            }
+        }
+        for (x = [boot_x, rst_x]) tongue_cut(x);
+        translate([0, Db + 1, usb_cz]) rotate([90, 0, 0])
+            linear_extrude(wall + fit + 2) offset(r = 2) square([usb_hole_w - 4, usb_hole_h - 4], center = true);
+        if (label) for (l = [[boot_x, "BOOT"], [rst_x, "RST"]])
+            translate([l[0], btn_y - tongue_len + 3 - 3.5, hb - 0.6]) linear_extrude(1)
+                text(l[1], size = 2.6, font = "DejaVu Sans:style=Bold", halign = "center", valign = "center");
+    }
+}
+module arm(hw) {
+    translate([0, 0, clip_z - clip_w / 2]) linear_extrude(clip_w)
+        polygon([[hw - clip_t, clip_y0], [hw + clip_bump, clip_y0], [hw + clip_bump, clip_y0 + 0.5],
+                 [hw, clip_y0 + 0.5 + clip_bump * 1.5], [hw, back_in + 0.5],
+                 [hw - clip_t, back_in + 0.5]]);
+}
+
+// ---------- modely pro náhled ----------
+module display_model() {   // souřadnice hlavy
+    color("#1d5fa8") {
+        ycyl(R, lip + disp_t - 1, lip + disp_t);
+        translate([-tab_w / 2, lip + disp_t - 1, zc - tab_len]) cube([tab_w, 1, tab_len]);
+    }
+    color("#111") ycyl(disp_glass / 2, lip, lip + disp_t - 1);
+}
+module board_model() {
+    by0 = usb_edge_y - b_len;
+    color("#2b2b2b") translate([-b_w / 2, by0, pcb_z]) cube([b_w, b_len, pcb_t]);
+    color("silver") translate([-usb_w / 2, usb_edge_y - 7.3, pcb_top]) cube([usb_w, 7.5, usb_h]);
+    color("#ddd") for (x = [boot_x, rst_x]) translate([x - 1.5, btn_y - 2, pcb_top]) cube([3, 4, btn_h]);
+}
+module assembly() {
+    color("#5b6470") front();
+    color("#7a8390") tilted() translate([0, ring_d, zc]) rotate([90, 0, 0]) disc();
+    color("#8a93a0") cover();
+    tilted() display_model();
+    board_model();
+}
+
+if (part == "assembly") assembly();
+else if (part == "section") intersection() {
+    assembly();
+    translate([-200, -100, -10]) cube([200 + section_x, 300, 300]);
+}
+else if (part == "front") rotate([90, 0, 0]) untilt() front();                     // čelem dolů
+else if (part == "disc") disc();                                                 // vnější stranou dolů
+else if (part == "cover") translate([0, 0, Db]) rotate([-90, 0, 0]) cover();     // zadní stěnou dolů

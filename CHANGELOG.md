@@ -17,6 +17,7 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 
 ### Novinky
 - **Záložní WiFi.** V nastavení lze kromě hlavní sítě uložit i druhou (SSID a heslo). Když hlavní síť není dostupná, zařízení se připojí k záložní; na ní každých 15 minut ověří, jestli už je hlavní zase vidět, a vrátí se na ni. Do hotspotu přejde, až když nejde ani jedna. Dosavadní uložená síť zůstává po aktualizaci hlavní, záloha nastavení (s hesly) obsahuje obě sítě (`ssid2`, `pass2`).
+- **Stojánek s kulatým displejem** ve složce `hardware/krabicka`: parametrický model v OpenSCADu (kulatý rámeček na nízkém podstavci, nakloněný dozadu), bez šroubků (víčko displeje a kryt podstavce na zacvaknutí), vystouplá pružná tlačítka BOOT a RESET ve víku, hotová STL pro ESP32-C3 i ESP32-S3 Super Mini a displeje 1,28" GC9A01 a 2,1" GC9B72, náhledy a návod na sestavení.
 
 ### Vylepšení
 - Názvy souborů ve vydání obsahují i typ displeje: balíčky `esp32-c3-gc9a01-…`, `esp32-s3-gc9a01-…` a `esp32-s3-gc9b72-…`, firmware např. `firmware-full-ESP32-S3-GC9B72-vX.Y.Z.bin` a `firmware-ota-ESP32-C3-GC9A01-vX.Y.Z.bin`. Zařízení s verzí do v0.22.x se aktualizují dál: vydání obsahuje i OTA soubory se starými názvy.

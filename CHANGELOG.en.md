@@ -17,6 +17,7 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 
 ### New features
 - **Backup WiFi.** Besides the main network the settings can store a second one (SSID and password). When the main network is not available the device connects to the backup one; while on it, it checks every 15 minutes whether the main one is visible again and switches back. It only falls back to the hotspot when neither works. The network saved so far stays the main one after an update, and the settings backup (with passwords) includes both networks (`ssid2`, `pass2`).
+- **Round display stand** in `hardware/krabicka`: a parametric OpenSCAD model (round bezel on a low base, tilted back), no screws (snap-fit display cover and base cover), raised flexible BOOT and RESET keys in the lid, ready STL files for the ESP32-C3 and ESP32-S3 Super Mini with the 1.28" GC9A01 and 2.1" GC9B72 displays, previews and assembly instructions.
 
 ### Improvements
 - File names in the release now include the display type: packages `esp32-c3-gc9a01-…`, `esp32-s3-gc9a01-…` and `esp32-s3-gc9b72-…`, firmware e.g. `firmware-full-ESP32-S3-GC9B72-vX.Y.Z.bin` and `firmware-ota-ESP32-C3-GC9A01-vX.Y.Z.bin`. Devices on versions up to v0.22.x keep updating: the release also contains the OTA files under the old names.
