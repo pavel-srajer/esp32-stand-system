@@ -8,6 +8,11 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
+## Upcoming
+
+### Bug fixes
+- Light theme: the rotating sweep of the aircraft radar (and other dark backgrounds such as the radar rings) was drawn dark and looked like a piece of the dark theme on the white background. Dark background colours now become light tints of the same colour in the light theme.
+
 ## v0.22.0 – 2026-12-04
 
 ### New features

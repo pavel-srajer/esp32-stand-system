@@ -8,6 +8,11 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
+## Připravuje se
+
+### Opravy chyb
+- Světlý motiv: otáčející se paprsek radaru letadel (a další tmavé podklady, např. kruhy radaru) se kreslil tmavě a na bílém pozadí vypadal jako kus tmavého motivu. Tmavé podkladové barvy se teď ve světlém motivu mění na světlé odstíny stejné barvy.
+
 ## v0.22.0 – 2026-12-04
 
 ### Novinky
