@@ -2,7 +2,7 @@
 
 **Česky** · [English](README.en.md)
 
-Stolní displej na **ESP32-C3 Super Mini** nebo **ESP32-S3 Super Mini** s kulatým displejem **GC9A01 1,28"** (240×240):
+Stolní displej na **ESP32-C3 Super Mini** nebo **ESP32-S3 Super Mini** s kulatým displejem **GC9A01 1,28"** (240×240), u S3 i s větším **2,1" GC9B72** (360×360):
 letadla v okolí (ADS-B) s logem a trasou, předpověď a upozornění na počasí, animovaný meteoradar ČHMI
 s vyhodnocením „kdy u tebe začne pršet“, spotová cena elektřiny a hodiny se jmeninami.
 Nastavuje se z telefonu přes WiFi hotspot a sám se aktualizuje z GitHub Releases (OTA).
@@ -101,8 +101,10 @@ Do [`CHANGELOG.md`](CHANGELOG.md) a [`CHANGELOG.en.md`](CHANGELOG.en.md) zapiš 
 |---|---|
 | `esp32-c3-vX.Y.Z.zip` | ESP32-C3: složka `esp32-c3/` s `firmware-full-ESP32-C3-vX.Y.Z.bin` pro první nahrání přes USB (adresa `0x0`), návodem `NAHRANI.txt` a složkou `arduino/firmware/` pro Arduino IDE (s vloženou verzí a deskou) |
 | `esp32-s3-vX.Y.Z.zip` | ESP32-S3: totéž pro S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
+| `esp32-s3-360-vX.Y.Z.zip` | ESP32-S3 s displejem 2,1" 360×360 (GC9B72): totéž (`firmware-full-ESP32-S3-360-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
 | `firmware-ota-ESP32-C3-vX.Y.Z.bin` | ESP32-C3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
 | `firmware-ota-ESP32-S3-vX.Y.Z.bin` | ESP32-S3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
+| `firmware-ota-ESP32-S3-360-vX.Y.Z.bin` | ESP32-S3 s displejem 2,1": aktualizace přes WiFi (OTA) |
 
 Ruční push tagu `vX.Y.Z` funguje taky. Každý push do `main` se automaticky zkusí přeložit. Před překladem běží kontroly, které při chybě vydání zastaví:
 - `tools/check_web_js.py` – syntaxe JavaScriptu webových stránek ve všech 7 jazycích (chybný znak v překladu by rozbil mapu a ovládání),
@@ -125,6 +127,8 @@ Ruční push tagu `vX.Y.Z` funguje taky. Každý push do `main` se automaticky z
 | tlačítko BOOT (na desce) | GPIO 9 | GPIO 0 |
 
 **ESP32-S3:** zapojení je stejné jako u C3, jen RST displeje jde na GPIO 2. Na GPIO 0 je u S3 tlačítko BOOT a jeho stisk by displej resetoval. Podsvícení nedávej na GPIO 19/20, ty patří USB.
+
+**ESP32-S3 s kulatým displejem 2,1" 360×360 (řadič GC9B72, modul s piny GND VCC SCL SDA RST DC CS BL SDO TE):** stejné zapojení jako u S3 výše, navíc **BL → GPIO 5** (výchozí pin podsvícení, jas se řídí PWM podle denní doby). SDO a TE se nezapojují. Je to samostatné sestavení (`esp32s3_360`, balíček `esp32-s3-360-…`): obrazovky se kreslí v 240×240 a při odeslání na displej se zvětší 1,5× s vyhlazením, takže rozvržení zůstává stejné. SPI displeje běží na 40 MHz.
 
 Piny a další rozdíly desek jsou ve `firmware/board.h`, konfigurace displeje ve `firmware/display.h`.
 
@@ -151,9 +155,10 @@ Sestavení S3 je pro běžnou variantu se 4 MB flash a 2 MB PSRAM (čip ESP32-S3
 ```bash
 esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full-ESP32-C3-vX.Y.Z.bin   # ESP32-C3
 esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z.bin   # ESP32-S3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3-360/firmware-full-ESP32-S3-360-vX.Y.Z.bin   # ESP32-S3 + 2,1" GC9B72
 ```
 
-**B) Arduino IDE.** Stáhni z Release balíček pro svou desku (`esp32-c3-vX.Y.Z.zip` nebo `esp32-s3-vX.Y.Z.zip`), rozbal ho a otevři `arduino/firmware/firmware.ino`. Při výběru jiné desky v Arduino IDE překlad skončí chybou s popisem, co vybrat. Kód je v `.cpp`/`.h` souborech ve stejné složce. Soubor `fw_version.h` nese číslo verze, takže fungují i automatické aktualizace.
+**B) Arduino IDE.** Stáhni z Release balíček pro svou desku (`esp32-c3-vX.Y.Z.zip`, `esp32-s3-vX.Y.Z.zip` nebo `esp32-s3-360-vX.Y.Z.zip` pro displej 2,1"), rozbal ho a otevři `arduino/firmware/firmware.ino`. Při výběru jiné desky v Arduino IDE překlad skončí chybou s popisem, co vybrat. Kód je v `.cpp`/`.h` souborech ve stejné složce. Soubor `fw_version.h` nese číslo verze, takže fungují i automatické aktualizace.
 - Deska (esp32 od Espressif 2.0.17): **ESP32C3 Dev Module**, *USB CDC On Boot: Enabled*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - Pro ESP32-S3: **ESP32S3 Dev Module**, *USB CDC On Boot: Enabled*, *Flash Size: 4MB*, *PSRAM: QSPI PSRAM*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - Knihovny: **LovyanGFX 1.2.7**, **ArduinoJson 7.2.1**, **PNGdec 1.1.7**.
@@ -163,6 +168,7 @@ esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z
 ```bash
 pio run -e esp32c3 -t upload && pio device monitor   # ESP32-C3
 pio run -e esp32s3 -t upload && pio device monitor   # ESP32-S3
+pio run -e esp32s3_360 -t upload && pio device monitor   # ESP32-S3 + 2,1" GC9B72
 ```
 
 Pokud se deska nechce nahrávat, podrž BOOT, stiskni RESET a BOOT pusť.
