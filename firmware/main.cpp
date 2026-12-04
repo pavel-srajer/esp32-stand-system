@@ -2915,7 +2915,7 @@ static void drawAirliner(int x, int y, float heading, uint16_t col, float s) {
   tri(w, s * 0.6f, s * 0.38f, s * 0.92f, w, s * 0.85f);
 }
 
-// Úvodní obrazovka po zapnutí (~3 s): otáčející se radar, letadlo, autor a verze
+// Úvodní obrazovka po zapnutí (~3 s): otáčející se radar, letadlo, autor, verze, deska a displej
 static void showSplash(uint32_t ms) {
   const uint16_t RING = rgb(0, 70, 35), SWEEP1 = rgb(0, 45, 20), SWEEP2 = rgb(0, 85, 35);
   const uint16_t AMBER = rgb(255, 190, 60), CLAUDE = rgb(217, 119, 87);
@@ -2949,10 +2949,13 @@ static void showSplash(uint32_t ms) {
       spr.setTextDatum(textdatum_t::middle_center);
       spr.setFont(&fontCZ_16);
       spr.setTextColor(rgb(90, 200, 255));
-      spr.drawString(versionText(), CX, 152);
+      spr.drawString(versionText(), CX, 150);
       spr.setFont(&fontCZ_12);
+      spr.setTextColor(rgb(150, 150, 150));
+      spr.drawString(BOARD_NAME, CX, 170);
+      spr.drawString(sysinfoDisplayName(), CX, 184);
       spr.setTextColor(CLAUDE);
-      spr.drawString("powered by Claude Code", CX, 190);
+      spr.drawString("powered by Claude Code", CX, 204);
     });
     delay(20);
   }
@@ -2962,7 +2965,7 @@ void setup() {
   Serial.begin(115200);
   pinMode(PIN_BUTTON, INPUT_PULLUP);
   attachInterrupt(digitalPinToInterrupt(PIN_BUTTON), buttonIsr, CHANGE);
-  Serial.printf("\nesp32-stand-system %s\n", FW_VERSION);
+  Serial.printf("\nesp32-stand-system %s (%s)\n", FW_VERSION, BOARD_NAME);
 
   tft.init();
   tft.setRotation(0);

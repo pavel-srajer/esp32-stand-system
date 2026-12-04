@@ -40,7 +40,7 @@
 #if defined(FW_BOARD_ESP32S3_360)
 // varianta s kulatým displejem 2,1" 360×360 (řadič GC9B72, modul TZT s piny GND VCC SCL SDA RST DC CS BL SDO TE)
 //   PlatformIO env esp32s3_360, v Arduino IDE balíček esp32-s3-360 (fw_board.h)
-#define BOARD_NAME "ESP32-S3 Super Mini + 2,1\" 360x360"
+#define BOARD_NAME "ESP32-S3 Super Mini"
 #define BOARD_DISPLAY_GC9B72 1
 #define BOARD_SPI_FREQ 40000000     // 360×360 je 2,25× víc dat; 40 MHz je u GC9B72 jistota
 #define BOARD_BL_DEFAULT 5          // modul má pin BL vyvedený -> GPIO 5, jas se řídí PWM
@@ -76,10 +76,18 @@
 // ---------------- displej ----------------
 // Obraz se vždy kreslí v rozlišení 240×240 (všechna rozvržení obrazovek), displej
 // 360×360 (GC9B72) ho při odeslání zvětší 1,5× s vyhlazením (viz pushHalf v main.cpp).
+// Název displeje (web, úvodní obrazovka): řadič, úhlopříčka (desetinná čárka / tečka
+// podle jazyka doplní sysinfoDisplayName()) a rozlišení.
 #ifdef BOARD_DISPLAY_GC9B72
 #define BOARD_PANEL_SIZE 360
+#define BOARD_DISPLAY_CHIP "GC9B72"
+#define BOARD_DISPLAY_INCH_INT 2
+#define BOARD_DISPLAY_INCH_FRAC "1"
 #else
 #define BOARD_PANEL_SIZE 240
+#define BOARD_DISPLAY_CHIP "GC9A01"
+#define BOARD_DISPLAY_INCH_INT 1
+#define BOARD_DISPLAY_INCH_FRAC "28"
 #endif
 #ifndef BOARD_BL_DEFAULT
 #define BOARD_BL_DEFAULT -1         // většina modulů GC9A01 pin BL nemá

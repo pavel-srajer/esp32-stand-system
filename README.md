@@ -30,7 +30,7 @@ Ovládá se jedním tlačítkem **BOOT** připájeným na desce (GPIO 9 u C3, GP
 | **Levná elektřina** | až 3 nejlevnější okna podle nastavení (např. pračka 2 h mezi 8–22 h, auto 4 h přes noc): čas od–do, dnes/zítra, průměrná cena. Okno, které právě běží, svítí zeleně (ve výchozím stavu vypnutá) | – |
 | **Poznámka** | vlastní text ze stránky Systém s volitelnou barvou textu a pozadí, velikostí, tučným písmem, kurzívou, podtržením a blikáním. Text se zalomí do kruhu (ve výchozím stavu vypnutá) | ukončí blikání |
 
-- Po zapnutí se na 3 s ukáže **úvodní obrazovka** s verzí firmwaru. WiFi se mezitím už připojuje.
+- Po zapnutí se na 3 s ukáže **úvodní obrazovka** s verzí firmwaru, deskou (ESP32-C3 / S3 Super Mini) a displejem (např. „GC9B72 2,1" 360x360“). WiFi se mezitím už připojuje.
 - Barvy letadel podle výšky: zelená < 900 m, žlutá < 3 km, oranžová < 6 km, růžová < 9 km, modrá výš, šedá = na zemi.
 - **Červená tečka** nahoře znamená, že není připojená WiFi.
 - **Denní a noční motiv** (nastavuje se na webu): ve dne mohou vybrané obrazovky, např. Detail letadla, přejít na bílé pozadí s tmavým textem. Barvy se ztmaví, aby byly na bílé čitelné, a loga společností se kreslí bez černého pozadí. Přepíná se ručně, podle času nebo podle východu a západu slunce.
@@ -76,6 +76,7 @@ Tlačítko **Uložit a restartovat** uloží nastavení a restartuje zařízení
 - **Modul bez pinu BL** (většina 7pinových): podsvícení svítí stále a ztmavuje se jen obraz. Černé pozadí proto dál slabě prosvítá.
 
 **Systémové informace** (`http://<IP zařízení>/system`) se obnovují každé 3 s. Ukazují:
+- desku a displej, pro které je firmware sestavený (např. ESP32-S3 Super Mini, GC9B72 2,1" 360x360; v JSON `board` a `display`),
 - teplotu čipu, vytížení CPU, RAM (volno, minimum, největší blok) a flash,
 - WiFi (signál, kanál, IP), dobu běhu a důvod posledního restartu,
 - stav všech zdrojů dat (ADS-B, předpověď, meteoradar, loga, trasy, cena elektřiny), nejlevnější okna, zajímavá letadla v dosahu, NTP a aktualizací, aktuální motiv displeje (světlý / tmavý, dnešní východ a západ slunce),
