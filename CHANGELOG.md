@@ -8,13 +8,16 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
-## Připravuje se
+## v0.22.1 – 2026-12-04
 
 ### Novinky
 - **Záložní WiFi.** V nastavení lze kromě hlavní sítě uložit i druhou (SSID a heslo). Když hlavní síť není dostupná, zařízení se připojí k záložní; na ní každých 15 minut ověří, jestli už je hlavní zase vidět, a vrátí se na ni. Do hotspotu přejde, až když nejde ani jedna. Dosavadní uložená síť zůstává po aktualizaci hlavní, záloha nastavení (s hesly) obsahuje obě sítě (`ssid2`, `pass2`).
 
 ### Vylepšení
 - Úvodní obrazovka po zapnutí, stránka Systém a nastavení (sekce Firmware) ukazují desku (ESP32-C3 / S3 Super Mini) a displej (např. GC9B72 2,1" 360x360). V `/api/status` jsou pole `board` a `display`.
+
+### Opravy chyb
+- Světlý motiv: otáčející se paprsek radaru letadel (a další tmavé podklady, např. kruhy radaru) se kreslil tmavě a na bílém pozadí vypadal jako kus tmavého motivu. Tmavé podkladové barvy se teď ve světlém motivu mění na světlé odstíny stejné barvy.
 
 ## v0.22.0 – 2026-12-04
 
