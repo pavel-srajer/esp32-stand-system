@@ -8,7 +8,7 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
-## Upcoming
+## v0.23.3 – 2026-12-04
 
 ### Improvements
 - Light theme: colored texts and icons keep the same colors as in the dark theme (yellow stays yellow, green stays green). White and gray texts are black and dark gray on the white background.
