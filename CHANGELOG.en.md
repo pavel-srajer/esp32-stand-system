@@ -8,6 +8,11 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
+## Upcoming
+
+### Improvements
+- Light theme: stronger contrast. Gray texts (IP address, date, city names on the radar) are dark gray instead of light gray, colored texts are darker and readable even in small fonts, yellow is orange instead of brown.
+
 ## v0.23.1 – 2026-12-04
 
 ### Improvements
