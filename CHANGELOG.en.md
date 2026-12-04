@@ -8,10 +8,13 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
-## Upcoming
+## v0.22.1 – 2026-12-04
 
 ### Improvements
 - The splash screen after power-on, the System page and the settings (Firmware section) show the board (ESP32-C3 / S3 Super Mini) and the display (e.g. GC9B72 2.1" 360x360). `/api/status` has `board` and `display` fields.
+
+### Bug fixes
+- Light theme: the rotating sweep of the aircraft radar (and other dark backgrounds such as the radar rings) was drawn dark and looked like a piece of the dark theme on the white background. Dark background colours now become light tints of the same colour in the light theme.
 
 ## v0.22.0 – 2026-12-04
 

@@ -939,6 +939,13 @@ static uint16_t lightColor(uint8_t r8, uint8_t g8, uint8_t b8) {
   float L = (mx + mn) / 2, d = mx - mn;
   float S = d <= 0.001f ? 0 : d / (1 - fabsf(2 * L - 1) + 1e-6f);  // sytost (HSL)
   if (S > 1) S = 1;
+  // tmavé barvy (L < 0,3) jsou na černém pozadí jemné podklady (paprsek radaru, kruhy, sloupce):
+  // ve světlém motivu z nich budou světlé odstíny stejné barvy (obrácený jas HSL, stejný odstín i sytost)
+  if (L < 0.3f) {
+    uint8_t o[3];
+    for (int i = 0; i < 3; i++) o[i] = (uint8_t)constrain(lroundf((c[i] + 1 - 2 * L) * 255), 0L, 255L);
+    return lgfx::color565(o[0], o[1], o[2]);
+  }
   float s[3] = {c[0], c[1], c[2]};
   if (s[0] >= s[1] && s[1] > s[2]) s[1] = s[2] + (s[1] - s[2]) * 0.7f;  // žlutá -> zlatá, ne olivová
   float m = (s[0] + s[1] + s[2]) / 3;
