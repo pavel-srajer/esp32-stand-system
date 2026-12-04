@@ -976,8 +976,7 @@ static const int CX = 120, CY = 120;
 // ---------------- Denní (světlý) / noční (tmavý) motiv ----------------
 // Obrazovky se kreslí barvami pro černé pozadí. Ve světlém motivu se každá barva z rgb()
 // přepočítá pro bílé pozadí: šedé odstíny se obrátí (bílý text -> černý, tmavá mřížka ->
-// světle šedá, šedý text -> tmavě šedý), barevné si nechají odstín, jen se ztmaví natolik,
-// aby byly na bílé čitelné i tenkým písmem.
+// světle šedá, šedý text -> tmavě šedý), barevné zůstanou stejné jako v tmavém motivu.
 static bool gLight = false;  // právě se kreslí obrazovka ve světlém motivu
 
 static uint16_t rgbRaw(uint8_t r, uint8_t g, uint8_t b) { return lgfx::color565(r, g, b); }
@@ -995,25 +994,16 @@ static uint16_t lightColor(uint8_t r8, uint8_t g8, uint8_t b8) {
     for (int i = 0; i < 3; i++) o[i] = (uint8_t)constrain(lroundf((c[i] + 1 - 2 * L) * 255), 0L, 255L);
     return lgfx::color565(o[0], o[1], o[2]);
   }
-  float s[3] = {c[0], c[1], c[2]};
-  bool warm = s[0] >= s[1] && s[1] > s[2];
-  if (warm) s[1] = s[2] + (s[1] - s[2]) * 0.5f;  // žlutá -> oranžová, světlá žlutá na bílé není čitelná
-  // plná sytost (nejslabší složka na 0), jinak ztmavené barvy v RGB332 šednou a působí vybledle
-  float smx = max(s[0], max(s[1], s[2])), smn = min(s[0], min(s[1], s[2]));
-  for (float& x : s) x = (x - smn) / (smx - smn + 1e-6f) * smx;
-  // jas (přibližně, gama 2): barvy se ztmaví na nejvýš Y = 0,15 (teplé 0,21), aby byl i tenký
-  // text malým písmem na bílé dobře čitelný (kontrast ~4:1)
-  float Y = 0.2126f * s[0] * s[0] + 0.7152f * s[1] * s[1] + 0.0722f * s[2] * s[2];
-  float Yt = warm ? 0.21f : 0.15f;
-  float k = Y > Yt ? sqrtf(Yt / Y) : 1.0f;
-  float S2 = min(1.0f, S * 1.3f);  // i méně syté barvy (popisky) víc barevné než šedé
   uint8_t o[3];
-  for (int i = 0; i < 3; i++) {
-    // šedá složka: obrácený jas, ale stažený k černé (0,55×), takže i šedé popisky
-    // (na černém tlumené) zůstanou na bílé tmavě šedé, ne světle šedé
-    float v = S2 * (s[i] * k) + (1 - S2) * (1 - c[i]) * 0.55f;
-    o[i] = (uint8_t)constrain(lroundf(v * 255), 0L, 255L);
+  // šedé a skoro šedé texty: obrácený jas stažený k černé (0,55×), takže i šedé popisky
+  // (na černém tlumené) zůstanou na bílé tmavě šedé, ne světle šedé
+  if (S < 0.25f) {
+    for (int i = 0; i < 3; i++) o[i] = (uint8_t)constrain(lroundf((1 - c[i]) * 0.55f * 255), 0L, 255L);
+    return lgfx::color565(o[0], o[1], o[2]);
   }
+  // barevné zůstanou přesně jako v tmavém motivu (odstín je přednější než kontrast,
+  // světlé jako žlutá jsou proto na bílé hůř čitelné)
+  for (int i = 0; i < 3; i++) o[i] = (uint8_t)lroundf(c[i] * 255);
   return lgfx::color565(o[0], o[1], o[2]);
 }
 
