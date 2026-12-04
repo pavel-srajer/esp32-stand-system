@@ -7,7 +7,7 @@ struct TrExtra {
   const char* t[3];  // pt, es, vi
 };
 
-static const TrExtra TR_EXTRA[384] = {
+static const TrExtra TR_EXTRA[389] = {
     {" (connection/RAM)", {" (ligação/RAM)", " (conexión/RAM)", " (kết nối/RAM)"}},
     {" (tomorrow)", {" (amanhã)", " (mañana)", " (ngày mai)"}},
     {" – downloading…", {" – a transferir…", " – descargando…", " – đang tải xuống…"}},
@@ -56,6 +56,9 @@ static const TrExtra TR_EXTRA[384] = {
     {"Background", {"Fundo", "Fondo", "Nền"}},
     {"Backlight (display BL pin)", {"Retroiluminação (pino BL do ecrã)", "Retroiluminación (pin BL de la pantalla)", "Đèn nền (chân BL của màn hình)"}},
     {"Backup NTP server", {"Servidor NTP de reserva", "Servidor NTP de respaldo", "Máy chủ NTP dự phòng"}},
+    {"Backup WiFi (optional)", {"WiFi de reserva (opcional)", "WiFi de respaldo (opcional)", "WiFi dự phòng (không bắt buộc)"}},
+    {"Backup network name (SSID)", {"Nome da rede de reserva (SSID)", "Nombre de la red de respaldo (SSID)", "Tên mạng dự phòng (SSID)"}},
+    {"Backup network password", {"Palavra-passe da rede de reserva", "Contraseña de la red de respaldo", "Mật khẩu mạng dự phòng"}},
     {"Blink", {"Piscar", "Parpadeo", "Nhấp nháy"}},
     {"Board", {"Placa", "Placa", "Bo mạch"}},
     {"Both ranges can also be changed by a long press on that screen.", {"Ambos os alcances também se mudam com um toque longo nesse ecrã.", "Ambos alcances también se cambian con una pulsación larga en esa pantalla.", "Có thể đổi cả hai tầm bằng cách nhấn giữ trên màn hình đó."}},
@@ -120,6 +123,7 @@ static const TrExtra TR_EXTRA[384] = {
     {"Hot, up to %.0f °C (%d:00)", {"Calor, até %.0f °C (%d:00)", "Calor, hasta %.0f °C (%d:00)", "Nóng, tới %.0f °C (%d:00)"}},
     {"IP address", {"Endereço IP", "Dirección IP", "Địa chỉ IP"}},
     {"Icy roads – freezing rain ~%d:00", {"Gelo na estrada – chuva gelada ~%d:00", "Hielo en la calzada – lluvia helada ~%d:00", "Đường đóng băng – mưa băng ~%d:00"}},
+    {"If the device cannot connect to the main network, it tries this one. Empty name = no backup network.", {"Se o dispositivo não conseguir ligar-se à rede principal, tenta esta. Nome vazio = sem rede de reserva.", "Si el dispositivo no puede conectarse a la red principal, prueba esta. Nombre vacío = sin red de respaldo.", "Nếu thiết bị không kết nối được mạng chính, nó sẽ thử mạng này. Để trống tên = không có mạng dự phòng."}},
     {"If you set a password, the browser asks for user and password. Forgot it? Hold the BOOT button for 5 s – the hotspot needs no login and you can remove the password there.", {"Com palavra-passe, o navegador pede utilizador e palavra-passe. Esqueceste-a? Mantém o botão BOOT premido 5 s – no hotspot não é preciso iniciar sessão e podes removê-la aí.", "Con contraseña, el navegador pide usuario y contraseña. ¿La olvidaste? Mantén pulsado el botón BOOT 5 s: en el punto de acceso no hace falta iniciar sesión y puedes quitarla allí.", "Khi đặt mật khẩu, trình duyệt sẽ hỏi tên người dùng và mật khẩu. Quên mật khẩu? Giữ nút BOOT 5 giây – điểm phát không cần đăng nhập và bạn có thể xóa mật khẩu ở đó."}},
     {"Independence Day", {"Dia da Independência", "Día de la Independencia", "Ngày Độc lập"}},
     {"Install new versions automatically", {"Instalar novas versões automaticamente", "Instalar nuevas versiones automáticamente", "Tự động cài phiên bản mới"}},
@@ -259,6 +263,7 @@ static const TrExtra TR_EXTRA[384] = {
     {"always light (day)", {"sempre claro (dia)", "siempre claro (día)", "luôn sáng (ngày)"}},
     {"automatically by sunrise and sunset", {"automaticamente pelo nascer e pôr do sol", "automáticamente según amanecer y atardecer", "tự động theo bình minh và hoàng hôn"}},
     {"average", {"média", "media", "trung bình"}},
+    {"backup network", {"rede de reserva", "red de respaldo", "mạng dự phòng"}},
     {"between", {"entre", "entre", "trong khoảng"}},
     {"bold", {"negrito", "negrita", "đậm"}},
     {"borders and cities", {"fronteiras e cidades", "fronteras y ciudades", "biên giới và thành phố"}},

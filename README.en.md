@@ -49,14 +49,16 @@ Settings are stored in flash and survive updates. You can open them later:
 - in the browser at the **device IP address** (shown at the bottom of the Clock screen),
 - or by holding the button for 5 s, which starts the hotspot again.
 
-If the device fails to connect to the saved WiFi three times after power-on (about 1 min), it switches to the hotspot by itself. If nobody changes anything in the hotspot for 5 minutes, it tries the saved WiFi again.
+If the device fails to connect to the saved WiFi three times after power-on (about 1 min, about 2 min with a backup network), it switches to the hotspot by itself. If nobody changes anything in the hotspot for 5 minutes, it tries the saved WiFi again.
+
+**Backup WiFi:** besides the main network the settings can store a second one (e.g. your phone's hotspot). When the main network is not available the device connects to the backup one; if that fails too, it keeps trying them in turn. While on the backup network it checks every 15 minutes whether the main one is visible again and switches back if so. Empty backup network name = no backup. After an update the network saved so far stays the main one.
 
 ## Web settings
 
 | Section | What you set there |
 |---|---|
 | **Language** | čeština / English / Deutsch / Italiano / Português / Español / Tiếng Việt (display and web). Name days are Czech only, public holidays are translated |
-| **WiFi** | network from the list of found ones, password |
+| **WiFi** | network from the list of found ones, password; optionally a **backup network** (SSID and password) |
 | **Location** | coordinates, or a click on the map (OpenStreetMap) or an address search. The map only works when the phone is online (in your home network). The nearest ČHMI station is selected automatically. The **📍 My location** button can only give an approximate location from the IP address on the device’s `http://` page – refine it on the map or with an address. The aircraft radar, weather radar and Open-Meteo forecast are all computed for this location |
 | **Screens** | which screens are shown and **in what order** (drag by the ☰ handle), aircraft radar range (10–100 km), weather radar radius (25–200 km), automatic rotation (off / 10–60 s; a button press pauses it for a minute), map background for both radars (none / borders and cities / borders, rivers and cities) |
 | **Aircraft detail** | which items are shown (logo, airline name, route, type and registration, altitude in m, ft and FL, speed and track, distance and direction, number), automatic cycling of aircraft in range (off / every 3–30 s), speed units (km/h, kt, mph), route format (IATA PRG → LHR / ICAO LKPR → EGLL / city / airport name) |

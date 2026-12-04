@@ -684,7 +684,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
     <thead><tr><th>Sekce</th><th>Co tam nastavíš</th></tr></thead>
     <tbody>
       <tr><td>Jazyk</td><td>čeština, English, Deutsch, Italiano, Português, Español, Tiếng Việt: pro displej i web. Jmeniny se ukazují jen česky, státní svátky se překládají.</td></tr>
-      <tr><td>WiFi</td><td>síť ze seznamu nalezených a heslo</td></tr>
+      <tr><td>WiFi</td><td>síť ze seznamu nalezených a heslo; volitelně <b>záložní síť</b>, ke které se zařízení připojí, když hlavní není dostupná</td></tr>
       <tr><td>Poloha</td><td>souřadnice, nebo kliknutí do mapy či vyhledání adresy (jen když je telefon online). Sama se vybere nejbližší stanice ČHMI.</td></tr>
       <tr><td>Obrazovky</td><td>které se zobrazují a <b>v jakém pořadí</b> (přetažením za úchyt ☰, jde i prstem na mobilu); dosah radaru letadel 10–100 km; poloměr meteoradaru 25–200 km; <b>automatické přepínání</b> vypnuto/10–60 s (po stisku tlačítka minutu pauza); <b>podklad mapy</b> pro oba radary (žádný / hranice a města / hranice, řeky a města)</td></tr>
       <tr><td>Detail letadla</td><td>řádky jsou ve stejném pořadí jako na displeji; které údaje se ukazují (logo, název společnosti, trasa, typ a registrace, výška v m, ft a FL, rychlost a kurz, vzdálenost a směr, pořadí); <b>automatické přepínání letadel</b> v dosahu (vypnuto nebo každých 3–30 s); <b>jednotky rychlosti</b> km/h, kt, mph; <b>zobrazení trasy</b> IATA (PRG → LHR), ICAO (LKPR → EGLL), město nebo název letiště</td></tr>
@@ -759,6 +759,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <p class="only-s3">Přibliž telefon k desce a zkus hotspot vyhledat znovu. Pomůže i jiný USB kabel nebo nabíječka, slabé napájení může WiFi rušit.</p></details>
     <details><summary>Zařízení se nepřipojí k domácí WiFi</summary>
       <p>Po třech neúspěšných pokusech (asi minuta) se samo přepne do hotspotu. Zkontroluj heslo a to, že síť vysílá v pásmu 2,4 GHz, protože ESP32 pásmo 5 GHz neumí.</p></details>
+    <details><summary>Jak funguje záložní WiFi?</summary>
+      <p>V nastavení WiFi můžeš kromě hlavní sítě zadat i <b>záložní síť</b> (třeba hotspot v mobilu nebo druhý router). Když se zařízení nepřipojí k hlavní síti, zkusí záložní, a když nejde ani ta, zkouší je střídavě. Na záložní síti každých 15 minut ověří, jestli už je hlavní zase vidět, a pokud ano, přepne se zpátky. Do hotspotu přejde, až když se po zapnutí nepřipojí ani k jedné (asi 2 minuty). Prázdný název záložní sítě = bez zálohy.</p></details>
     <details><summary>Na radaru je „HTTP 426“ nebo jiná chyba ADS-B</summary>
       <p>Chybu 426 opravuje verze v0.1.2. U jiných kódů chybová hláška říká, které API selhalo. Zařízení automaticky zkusí to druhé. Pokud selžou obě, bývá to dočasný výpadek služby.</p></details>
     <details><summary>Meteoradar nebo loga hlásí „málo RAM“, nebo se nezobrazují</summary>

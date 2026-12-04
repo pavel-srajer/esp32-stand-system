@@ -32,8 +32,10 @@ struct PriceWin {
 };
 
 struct Settings {
-  String ssid;
+  String ssid;   // hlavní WiFi
   String pass;
+  String ssid2;  // záložní WiFi (prázdné = žádná), zkusí se, když hlavní není k dispozici
+  String pass2;
   float lat = 50.0755f;  // střed radaru
   float lon = 14.4378f;
   String wsi = "0-20000-0-11520";  // stanice ČHMI

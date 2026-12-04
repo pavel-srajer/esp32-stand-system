@@ -694,7 +694,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
     <thead><tr><th>Sekce</th><th>Co tam nastavíš</th></tr></thead>
     <tbody>
       <tr><td>Jazyk</td><td>čeština, English, Deutsch, Italiano, Português, Español, Tiếng Việt: pro displej i web. Jmeniny se ukazují jen česky, státní svátky se překládají.</td></tr>
-      <tr><td>WiFi</td><td>síť ze seznamu nalezených a heslo</td></tr>
+      <tr><td>WiFi</td><td>síť ze seznamu nalezených a heslo; volitelně <b>záložní síť</b>, ke které se zařízení připojí, když hlavní není dostupná</td></tr>
       <tr><td>Poloha</td><td>souřadnice, nebo kliknutí do mapy či vyhledání adresy (jen když je telefon online). Sama se vybere nejbližší stanice ČHMI.</td></tr>
       <tr><td>Obrazovky</td><td>které se zobrazují a <b>v jakém pořadí</b> (přetažením za úchyt ☰, jde i prstem na mobilu); dosah radaru letadel 10–100 km; poloměr meteoradaru 25–200 km; <b>automatické přepínání</b> vypnuto/10–60 s (po stisku tlačítka minutu pauza); <b>podklad mapy</b> pro oba radary (žádný / hranice a města / hranice, řeky a města)</td></tr>
       <tr><td>Detail letadla</td><td>řádky jsou ve stejném pořadí jako na displeji; které údaje se ukazují (logo, název společnosti, trasa, typ a registrace, výška v m, ft a FL, rychlost a kurz, vzdálenost a směr, pořadí); <b>automatické přepínání letadel</b> v dosahu (vypnuto nebo každých 3–30 s); <b>jednotky rychlosti</b> km/h, kt, mph; <b>zobrazení trasy</b> IATA (PRG → LHR), ICAO (LKPR → EGLL), město nebo název letiště</td></tr>
@@ -769,6 +769,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <p class="only-s3">Přibliž telefon k desce a zkus hotspot vyhledat znovu. Pomůže i jiný USB kabel nebo nabíječka, slabé napájení může WiFi rušit.</p></details>
     <details><summary>Zařízení se nepřipojí k domácí WiFi</summary>
       <p>Po třech neúspěšných pokusech (asi minuta) se samo přepne do hotspotu. Zkontroluj heslo a to, že síť vysílá v pásmu 2,4 GHz, protože ESP32 pásmo 5 GHz neumí.</p></details>
+    <details><summary>Jak funguje záložní WiFi?</summary>
+      <p>V nastavení WiFi můžeš kromě hlavní sítě zadat i <b>záložní síť</b> (třeba hotspot v mobilu nebo druhý router). Když se zařízení nepřipojí k hlavní síti, zkusí záložní, a když nejde ani ta, zkouší je střídavě. Na záložní síti každých 15 minut ověří, jestli už je hlavní zase vidět, a pokud ano, přepne se zpátky. Do hotspotu přejde, až když se po zapnutí nepřipojí ani k jedné (asi 2 minuty). Prázdný název záložní sítě = bez zálohy.</p></details>
     <details><summary>Na radaru je „HTTP 426“ nebo jiná chyba ADS-B</summary>
       <p>Chybu 426 opravuje verze v0.1.2. U jiných kódů chybová hláška říká, které API selhalo. Zařízení automaticky zkusí to druhé. Pokud selžou obě, bývá to dočasný výpadek služby.</p></details>
     <details><summary>Meteoradar nebo loga hlásí „málo RAM“, nebo se nezobrazují</summary>
@@ -1353,7 +1355,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
     <thead><tr><th>Section</th><th>What you set there</th></tr></thead>
     <tbody>
       <tr><td>Language</td><td>čeština, English, Deutsch, Italiano, Português, Español, Tiếng Việt: for the display and the web. Name days are shown in Czech only, public holidays are translated.</td></tr>
-      <tr><td>WiFi</td><td>network from the list of found ones, and password</td></tr>
+      <tr><td>WiFi</td><td>network from the list of found ones, and password; optionally a <b>backup network</b> that the device connects to when the main one is not available</td></tr>
       <tr><td>Location</td><td>coordinates, or a click on the map or an address search (only when the phone is online). The nearest ČHMI station is selected automatically.</td></tr>
       <tr><td>Screens</td><td>which screens are shown and <b>in what order</b> (drag by the ☰ handle, works with a finger on mobile too); aircraft radar range 10–100 km; weather radar radius 25–200 km; <b>automatic rotation</b> off/10–60 s (a button press pauses it for a minute); <b>map background</b> for both radars (none / borders and cities / borders, rivers and cities)</td></tr>
       <tr><td>Aircraft detail</td><td>rows are in the same order as on the display; which items are shown (logo, airline name, route, type and registration, altitude in m, ft and FL, speed and track, distance and direction, number); <b>automatic cycling of aircraft</b> in range (off or every 3–30 s); <b>speed units</b> km/h, kt, mph; <b>route format</b> IATA (PRG → LHR), ICAO (LKPR → EGLL), city or airport name</td></tr>
@@ -1428,6 +1430,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <p class="only-s3">Bring the phone closer to the board and search for the hotspot again. A different USB cable or charger can also help, because weak power can disturb the WiFi.</p></details>
     <details><summary>The device does not connect to the home WiFi</summary>
       <p>After three failed attempts (about a minute) it switches to the hotspot by itself. Check the password and that the network uses the 2.4 GHz band, because the ESP32 does not support 5 GHz.</p></details>
+    <details><summary>How does the backup WiFi work?</summary>
+      <p>In the WiFi settings you can enter a <b>backup network</b> besides the main one (for example your phone's hotspot or a second router). If the device cannot connect to the main network, it tries the backup one, and if that fails too, it keeps trying them in turn. While on the backup network it checks every 15 minutes whether the main one is visible again and, if so, switches back. It only falls back to the hotspot when it cannot connect to either network after power-on (about 2 minutes). Empty backup network name = no backup.</p></details>
     <details><summary>The radar shows “HTTP 426” or another ADS-B error</summary>
       <p>Error 426 is fixed in v0.1.2. For other codes the message tells you which API failed. The device automatically tries the other one. If both fail, it is usually a temporary outage of the service.</p></details>
     <details><summary>Weather radar or logos report “low RAM” or do not show up</summary>
@@ -2009,7 +2013,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
     <thead><tr><th>Bereich</th><th>Was du dort einstellst</th></tr></thead>
     <tbody>
       <tr><td>Sprache</td><td>čeština, English, Deutsch, Italiano, Português, Español, Tiếng Việt: für Display und Web. Namenstage gibt es nur auf Tschechisch, Feiertage werden übersetzt.</td></tr>
-      <tr><td>WLAN</td><td>Netz aus der Liste der gefundenen und Passwort</td></tr>
+      <tr><td>WLAN</td><td>Netz aus der Liste der gefundenen und Passwort; optional ein <b>Ersatznetz</b>, mit dem sich das Gerät verbindet, wenn das Hauptnetz nicht verfügbar ist</td></tr>
       <tr><td>Standort</td><td>Koordinaten, Klick auf die Karte oder Adresssuche (nur wenn das Handy online ist). Die nächste ČHMI-Station wird automatisch gewählt.</td></tr>
       <tr><td>Bildschirme</td><td>welche angezeigt werden und <b>in welcher Reihenfolge</b> (am Griff ☰ ziehen, geht auch mit dem Finger am Handy); Reichweite Flugzeugradar 10–100 km; Radius Wetterradar 25–200 km; <b>automatischer Wechsel</b> aus/10–60 s (ein Tastendruck pausiert eine Minute); <b>Kartenhintergrund</b> für beide Radare (keiner / Grenzen und Städte / Grenzen, Flüsse und Städte)</td></tr>
       <tr><td>Flugzeugdetail</td><td>die Zeilen stehen in derselben Reihenfolge wie auf dem Display; welche Angaben gezeigt werden (Logo, Airline-Name, Route, Typ und Kennzeichen, Höhe in m, ft und FL, Geschwindigkeit und Kurs, Entfernung und Richtung, Nummer); <b>automatischer Wechsel der Flugzeuge</b> in Reichweite (aus oder alle 3–30 s); <b>Geschwindigkeitseinheit</b> km/h, kt, mph; <b>Routenanzeige</b> IATA (PRG → LHR), ICAO (LKPR → EGLL), Stadt oder Flughafenname</td></tr>
@@ -2084,6 +2088,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <p class="only-s3">Halte das Handy näher an das Board und suche den Hotspot erneut. Auch ein anderes USB-Kabel oder Netzteil kann helfen, schwache Stromversorgung kann das WLAN stören.</p></details>
     <details><summary>Das Gerät verbindet sich nicht mit dem WLAN zu Hause</summary>
       <p>Nach drei erfolglosen Versuchen (etwa eine Minute) wechselt es selbst in den Hotspot. Prüfe das Passwort und dass das Netz im 2,4-GHz-Band sendet, denn der ESP32 kann kein 5 GHz.</p></details>
+    <details><summary>Wie funktioniert das Ersatz-WLAN?</summary>
+      <p>In den WLAN-Einstellungen kannst du neben dem Hauptnetz auch ein <b>Ersatznetz</b> eintragen (zum Beispiel den Hotspot deines Handys oder einen zweiten Router). Kann sich das Gerät nicht mit dem Hauptnetz verbinden, versucht es das Ersatznetz, und wenn auch das nicht geht, versucht es beide abwechselnd. Im Ersatznetz prüft es alle 15 Minuten, ob das Hauptnetz wieder sichtbar ist, und wechselt dann zurück. In den Hotspot geht es erst, wenn es sich nach dem Einschalten mit keinem der beiden verbinden kann (etwa 2 Minuten). Leerer Name des Ersatznetzes = kein Ersatz.</p></details>
     <details><summary>Auf dem Radar steht „HTTP 426“ oder ein anderer ADS-B-Fehler</summary>
       <p>Fehler 426 ist seit v0.1.2 behoben. Bei anderen Codes sagt die Meldung, welche API ausgefallen ist. Das Gerät versucht automatisch die andere. Fallen beide aus, ist es meist eine vorübergehende Störung des Dienstes.</p></details>
     <details><summary>Wetterradar oder Logos melden „wenig RAM“ oder erscheinen nicht</summary>
@@ -2665,7 +2671,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
     <thead><tr><th>Sezione</th><th>Cosa imposti</th></tr></thead>
     <tbody>
       <tr><td>Lingua</td><td>čeština, English, Deutsch, Italiano, Português, Español, Tiếng Việt: per display e web. Gli onomastici sono solo in ceco, le festività vengono tradotte.</td></tr>
-      <tr><td>WiFi</td><td>rete dall’elenco di quelle trovate e password</td></tr>
+      <tr><td>WiFi</td><td>rete dall'elenco di quelle trovate e password; facoltativamente una <b>rete di riserva</b> a cui il dispositivo si connette quando quella principale non è disponibile</td></tr>
       <tr><td>Posizione</td><td>coordinate, clic sulla mappa o ricerca dell’indirizzo (solo con il telefono online). La stazione ČHMI più vicina viene scelta da sola.</td></tr>
       <tr><td>Schermate</td><td>quali vengono mostrate e <b>in che ordine</b> (trascinando la maniglia ☰, anche con il dito sul telefono); portata radar aerei 10–100 km; raggio radar meteo 25–200 km; <b>rotazione automatica</b> spenta/10–60 s (una pressione del tasto la mette in pausa per un minuto); <b>sfondo della mappa</b> per entrambi i radar (nessuno / confini e città / confini, fiumi e città)</td></tr>
       <tr><td>Dettaglio aereo</td><td>le righe sono nello stesso ordine del display; quali dati mostrare (logo, nome compagnia, rotta, tipo e immatricolazione, quota in m, ft e FL, velocità e rotta, distanza e direzione, numero); <b>alternanza automatica degli aerei</b> in zona (spenta o ogni 3–30 s); <b>unità di velocità</b> km/h, kt, mph; <b>formato rotta</b> IATA (PRG → LHR), ICAO (LKPR → EGLL), città o nome aeroporto</td></tr>
@@ -2740,6 +2746,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <p class="only-s3">Avvicina il telefono alla scheda e cerca di nuovo l’hotspot. Può aiutare anche un altro cavo USB o alimentatore, perché un’alimentazione debole può disturbare il WiFi.</p></details>
     <details><summary>Il dispositivo non si collega al WiFi di casa</summary>
       <p>Dopo tre tentativi falliti (circa un minuto) passa da solo all’hotspot. Controlla la password e che la rete trasmetta nella banda 2,4 GHz, perché l’ESP32 non supporta i 5 GHz.</p></details>
+    <details><summary>Come funziona il WiFi di riserva?</summary>
+      <p>Nelle impostazioni WiFi puoi inserire, oltre alla rete principale, anche una <b>rete di riserva</b> (ad esempio l'hotspot del telefono o un secondo router). Se il dispositivo non riesce a connettersi alla rete principale, prova quella di riserva e, se non funziona nemmeno quella, le prova a turno. Sulla rete di riserva controlla ogni 15 minuti se quella principale è di nuovo visibile e, in tal caso, torna indietro. Passa all'hotspot solo se dopo l'accensione non riesce a connettersi a nessuna delle due (circa 2 minuti). Nome della rete di riserva vuoto = nessuna riserva.</p></details>
     <details><summary>Sul radar compare «HTTP 426» o un altro errore ADS-B</summary>
       <p>L’errore 426 è corretto dalla versione v0.1.2. Per altri codici il messaggio indica quale API è fallita. Il dispositivo prova automaticamente l’altra. Se falliscono entrambe, di solito è un disservizio temporaneo.</p></details>
     <details><summary>Radar meteo o loghi segnalano «poca RAM» o non compaiono</summary>
@@ -3321,7 +3329,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
     <thead><tr><th>Secção</th><th>O que lá defines</th></tr></thead>
     <tbody>
       <tr><td>Idioma</td><td>čeština, English, Deutsch, Italiano, Português, Español, Tiếng Việt: para o ecrã e a web. Os dias onomásticos só aparecem em checo, os feriados são traduzidos.</td></tr>
-      <tr><td>WiFi</td><td>rede da lista das encontradas e palavra-passe</td></tr>
+      <tr><td>WiFi</td><td>rede da lista das encontradas e palavra-passe; opcionalmente uma <b>rede de reserva</b> à qual o dispositivo se liga quando a principal não está disponível</td></tr>
       <tr><td>Localização</td><td>coordenadas, clique no mapa ou pesquisa de morada (só com o telemóvel online). A estação ČHMI mais próxima é escolhida sozinha.</td></tr>
       <tr><td>Ecrãs</td><td>quais aparecem e <b>por que ordem</b> (arrastando pela pega ☰, também com o dedo no telemóvel); alcance do radar de aviões 10–100 km; raio do radar meteorológico 25–200 km; <b>rotação automática</b> desligada/10–60 s (um toque no botão pausa-a um minuto); <b>fundo do mapa</b> para os dois radares (nenhum / fronteiras e cidades / fronteiras, rios e cidades)</td></tr>
       <tr><td>Detalhe do avião</td><td>as linhas estão pela mesma ordem que no ecrã; que dados aparecem (logótipo, nome da companhia, rota, tipo e matrícula, altitude em m, ft e FL, velocidade e rumo, distância e direção, número); <b>alternância automática dos aviões</b> no alcance (desligada ou a cada 3–30 s); <b>unidades de velocidade</b> km/h, kt, mph; <b>formato da rota</b> IATA (PRG → LHR), ICAO (LKPR → EGLL), cidade ou nome do aeroporto</td></tr>
@@ -3396,6 +3404,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <p class="only-s3">Aproxima o telemóvel da placa e procura o hotspot de novo. Outro cabo USB ou carregador também pode ajudar, porque uma alimentação fraca pode perturbar o WiFi.</p></details>
     <details><summary>O dispositivo não se liga ao WiFi de casa</summary>
       <p>Após três tentativas falhadas (cerca de um minuto) passa sozinho para o hotspot. Verifica a palavra-passe e se a rede emite na banda de 2,4 GHz, porque o ESP32 não suporta 5 GHz.</p></details>
+    <details><summary>Como funciona o WiFi de reserva?</summary>
+      <p>Nas definições de WiFi podes indicar, além da rede principal, uma <b>rede de reserva</b> (por exemplo o hotspot do telemóvel ou um segundo router). Se o dispositivo não conseguir ligar-se à rede principal, tenta a de reserva e, se também falhar, tenta-as alternadamente. Na rede de reserva verifica a cada 15 minutos se a principal voltou a estar visível e, se sim, volta para ela. Só passa para o hotspot quando, após ligar, não consegue ligar-se a nenhuma das duas (cerca de 2 minutos). Nome da rede de reserva vazio = sem reserva.</p></details>
     <details><summary>No radar aparece «HTTP 426» ou outro erro ADS-B</summary>
       <p>O erro 426 está corrigido desde a v0.1.2. Para outros códigos, a mensagem indica que API falhou. O dispositivo tenta automaticamente a outra. Se ambas falharem, costuma ser uma falha temporária do serviço.</p></details>
     <details><summary>O radar meteorológico ou os logótipos indicam «pouca RAM» ou não aparecem</summary>
@@ -3977,7 +3987,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
     <thead><tr><th>Sección</th><th>Qué configuras ahí</th></tr></thead>
     <tbody>
       <tr><td>Idioma</td><td>čeština, English, Deutsch, Italiano, Português, Español, Tiếng Việt: para la pantalla y la web. Los santos solo aparecen en checo, los festivos se traducen.</td></tr>
-      <tr><td>WiFi</td><td>red de la lista de las encontradas y contraseña</td></tr>
+      <tr><td>WiFi</td><td>red de la lista de las encontradas y contraseña; opcionalmente una <b>red de respaldo</b> a la que el dispositivo se conecta cuando la principal no está disponible</td></tr>
       <tr><td>Ubicación</td><td>coordenadas, clic en el mapa o búsqueda de dirección (solo con el móvil conectado). La estación ČHMI más cercana se elige sola.</td></tr>
       <tr><td>Pantallas</td><td>cuáles se muestran y <b>en qué orden</b> (arrastrando por el asa ☰, también con el dedo en el móvil); alcance del radar de aviones 10–100 km; radio del radar meteorológico 25–200 km; <b>rotación automática</b> desactivada/10–60 s (pulsar el botón la pausa un minuto); <b>fondo del mapa</b> para ambos radares (ninguno / fronteras y ciudades / fronteras, ríos y ciudades)</td></tr>
       <tr><td>Detalle del avión</td><td>las filas están en el mismo orden que en la pantalla; qué datos se muestran (logotipo, nombre de la aerolínea, ruta, tipo y matrícula, altitud en m, ft y FL, velocidad y rumbo, distancia y dirección, número); <b>alternancia automática de aviones</b> en alcance (desactivada o cada 3–30 s); <b>unidades de velocidad</b> km/h, kt, mph; <b>formato de ruta</b> IATA (PRG → LHR), OACI (LKPR → EGLL), ciudad o nombre del aeropuerto</td></tr>
@@ -4052,6 +4062,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <p class="only-s3">Acerca el móvil a la placa y vuelve a buscar el punto de acceso. También puede ayudar otro cable USB o cargador, porque una alimentación débil puede interferir con el WiFi.</p></details>
     <details><summary>El dispositivo no se conecta al WiFi de casa</summary>
       <p>Tras tres intentos fallidos (alrededor de un minuto) pasa solo al punto de acceso. Comprueba la contraseña y que la red emita en la banda de 2,4 GHz, porque el ESP32 no admite 5 GHz.</p></details>
+    <details><summary>¿Cómo funciona el WiFi de respaldo?</summary>
+      <p>En los ajustes de WiFi puedes introducir, además de la red principal, una <b>red de respaldo</b> (por ejemplo el punto de acceso del móvil o un segundo router). Si el dispositivo no puede conectarse a la red principal, prueba la de respaldo y, si tampoco funciona, las prueba por turnos. En la red de respaldo comprueba cada 15 minutos si la principal vuelve a estar visible y, si es así, vuelve a ella. Solo pasa al punto de acceso cuando tras encenderse no puede conectarse a ninguna de las dos (unos 2 minutos). Nombre de la red de respaldo vacío = sin respaldo.</p></details>
     <details><summary>En el radar aparece «HTTP 426» u otro error de ADS-B</summary>
       <p>El error 426 está corregido desde la v0.1.2. Con otros códigos, el mensaje indica qué API falló. El dispositivo prueba automáticamente la otra. Si fallan las dos, suele ser una caída temporal del servicio.</p></details>
     <details><summary>El radar meteorológico o los logotipos indican «poca RAM» o no aparecen</summary>
@@ -4633,7 +4645,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
     <thead><tr><th>Mục</th><th>Những gì bạn cài đặt</th></tr></thead>
     <tbody>
       <tr><td>Ngôn ngữ</td><td>čeština, English, Deutsch, Italiano, Português, Español, Tiếng Việt: cho màn hình và web. Ngày lễ thánh chỉ hiển thị bằng tiếng Séc, ngày lễ được dịch.</td></tr>
-      <tr><td>WiFi</td><td>mạng trong danh sách tìm thấy và mật khẩu</td></tr>
+      <tr><td>WiFi</td><td>mạng trong danh sách tìm thấy và mật khẩu; tùy chọn một <b>mạng dự phòng</b> mà thiết bị kết nối khi mạng chính không khả dụng</td></tr>
       <tr><td>Vị trí</td><td>tọa độ, bấm vào bản đồ hoặc tìm địa chỉ (chỉ khi điện thoại có mạng). Trạm ČHMI gần nhất sẽ tự được chọn.</td></tr>
       <tr><td>Màn hình</td><td>màn hình nào được hiển thị và <b>theo thứ tự nào</b> (kéo bằng biểu tượng ☰, cũng làm được bằng ngón tay trên điện thoại); tầm radar máy bay 10–100 km; bán kính radar thời tiết 25–200 km; <b>tự động chuyển màn hình</b> tắt/10–60 giây (nhấn nút sẽ tạm dừng một phút); <b>nền bản đồ</b> cho cả hai radar (không / biên giới và thành phố / biên giới, sông và thành phố)</td></tr>
       <tr><td>Chi tiết máy bay</td><td>các dòng theo cùng thứ tự như trên màn hình; thông tin nào được hiển thị (logo, tên hãng, hành trình, loại và số đăng ký, độ cao theo m, ft và FL, tốc độ và hướng bay, khoảng cách và hướng, số thứ tự); <b>tự động chuyển máy bay</b> trong tầm (tắt hoặc mỗi 3–30 giây); <b>đơn vị tốc độ</b> km/h, kt, mph; <b>hiển thị hành trình</b> IATA (PRG → LHR), ICAO (LKPR → EGLL), thành phố hoặc tên sân bay</td></tr>
@@ -4708,6 +4720,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
       <p class="only-s3">Đưa điện thoại lại gần bo mạch và tìm lại điểm phát. Thử cáp USB hoặc bộ sạc khác cũng có thể giúp, vì nguồn yếu có thể làm nhiễu WiFi.</p></details>
     <details><summary>Thiết bị không kết nối được WiFi nhà</summary>
       <p>Sau ba lần thử thất bại (khoảng một phút), nó tự chuyển sang điểm phát. Kiểm tra mật khẩu và mạng có phát ở băng tần 2,4 GHz không, vì ESP32 không hỗ trợ 5 GHz.</p></details>
+    <details><summary>WiFi dự phòng hoạt động thế nào?</summary>
+      <p>Trong cài đặt WiFi, ngoài mạng chính bạn có thể nhập thêm một <b>mạng dự phòng</b> (ví dụ điểm phát của điện thoại hoặc router thứ hai). Nếu thiết bị không kết nối được mạng chính, nó sẽ thử mạng dự phòng, và nếu cũng không được thì thử luân phiên cả hai. Khi đang ở mạng dự phòng, cứ 15 phút nó kiểm tra xem mạng chính đã xuất hiện lại chưa và nếu có thì chuyển về. Nó chỉ chuyển sang điểm phát khi sau lúc bật không kết nối được mạng nào (khoảng 2 phút). Để trống tên mạng dự phòng = không có dự phòng.</p></details>
     <details><summary>Radar hiện „HTTP 426“ hoặc lỗi ADS-B khác</summary>
       <p>Lỗi 426 đã được sửa từ phiên bản v0.1.2. Với các mã khác, thông báo cho biết API nào bị lỗi. Thiết bị tự động thử API còn lại. Nếu cả hai đều lỗi, thường là dịch vụ tạm thời gián đoạn.</p></details>
     <details><summary>Radar thời tiết hoặc logo báo „thiếu RAM“ hoặc không hiển thị</summary>
