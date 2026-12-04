@@ -13,6 +13,9 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 ### Novinky
 - **Záložní WiFi.** V nastavení lze kromě hlavní sítě uložit i druhou (SSID a heslo). Když hlavní síť není dostupná, zařízení se připojí k záložní; na ní každých 15 minut ověří, jestli už je hlavní zase vidět, a vrátí se na ni. Do hotspotu přejde, až když nejde ani jedna. Dosavadní uložená síť zůstává po aktualizaci hlavní, záloha nastavení (s hesly) obsahuje obě sítě (`ssid2`, `pass2`).
 
+### Vylepšení
+- Světlý motiv: sytější a světlejší barvy. Barevné texty a ikony už na bílém pozadí nepůsobí vybledle a šedě (žlutá je zlatá, modrá zářivě modrá, zelená sytě zelená).
+
 ## v0.22.1 – 2026-12-04
 
 ### Vylepšení

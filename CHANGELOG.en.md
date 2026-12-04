@@ -13,6 +13,9 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 ### New features
 - **Backup WiFi.** Besides the main network the settings can store a second one (SSID and password). When the main network is not available the device connects to the backup one; while on it, it checks every 15 minutes whether the main one is visible again and switches back. It only falls back to the hotspot when neither works. The network saved so far stays the main one after an update, and the settings backup (with passwords) includes both networks (`ssid2`, `pass2`).
 
+### Improvements
+- Light theme: more saturated and brighter colours. Coloured text and icons no longer look washed out and grey on the white background (yellow is gold, blue is bright blue, green is rich green).
+
 ## v0.22.1 – 2026-12-04
 
 ### Improvements
