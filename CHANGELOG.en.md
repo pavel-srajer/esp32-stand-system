@@ -12,6 +12,7 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 
 ### Improvements
 - The splash screen after power-on, the System page and the settings (Firmware section) show the board (ESP32-C3 / S3 Super Mini) and the display (e.g. GC9B72 2.1" 360x360). `/api/status` has `board` and `display` fields.
+- File names in the release now include the display type: packages `esp32-c3-gc9a01-…`, `esp32-s3-gc9a01-…` and `esp32-s3-gc9b72-…`, firmware e.g. `firmware-full-ESP32-S3-GC9B72-vX.Y.Z.bin` and `firmware-ota-ESP32-C3-GC9A01-vX.Y.Z.bin`. Devices on versions up to v0.22.x keep updating: the release also contains the OTA files under the old names.
 
 ## v0.22.0 – 2026-12-04
 

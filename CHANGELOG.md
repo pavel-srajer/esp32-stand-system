@@ -12,6 +12,7 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 
 ### Vylepšení
 - Úvodní obrazovka po zapnutí, stránka Systém a nastavení (sekce Firmware) ukazují desku (ESP32-C3 / S3 Super Mini) a displej (např. GC9B72 2,1" 360x360). V `/api/status` jsou pole `board` a `display`.
+- Názvy souborů ve vydání obsahují i typ displeje: balíčky `esp32-c3-gc9a01-…`, `esp32-s3-gc9a01-…` a `esp32-s3-gc9b72-…`, firmware např. `firmware-full-ESP32-S3-GC9B72-vX.Y.Z.bin` a `firmware-ota-ESP32-C3-GC9A01-vX.Y.Z.bin`. Zařízení s verzí do v0.22.x se aktualizují dál: vydání obsahuje i OTA soubory se starými názvy.
 
 ## v0.22.0 – 2026-12-04
 
