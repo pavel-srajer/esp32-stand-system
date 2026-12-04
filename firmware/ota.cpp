@@ -61,7 +61,8 @@ void otaCheck(bool install) {
   const char* tag = doc["tag_name"] | "";
   strlcpy(gOta.latest, tag, sizeof gOta.latest);
   String url;
-  // soubor pro OTA: firmware-ota-<deska>-<verze>.bin, např. firmware-ota-ESP32-S3-v0.20.0.bin
+  // soubor pro OTA: firmware-ota-<deska>-<verze>.bin, např. firmware-ota-ESP32-S3-GC9A01-v0.23.0.bin
+  // (do v0.22.x bez displeje v názvu: firmware-ota-ESP32-S3-v0.22.0.bin)
   char want[64];
   snprintf(want, sizeof want, "%s%s.bin", BOARD_FW_ASSET, tag);
   for (JsonObject a : doc["assets"].as<JsonArray>()) {

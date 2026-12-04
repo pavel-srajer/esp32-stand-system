@@ -104,12 +104,13 @@ Write the notes for the new version into [`CHANGELOG.md`](CHANGELOG.md) and [`CH
 
 | File | Purpose |
 |---|---|
-| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: folder `esp32-c3/` with `firmware-full-ESP32-C3-vX.Y.Z.bin` for the first flash over USB (address `0x0`), the guide `NAHRANI.txt` and the `arduino/firmware/` folder for the Arduino IDE (with the version and board included) |
-| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: the same for the S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
-| `esp32-s3-360-vX.Y.Z.zip` | ESP32-S3 with the 2.1" 360×360 display (GC9B72): the same (`firmware-full-ESP32-S3-360-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
-| `firmware-ota-ESP32-C3-vX.Y.Z.bin` | ESP32-C3: update over WiFi (OTA), the devices fetch it themselves |
-| `firmware-ota-ESP32-S3-vX.Y.Z.bin` | ESP32-S3: update over WiFi (OTA), the devices fetch it themselves |
-| `firmware-ota-ESP32-S3-360-vX.Y.Z.bin` | ESP32-S3 with the 2.1" display: update over WiFi (OTA) |
+| `esp32-c3-gc9a01-vX.Y.Z.zip` | ESP32-C3: folder `esp32-c3-gc9a01/` with `firmware-full-ESP32-C3-GC9A01-vX.Y.Z.bin` for the first flash over USB (address `0x0`), the guide `NAHRANI.txt` and the `arduino/firmware/` folder for the Arduino IDE (with the version and board included) |
+| `esp32-s3-gc9a01-vX.Y.Z.zip` | ESP32-S3: the same for the S3 (`firmware-full-ESP32-S3-GC9A01-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
+| `esp32-s3-gc9b72-vX.Y.Z.zip` | ESP32-S3 with the 2.1" 360×360 display (GC9B72): the same (`firmware-full-ESP32-S3-GC9B72-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
+| `firmware-ota-ESP32-C3-GC9A01-vX.Y.Z.bin` | ESP32-C3: update over WiFi (OTA), the devices fetch it themselves |
+| `firmware-ota-ESP32-S3-GC9A01-vX.Y.Z.bin` | ESP32-S3: update over WiFi (OTA), the devices fetch it themselves |
+| `firmware-ota-ESP32-S3-GC9B72-vX.Y.Z.bin` | ESP32-S3 with the 2.1" display: update over WiFi (OTA) |
+| `firmware-ota-ESP32-C3-vX.Y.Z.bin`, `firmware-ota-ESP32-S3-vX.Y.Z.bin`, `firmware-ota-ESP32-S3-360-vX.Y.Z.bin` | temporary copies under the old names (without the display) for devices on versions up to v0.22.x, which only look for these names. After updating they download the files with the display in the name. |
 
 Pushing a `vX.Y.Z` tag by hand works too. Every push to `main` is built automatically. Before the build, checks run that stop the release on error:
 - `tools/check_web_js.py` – JavaScript syntax of the web pages in all 7 languages (a wrong character in a translation would break the map and controls),
@@ -133,7 +134,7 @@ Pushing a `vX.Y.Z` tag by hand works too. Every push to `main` is built automati
 
 **ESP32-S3:** the wiring is the same as on the C3, only the display RST goes to GPIO 2. On the S3, GPIO 0 is the BOOT button and pressing it would reset the display. Do not put the backlight on GPIO 19/20, those belong to USB.
 
-**ESP32-S3 with the round 2.1" 360×360 display (GC9B72 controller, module with pins GND VCC SCL SDA RST DC CS BL SDO TE):** same wiring as the S3 above, plus **BL → GPIO 5** (default backlight pin, brightness is PWM-controlled by time of day). SDO and TE stay unconnected. It is a separate build (`esp32s3_360`, package `esp32-s3-360-…`): the screens are drawn at 240×240 and enlarged 1.5× with smoothing when sent to the display, so the layout stays the same. The display SPI runs at 40 MHz.
+**ESP32-S3 with the round 2.1" 360×360 display (GC9B72 controller, module with pins GND VCC SCL SDA RST DC CS BL SDO TE):** same wiring as the S3 above, plus **BL → GPIO 5** (default backlight pin, brightness is PWM-controlled by time of day). SDO and TE stay unconnected. It is a separate build (`esp32s3_360`, package `esp32-s3-gc9b72-…`): the screens are drawn at 240×240 and enlarged 1.5× with smoothing when sent to the display, so the layout stays the same. The display SPI runs at 40 MHz.
 
 Pins and other board differences are in `firmware/board.h`, the display configuration in `firmware/display.h`.
 
@@ -149,21 +150,21 @@ The code is shared; the board is detected at build time from the chip (PlatformI
 | Own aircraft receiver | every 5 s | every 2 s |
 | Flight route cache | 6 | 12 |
 | WiFi TX power | reduced (poor antenna) | full |
-| Release files | `esp32-c3-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-C3-vX.Y.Z.bin` | `esp32-s3-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-S3-vX.Y.Z.bin` |
+| Release files | `esp32-c3-gc9a01-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-C3-GC9A01-vX.Y.Z.bin` | `esp32-s3-gc9a01-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-S3-GC9A01-vX.Y.Z.bin` |
 
 The S3 build targets the common variant with 4 MB flash and 2 MB PSRAM (ESP32-S3FH4R2 chip) and also works on boards with more flash. Public aircraft APIs (15 s), the ČHMI radar (5 min) and weather (10 min) are fetched equally often on both boards, because the data is not published more often or the APIs do not allow it.
 
 ## First flash over USB
 
-**A) Prebuilt image from a Release (easiest).** Download the package for your board, `esp32-c3-vX.Y.Z.zip` or `esp32-s3-vX.Y.Z.zip`, unzip it and flash `firmware-full-ESP32-C3-vX.Y.Z.bin` or `firmware-full-ESP32-S3-vX.Y.Z.bin` to address `0x0` in the browser via https://espressif.github.io/esptool-js/, or with:
+**A) Prebuilt image from a Release (easiest).** Download the package for your board, `esp32-c3-gc9a01-vX.Y.Z.zip` or `esp32-s3-gc9a01-vX.Y.Z.zip`, unzip it and flash `firmware-full-ESP32-C3-GC9A01-vX.Y.Z.bin` or `firmware-full-ESP32-S3-GC9A01-vX.Y.Z.bin` to address `0x0` in the browser via https://espressif.github.io/esptool-js/, or with:
 
 ```bash
-esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full-ESP32-C3-vX.Y.Z.bin   # ESP32-C3
-esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z.bin   # ESP32-S3
-esptool.py --chip esp32s3 write_flash 0x0 esp32-s3-360/firmware-full-ESP32-S3-360-vX.Y.Z.bin   # ESP32-S3 + 2.1" GC9B72
+esptool.py --chip esp32c3 write_flash 0x0 esp32-c3-gc9a01/firmware-full-ESP32-C3-GC9A01-vX.Y.Z.bin   # ESP32-C3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3-gc9a01/firmware-full-ESP32-S3-GC9A01-vX.Y.Z.bin   # ESP32-S3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3-gc9b72/firmware-full-ESP32-S3-GC9B72-vX.Y.Z.bin   # ESP32-S3 + 2.1" GC9B72
 ```
 
-**B) Arduino IDE.** Download the package for your board from the Release (`esp32-c3-vX.Y.Z.zip`, `esp32-s3-vX.Y.Z.zip` or `esp32-s3-360-vX.Y.Z.zip` for the 2.1" display), unzip it and open `arduino/firmware/firmware.ino`. If a different board is selected in the Arduino IDE, the build stops with an error saying what to choose. The code is in the `.cpp`/`.h` files in the same folder. `fw_version.h` carries the version number, so automatic updates work too.
+**B) Arduino IDE.** Download the package for your board from the Release (`esp32-c3-gc9a01-vX.Y.Z.zip`, `esp32-s3-gc9a01-vX.Y.Z.zip` or `esp32-s3-gc9b72-vX.Y.Z.zip` for the 2.1" display), unzip it and open `arduino/firmware/firmware.ino`. If a different board is selected in the Arduino IDE, the build stops with an error saying what to choose. The code is in the `.cpp`/`.h` files in the same folder. `fw_version.h` carries the version number, so automatic updates work too.
 - Board (esp32 by Espressif 2.0.17): **ESP32C3 Dev Module**, *USB CDC On Boot: Enabled*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - For the ESP32-S3: **ESP32S3 Dev Module**, *USB CDC On Boot: Enabled*, *Flash Size: 4MB*, *PSRAM: QSPI PSRAM*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - Libraries: **LovyanGFX 1.2.7**, **ArduinoJson 7.2.1**, **PNGdec 1.1.7**.
