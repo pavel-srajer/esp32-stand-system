@@ -30,7 +30,7 @@ Ovládá se jedním tlačítkem **BOOT** připájeným na desce (GPIO 9 u C3, GP
 | **Levná elektřina** | až 3 nejlevnější okna podle nastavení (např. pračka 2 h mezi 8–22 h, auto 4 h přes noc): čas od–do, dnes/zítra, průměrná cena. Okno, které právě běží, svítí zeleně (ve výchozím stavu vypnutá) | – |
 | **Poznámka** | vlastní text ze stránky Systém s volitelnou barvou textu a pozadí, velikostí, tučným písmem, kurzívou, podtržením a blikáním. Text se zalomí do kruhu (ve výchozím stavu vypnutá) | ukončí blikání |
 
-- Po zapnutí se na 3 s ukáže **úvodní obrazovka** s verzí firmwaru. WiFi se mezitím už připojuje.
+- Po zapnutí se na 3 s ukáže **úvodní obrazovka** s verzí firmwaru, deskou (ESP32-C3 / S3 Super Mini) a displejem (např. „GC9B72 2,1" 360x360“). WiFi se mezitím už připojuje.
 - Barvy letadel podle výšky: zelená < 900 m, žlutá < 3 km, oranžová < 6 km, růžová < 9 km, modrá výš, šedá = na zemi.
 - **Červená tečka** nahoře znamená, že není připojená WiFi.
 - **Denní a noční motiv** (nastavuje se na webu): ve dne mohou vybrané obrazovky, např. Detail letadla, přejít na bílé pozadí s tmavým textem. Barvy se ztmaví, aby byly na bílé čitelné, a loga společností se kreslí bez černého pozadí. Přepíná se ručně, podle času nebo podle východu a západu slunce.
@@ -47,14 +47,16 @@ Nastavení se ukládá do flash paměti a aktualizace ho nesmažou. Později ho 
 - v prohlížeči na **IP adrese zařízení** (je vidět dole na obrazovce Hodiny),
 - nebo podržením tlačítka 5 s, které znovu spustí hotspot.
 
-Když se zařízení po zapnutí třikrát nepřipojí k uložené WiFi (asi 1 min), přepne se samo do hotspotu. Pokud v hotspotu 5 minut nikdo nic nenastaví, zkusí znovu uloženou WiFi.
+Když se zařízení po zapnutí třikrát nepřipojí k uložené WiFi (asi 1 min, se záložní sítí asi 2 min), přepne se samo do hotspotu. Pokud v hotspotu 5 minut nikdo nic nenastaví, zkusí znovu uloženou WiFi.
+
+**Záložní WiFi:** v nastavení lze kromě hlavní sítě uložit i druhou (např. hotspot v mobilu). Když hlavní síť není dostupná, zařízení se připojí k záložní; když nejde ani ta, zkouší je střídavě. Na záložní síti každých 15 minut ověří, jestli už je hlavní zase vidět, a případně se na ni vrátí. Prázdný název záložní sítě = bez zálohy. Po aktualizaci zůstává dosavadní síť jako hlavní.
 
 ## Webové nastavení
 
 | Sekce | Co se tam nastavuje |
 |---|---|
 | **Jazyk** | čeština / English / Deutsch / Italiano / Português / Español / Tiếng Việt (displej i web). Jmeniny jsou jen česky, státní svátky se překládají |
-| **WiFi** | síť ze seznamu nalezených, heslo |
+| **WiFi** | síť ze seznamu nalezených, heslo; volitelně **záložní síť** (SSID a heslo) |
 | **Poloha** | souřadnice, nebo kliknutí do mapy (OpenStreetMap) či vyhledání adresy. Mapa jde jen tehdy, když je telefon online (v domácí síti). Při kliknutí se sama vybere nejbližší stanice ČHMI. Tlačítko **📍 Moje poloha** dá na stránce `http://` (zařízení) jen přibližnou polohu podle IP adresy – zpřesni ji kliknutím do mapy nebo adresou. Podle této polohy se počítá radar letadel, meteoradar i předpověď Open-Meteo |
 | **Obrazovky** | které obrazovky se zobrazují a **v jakém pořadí** (přetažením za úchyt ☰), dosah radaru letadel (10–100 km), poloměr meteoradaru (25–200 km), automatické přepínání (vypnuto / 10–60 s; po stisku tlačítka minutu pauza), podklad mapy pro oba radary (žádný / hranice a města / hranice, řeky a města) |
 | **Detail letadla** | které údaje se zobrazí (logo, název společnosti, trasa, typ a registrace, výška v m, ft a FL, rychlost a kurz, vzdálenost a směr, pořadí), automatické přepínání letadel v dosahu (vypnuto / každých 3–30 s), jednotky rychlosti (km/h, kt, mph), zobrazení trasy (IATA PRG → LHR / ICAO LKPR → EGLL / město / název letiště) |
@@ -72,10 +74,11 @@ Když se zařízení po zapnutí třikrát nepřipojí k uložené WiFi (asi 1 m
 Tlačítko **Uložit a restartovat** uloží nastavení a restartuje zařízení. Stránka počká, až zařízení znovu naběhne (pár sekund), a sama se vrátí do nastavení; při zapnutém hesle ukáže, pod jakým jménem se přihlásit. Při prvním nastavení přes hotspot se zařízení přesune do domácí sítě a stránku stačí zavřít.
 
 **Jas a pin podsvícení:**
-- **Modul s pinem BL/BLK:** připoj ho na volný GPIO (u C3 5, 6, 7, 20 nebo 21, u S3 5–9 nebo 11–13) a vyber ho v nastavení. Jas se pak řídí PWM podsvícením.
+- **Modul s pinem BL/BLK:** připoj ho na volný GPIO (u C3 5, 6, 7, 20 nebo 21, u S3 5–9 nebo 11–13) a vyber ho v nastavení. Jas se pak řídí PWM podsvícením. Displej 2,1″ (GC9B72) pin BL má, ve variantě `esp32s3_360` je výchozí GPIO 5.
 - **Modul bez pinu BL** (většina 7pinových): podsvícení svítí stále a ztmavuje se jen obraz. Černé pozadí proto dál slabě prosvítá.
 
 **Systémové informace** (`http://<IP zařízení>/system`) se obnovují každé 3 s. Ukazují:
+- desku a displej, pro které je firmware sestavený (např. ESP32-S3 Super Mini, GC9B72 2,1" 360x360; v JSON `board` a `display`),
 - teplotu čipu, vytížení CPU, RAM (volno, minimum, největší blok) a flash,
 - WiFi (signál, kanál, IP), dobu běhu a důvod posledního restartu,
 - stav všech zdrojů dat (ADS-B, předpověď, meteoradar, loga, trasy, cena elektřiny), nejlevnější okna, zajímavá letadla v dosahu, NTP a aktualizací, aktuální motiv displeje (světlý / tmavý, dnešní východ a západ slunce),
@@ -99,12 +102,13 @@ Do [`CHANGELOG.md`](CHANGELOG.md) a [`CHANGELOG.en.md`](CHANGELOG.en.md) zapiš 
 
 | Soubor | K čemu |
 |---|---|
-| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: složka `esp32-c3/` s `firmware-full-ESP32-C3-vX.Y.Z.bin` pro první nahrání přes USB (adresa `0x0`), návodem `NAHRANI.txt` a složkou `arduino/firmware/` pro Arduino IDE (s vloženou verzí a deskou) |
-| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: totéž pro S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
-| `esp32-s3-360-vX.Y.Z.zip` | ESP32-S3 s displejem 2,1" 360×360 (GC9B72): totéž (`firmware-full-ESP32-S3-360-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
-| `firmware-ota-ESP32-C3-vX.Y.Z.bin` | ESP32-C3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
-| `firmware-ota-ESP32-S3-vX.Y.Z.bin` | ESP32-S3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
-| `firmware-ota-ESP32-S3-360-vX.Y.Z.bin` | ESP32-S3 s displejem 2,1": aktualizace přes WiFi (OTA) |
+| `esp32-c3-gc9a01-vX.Y.Z.zip` | ESP32-C3: složka `esp32-c3-gc9a01/` s `firmware-full-ESP32-C3-GC9A01-vX.Y.Z.bin` pro první nahrání přes USB (adresa `0x0`), návodem `NAHRANI.txt` a složkou `arduino/firmware/` pro Arduino IDE (s vloženou verzí a deskou) |
+| `esp32-s3-gc9a01-vX.Y.Z.zip` | ESP32-S3: totéž pro S3 (`firmware-full-ESP32-S3-GC9A01-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
+| `esp32-s3-gc9b72-vX.Y.Z.zip` | ESP32-S3 s displejem 2,1" 360×360 (GC9B72): totéž (`firmware-full-ESP32-S3-GC9B72-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
+| `firmware-ota-ESP32-C3-GC9A01-vX.Y.Z.bin` | ESP32-C3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
+| `firmware-ota-ESP32-S3-GC9A01-vX.Y.Z.bin` | ESP32-S3: aktualizace přes WiFi (OTA), stahují si ho zařízení sama |
+| `firmware-ota-ESP32-S3-GC9B72-vX.Y.Z.bin` | ESP32-S3 s displejem 2,1": aktualizace přes WiFi (OTA) |
+| `firmware-ota-ESP32-C3-vX.Y.Z.bin`, `firmware-ota-ESP32-S3-vX.Y.Z.bin`, `firmware-ota-ESP32-S3-360-vX.Y.Z.bin` | přechodné kopie se starými názvy (bez displeje) pro zařízení s verzí do v0.22.x, která hledají jen tyto názvy. Po aktualizaci už stahují soubory s displejem v názvu. |
 
 Ruční push tagu `vX.Y.Z` funguje taky. Každý push do `main` se automaticky zkusí přeložit. Před překladem běží kontroly, které při chybě vydání zastaví:
 - `tools/check_web_js.py` – syntaxe JavaScriptu webových stránek ve všech 7 jazycích (chybný znak v překladu by rozbil mapu a ovládání),
@@ -128,13 +132,13 @@ Ruční push tagu `vX.Y.Z` funguje taky. Každý push do `main` se automaticky z
 
 **ESP32-S3:** zapojení je stejné jako u C3, jen RST displeje jde na GPIO 2. Na GPIO 0 je u S3 tlačítko BOOT a jeho stisk by displej resetoval. Podsvícení nedávej na GPIO 19/20, ty patří USB.
 
-**ESP32-S3 s kulatým displejem 2,1" 360×360 (řadič GC9B72, modul s piny GND VCC SCL SDA RST DC CS BL SDO TE):** stejné zapojení jako u S3 výše, navíc **BL → GPIO 5** (výchozí pin podsvícení, jas se řídí PWM podle denní doby). SDO a TE se nezapojují. Je to samostatné sestavení (`esp32s3_360`, balíček `esp32-s3-360-…`): obrazovky se kreslí v 240×240 a při odeslání na displej se zvětší 1,5× s vyhlazením, takže rozvržení zůstává stejné. SPI displeje běží na 40 MHz.
+**ESP32-S3 s kulatým displejem 2,1" 360×360 (řadič GC9B72, modul s piny GND VCC SCL SDA RST DC CS BL SDO TE):** stejné zapojení jako u S3 výše, navíc **BL → GPIO 5** (výchozí pin podsvícení, jas se řídí PWM podle denní doby). SDO a TE se nezapojují. Je to samostatné sestavení (`esp32s3_360`, balíček `esp32-s3-gc9b72-…`): obrazovky se kreslí v 240×240 a při odeslání na displej se zvětší 1,5× s vyhlazením, takže rozvržení zůstává stejné. SPI displeje běží na 40 MHz.
 
 Piny a další rozdíly desek jsou ve `firmware/board.h`, konfigurace displeje ve `firmware/display.h`.
 
 ### Rozdíly ESP32-C3 a ESP32-S3
 
-Kód je společný, deska se pozná při sestavení podle čipu (PlatformIO `esp32c3` / `esp32s3`, v Arduino IDE podle vybrané desky).
+Kód je společný, deska se pozná při sestavení podle čipu (PlatformIO `esp32c3` / `esp32s3`, v Arduino IDE podle vybrané desky). Displej 2,1″ GC9B72 má vlastní sestavení `esp32s3_360` (makro `FW_BOARD_ESP32S3_360`).
 
 | | ESP32-C3 Super Mini | ESP32-S3 Super Mini |
 |---|---|---|
@@ -144,7 +148,7 @@ Kód je společný, deska se pozná při sestavení podle čipu (PlatformIO `esp
 | Vlastní přijímač letadel | každých 5 s | každé 2 s |
 | Cache tras letadel | 6 | 12 |
 | Vysílací výkon WiFi | snížený (špatná anténa) | plný |
-| Soubory v Release | `esp32-c3-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-C3-vX.Y.Z.bin` | `esp32-s3-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-S3-vX.Y.Z.bin` |
+| Soubory v Release | `esp32-c3-gc9a01-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-C3-GC9A01-vX.Y.Z.bin` | `esp32-s3-gc9a01-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-S3-GC9A01-vX.Y.Z.bin` |
 
 Sestavení S3 je pro běžnou variantu se 4 MB flash a 2 MB PSRAM (čip ESP32-S3FH4R2) a funguje i na deskách s větší flash. Veřejná API letadel (15 s), radar ČHMI (5 min) a počasí (10 min) se stahují stejně často na obou deskách, častěji data nevycházejí nebo to API nedovolí.
 
@@ -158,15 +162,15 @@ Super Mini a displeje 1,28" GC9A01 a 2,1" GC9B72, náhledy a návod na sestaven�
 
 ## První nahrání přes USB
 
-**A) Hotový obraz z Release (nejjednodušší).** Stáhni balíček pro svou desku, `esp32-c3-vX.Y.Z.zip` nebo `esp32-s3-vX.Y.Z.zip`, rozbal ho a soubor `firmware-full-ESP32-C3-vX.Y.Z.bin` nebo `firmware-full-ESP32-S3-vX.Y.Z.bin` nahraj na adresu `0x0` v prohlížeči přes https://espressif.github.io/esptool-js/, nebo příkazem:
+**A) Hotový obraz z Release (nejjednodušší).** Stáhni balíček pro svou desku, `esp32-c3-gc9a01-vX.Y.Z.zip` nebo `esp32-s3-gc9a01-vX.Y.Z.zip`, rozbal ho a soubor `firmware-full-ESP32-C3-GC9A01-vX.Y.Z.bin` nebo `firmware-full-ESP32-S3-GC9A01-vX.Y.Z.bin` nahraj na adresu `0x0` v prohlížeči přes https://espressif.github.io/esptool-js/, nebo příkazem:
 
 ```bash
-esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full-ESP32-C3-vX.Y.Z.bin   # ESP32-C3
-esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z.bin   # ESP32-S3
-esptool.py --chip esp32s3 write_flash 0x0 esp32-s3-360/firmware-full-ESP32-S3-360-vX.Y.Z.bin   # ESP32-S3 + 2,1" GC9B72
+esptool.py --chip esp32c3 write_flash 0x0 esp32-c3-gc9a01/firmware-full-ESP32-C3-GC9A01-vX.Y.Z.bin   # ESP32-C3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3-gc9a01/firmware-full-ESP32-S3-GC9A01-vX.Y.Z.bin   # ESP32-S3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3-gc9b72/firmware-full-ESP32-S3-GC9B72-vX.Y.Z.bin   # ESP32-S3 + 2,1" GC9B72
 ```
 
-**B) Arduino IDE.** Stáhni z Release balíček pro svou desku (`esp32-c3-vX.Y.Z.zip`, `esp32-s3-vX.Y.Z.zip` nebo `esp32-s3-360-vX.Y.Z.zip` pro displej 2,1"), rozbal ho a otevři `arduino/firmware/firmware.ino`. Při výběru jiné desky v Arduino IDE překlad skončí chybou s popisem, co vybrat. Kód je v `.cpp`/`.h` souborech ve stejné složce. Soubor `fw_version.h` nese číslo verze, takže fungují i automatické aktualizace.
+**B) Arduino IDE.** Stáhni z Release balíček pro svou desku (`esp32-c3-gc9a01-vX.Y.Z.zip`, `esp32-s3-gc9a01-vX.Y.Z.zip` nebo `esp32-s3-gc9b72-vX.Y.Z.zip` pro displej 2,1"), rozbal ho a otevři `arduino/firmware/firmware.ino`. Při výběru jiné desky v Arduino IDE překlad skončí chybou s popisem, co vybrat. Kód je v `.cpp`/`.h` souborech ve stejné složce. Soubor `fw_version.h` nese číslo verze, takže fungují i automatické aktualizace.
 - Deska (esp32 od Espressif 2.0.17): **ESP32C3 Dev Module**, *USB CDC On Boot: Enabled*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - Pro ESP32-S3: **ESP32S3 Dev Module**, *USB CDC On Boot: Enabled*, *Flash Size: 4MB*, *PSRAM: QSPI PSRAM*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - Knihovny: **LovyanGFX 1.2.7**, **ArduinoJson 7.2.1**, **PNGdec 1.1.7**.
@@ -225,8 +229,8 @@ Všechny jsou zdarma a bez registrace.
 | `docs/i18n/navod.<jazyk>.json` | překlady návodu (en, de, it, pt, es, vi) po odstavcích, klíčem je český text |
 | `tools/make_docs.py` | sestaví `docs/navod.html` (všechny jazyky + přepínač) a vypíše odstavce bez překladu; `--dump` vypíše české bloky |
 | `CHANGELOG.md`, `CHANGELOG.en.md`, `tools/release_notes.py` | poznámky k vydáním (novinky, vylepšení, opravy chyb), z nichž se skládá text GitHub Release. Po změně CHANGELOGu v `main` workflow `.github/workflows/release-notes.yml` sám přepíše text už vydaných verzí |
-| `firmware/board.h` | rozdíly desek ESP32-C3 / ESP32-S3 (piny, tlačítko, limity, soubor pro OTA) |
-| `firmware/display.h` | konfigurace displeje |
+| `firmware/board.h` | rozdíly desek ESP32-C3 / ESP32-S3 / ESP32-S3 s displejem 2,1″ (piny, tlačítko, limity, soubor pro OTA) |
+| `firmware/display.h` | konfigurace displeje (GC9A01, nebo GC9B72 včetně jeho inicializace) |
 | `firmware/fonts_cz.h` | písmo s diakritikou, generuje `tools/make_fonts.py` |
 | `firmware/mapdata.h` | obrysová mapa, generuje `tools/make_map.py` |
 | `firmware/namedays.h` | česká jména v kalendáři |
@@ -252,6 +256,6 @@ Na stránce Systém sleduj u RAM hodnotu **minimum**. Když zůstává nad ~15 k
 
 - **Sériová linka (115200)** vypisuje stav WiFi, OTA, počet letadel, snímky radaru, trasy a loga a všechny veličiny ČHMI (kód, čas, hodnota).
 - **Chybí hodnota z ČHMI stanice:** zkontroluj ve výpisu kód veličiny a případně ho uprav nahoře v `main.cpp` (`EL_TEMP`, `EL_HUM`, …).
-- **Barvy jsou obrácené:** přepni `cfg.invert` v `display.h`.
+- **Barvy jsou obrácené:** přepni `cfg.invert` v `display.h`. U displeje 2,1″ (GC9B72) je výchozí `false`; prohozenou červenou a modrou opraví `cfg.rgb_order`.
 - **Nejde se přihlásit do webu:** podrž BOOT 5 s, připoj se k hotspotu `Letadla-XXXX`, otevři http://192.168.4.1 (bez hesla), zaškrtni „Zrušit heslo“ a ulož. Tam uvidíš i uložené jméno.
 - **Záloha před přeflashováním:** stránka Systém → „Stáhnout zálohu“ (s hesly), po nahrání firmwaru „Obnovit ze souboru“.

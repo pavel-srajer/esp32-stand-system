@@ -3,13 +3,15 @@ name: Firmware
 # Každý push / PR: kontrolní build.
 # Nová verze: změň soubor VERSION (např. 0.2.0) a pushni do main – workflow
 # vytvoří tag v0.2.0 a GitHub Release se soubory roztříděnými podle desky:
-#   esp32-c3-v0.2.0.zip / esp32-s3-v0.2.0.zip / esp32-s3-360-v0.2.0.zip – složka esp32-c3/,
-#       esp32-s3/ resp. esp32-s3-360/ (S3 s displejem 2,1" 360×360 GC9B72)
-#       s firmware-full-ESP32-C3-v0.2.0.bin resp. ...-ESP32-S3-... / ...-ESP32-S3-360-...
-#       (první nahrání přes USB na 0x0), NAHRANI.txt a složkou arduino/firmware/ pro Arduino IDE
-#       (s verzí a deskou)
-#   firmware-ota-ESP32-C3-v0.2.0.bin, firmware-ota-ESP32-S3-v0.2.0.bin a
-#       firmware-ota-ESP32-S3-360-v0.2.0.bin – aktualizace přes WiFi, stahují si je zařízení sama
+# Názvy obsahují desku i displej (GC9A01 1,28" / GC9B72 2,1"):
+#   esp32-c3-gc9a01-v0.2.0.zip / esp32-s3-gc9a01-v0.2.0.zip / esp32-s3-gc9b72-v0.2.0.zip – složka
+#       se stejným názvem s firmware-full-ESP32-C3-GC9A01-v0.2.0.bin resp. ...-ESP32-S3-GC9A01-...
+#       / ...-ESP32-S3-GC9B72-... (první nahrání přes USB na 0x0), NAHRANI.txt a složkou
+#       arduino/firmware/ pro Arduino IDE (s verzí a deskou)
+#   firmware-ota-ESP32-C3-GC9A01-v0.2.0.bin, firmware-ota-ESP32-S3-GC9A01-v0.2.0.bin a
+#       firmware-ota-ESP32-S3-GC9B72-v0.2.0.bin – aktualizace přes WiFi, stahují si je zařízení sama
+#   firmware-ota-ESP32-C3-v0.2.0.bin, firmware-ota-ESP32-S3-v0.2.0.bin, firmware-ota-ESP32-S3-360-…
+#       – přechodné kopie se starými názvy pro zařízení do v0.22.x (hledají jen tyto názvy)
 # Text vydání (novinky, vylepšení, opravy chyb česky i anglicky) se bere z CHANGELOG.md
 # a CHANGELOG.en.md – bez poznámek k nové verzi se vydání nevytvoří (tools/release_notes.py).
 # Funguje i ruční push tagu vX.Y.Z.
@@ -99,17 +101,19 @@ jobs:
         run: |
           BOOT_APP0=$(find ~/.platformio/packages/framework-arduinoespressif32 -name boot_app0.bin | head -1)
           mkdir -p dist boards
-          # env:složka:název v souborech:čip:popis desky:řádky návodu pro čip:řádky pro displej:RST displeje:tlačítko BOOT
-          for E in "esp32c3:esp32-c3:ESP32-C3:esp32c3:ESP32-C3 Super Mini:C3:D240:GPIO 0:GPIO 9" \
-                   "esp32s3:esp32-s3:ESP32-S3:esp32s3:ESP32-S3 Super Mini:S3:D240:GPIO 2:GPIO 0" \
-                   "esp32s3_360:esp32-s3-360:ESP32-S3-360:esp32s3:ESP32-S3 Super Mini + GC9B72 360x360:S3:D360:GPIO 2:GPIO 0"; do
-            IFS=: read -r ENV DIR NAME CHIP BOARD KEEP DISP RST BTN <<< "$E"
+          # env:složka:název v souborech:starý název OTA (do v0.22.x):čip:popis desky:řádky návodu pro čip:řádky pro displej:RST displeje:tlačítko BOOT
+          for E in "esp32c3:esp32-c3-gc9a01:ESP32-C3-GC9A01:ESP32-C3:esp32c3:ESP32-C3 Super Mini + GC9A01 240x240:C3:D240:GPIO 0:GPIO 9" \
+                   "esp32s3:esp32-s3-gc9a01:ESP32-S3-GC9A01:ESP32-S3:esp32s3:ESP32-S3 Super Mini + GC9A01 240x240:S3:D240:GPIO 2:GPIO 0" \
+                   "esp32s3_360:esp32-s3-gc9b72:ESP32-S3-GC9B72:ESP32-S3-360:esp32s3:ESP32-S3 Super Mini + GC9B72 360x360:S3:D360:GPIO 2:GPIO 0"; do
+            IFS=: read -r ENV DIR NAME LEGACY CHIP BOARD KEEP DISP RST BTN <<< "$E"
             # řádky šablon s předponou "C3|", "S3|", "D240|" nebo "D360|" platí jen pro danou desku/displej
             PICK=(-e "/^[A-Z0-9]*|/{/^\($KEEP\|$DISP\)|/!d}" -e "s/^\($KEEP\|$DISP\)|//")
             B=.pio/build/$ENV
             OTA=firmware-ota-$NAME-$VER.bin
             mkdir -p boards/$DIR
             cp $B/firmware.bin dist/$OTA
+            # přechodně i pod starým názvem: zařízení do v0.22.x hledají firmware-ota-<deska>-<verze>.bin
+            cp $B/firmware.bin dist/firmware-ota-$LEGACY-$VER.bin
             cp $B/firmware.bin boards/$DIR/$OTA
             FULL=firmware-full-$NAME-$VER.bin
             python -m esptool --chip $CHIP merge_bin -o boards/$DIR/$FULL \
@@ -133,16 +137,16 @@ jobs:
       # sestavení ke stažení z Actions: každá deska jako samostatná složka
       - uses: actions/upload-artifact@v4
         with:
-          name: esp32-c3
-          path: boards/esp32-c3/
+          name: esp32-c3-gc9a01
+          path: boards/esp32-c3-gc9a01/
       - uses: actions/upload-artifact@v4
         with:
-          name: esp32-s3
-          path: boards/esp32-s3/
+          name: esp32-s3-gc9a01
+          path: boards/esp32-s3-gc9a01/
       - uses: actions/upload-artifact@v4
         with:
-          name: esp32-s3-360
-          path: boards/esp32-s3-360/
+          name: esp32-s3-gc9b72
+          path: boards/esp32-s3-gc9b72/
 
       - name: GitHub Release
         if: steps.ver.outputs.release == '1'

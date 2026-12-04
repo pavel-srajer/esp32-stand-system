@@ -32,7 +32,7 @@ Everything is controlled with one **BOOT** button soldered on the board (GPIO 9 
 | **Cheap electricity** | up to 3 cheapest windows from your settings (e.g. washer 2 h between 8–22, car 4 h overnight): time from–to, today/tomorrow, average price. A window running right now is green (off by default) | – |
 | **Note** | your own text from the System page with optional text and background colour, size, bold, italic, underline and blinking. The text wraps to fit the circle (off by default) | stops blinking |
 
-- After power-on a **splash screen** with the firmware version is shown for 3 s. WiFi is already connecting meanwhile.
+- After power-on a **splash screen** with the firmware version, the board (ESP32-C3 / S3 Super Mini) and the display (e.g. “GC9B72 2.1" 360x360”) is shown for 3 s. WiFi is already connecting meanwhile.
 - Aircraft colours by altitude: green < 900 m, yellow < 3 km, orange < 6 km, pink < 9 km, blue higher, grey = on the ground.
 - A **red dot** at the top means WiFi is not connected.
 - **Day and night theme** (set on the web): during the day, selected screens such as Aircraft detail can switch to a white background with dark text. Colours are darkened to stay readable on white and airline logos are drawn without a black background. Switching is manual, by time, or by sunrise and sunset.
@@ -49,14 +49,16 @@ Settings are stored in flash and survive updates. You can open them later:
 - in the browser at the **device IP address** (shown at the bottom of the Clock screen),
 - or by holding the button for 5 s, which starts the hotspot again.
 
-If the device fails to connect to the saved WiFi three times after power-on (about 1 min), it switches to the hotspot by itself. If nobody changes anything in the hotspot for 5 minutes, it tries the saved WiFi again.
+If the device fails to connect to the saved WiFi three times after power-on (about 1 min, about 2 min with a backup network), it switches to the hotspot by itself. If nobody changes anything in the hotspot for 5 minutes, it tries the saved WiFi again.
+
+**Backup WiFi:** besides the main network the settings can store a second one (e.g. your phone's hotspot). When the main network is not available the device connects to the backup one; if that fails too, it keeps trying them in turn. While on the backup network it checks every 15 minutes whether the main one is visible again and switches back if so. Empty backup network name = no backup. After an update the network saved so far stays the main one.
 
 ## Web settings
 
 | Section | What you set there |
 |---|---|
 | **Language** | čeština / English / Deutsch / Italiano / Português / Español / Tiếng Việt (display and web). Name days are Czech only, public holidays are translated |
-| **WiFi** | network from the list of found ones, password |
+| **WiFi** | network from the list of found ones, password; optionally a **backup network** (SSID and password) |
 | **Location** | coordinates, or a click on the map (OpenStreetMap) or an address search. The map only works when the phone is online (in your home network). The nearest ČHMI station is selected automatically. The **📍 My location** button can only give an approximate location from the IP address on the device’s `http://` page – refine it on the map or with an address. The aircraft radar, weather radar and Open-Meteo forecast are all computed for this location |
 | **Screens** | which screens are shown and **in what order** (drag by the ☰ handle), aircraft radar range (10–100 km), weather radar radius (25–200 km), automatic rotation (off / 10–60 s; a button press pauses it for a minute), map background for both radars (none / borders and cities / borders, rivers and cities) |
 | **Aircraft detail** | which items are shown (logo, airline name, route, type and registration, altitude in m, ft and FL, speed and track, distance and direction, number), automatic cycling of aircraft in range (off / every 3–30 s), speed units (km/h, kt, mph), route format (IATA PRG → LHR / ICAO LKPR → EGLL / city / airport name) |
@@ -74,10 +76,11 @@ If the device fails to connect to the saved WiFi three times after power-on (abo
 **Save and restart** stores the settings and restarts the device. The page waits until the device is back up (a few seconds) and returns to the settings by itself; with a password set it shows the user name to log in with. During the first setup through the hotspot the device moves to your home network and you can simply close the page.
 
 **Brightness and backlight pin:**
-- **Module with a BL/BLK pin:** connect it to a free GPIO (on the C3 5, 6, 7, 20 or 21, on the S3 5–9 or 11–13) and select it in the settings. Brightness is then controlled by PWM on the backlight.
+- **Module with a BL/BLK pin:** connect it to a free GPIO (on the C3 5, 6, 7, 20 or 21, on the S3 5–9 or 11–13) and select it in the settings. Brightness is then controlled by PWM on the backlight. The 2.1″ display (GC9B72) has a BL pin; in the `esp32s3_360` build it defaults to GPIO 5.
 - **Module without a BL pin** (most 7-pin ones): the backlight is always on and only the image is dimmed. A black background therefore still glows slightly.
 
 **System information** (`http://<device IP>/system`) refreshes every 3 s. It shows:
+- the board and display the firmware is built for (e.g. ESP32-S3 Super Mini, GC9B72 2.1" 360x360; `board` and `display` in the JSON),
 - chip temperature, CPU load, RAM (free, minimum, largest block) and flash,
 - WiFi (signal, channel, IP), uptime and the reason for the last restart,
 - the status of all data sources (ADS-B, forecast, weather radar, logos, routes, electricity price), cheapest windows, interesting aircraft in range, NTP and updates, the current display theme (light / dark, today’s sunrise and sunset),
@@ -101,12 +104,13 @@ Write the notes for the new version into [`CHANGELOG.md`](CHANGELOG.md) and [`CH
 
 | File | Purpose |
 |---|---|
-| `esp32-c3-vX.Y.Z.zip` | ESP32-C3: folder `esp32-c3/` with `firmware-full-ESP32-C3-vX.Y.Z.bin` for the first flash over USB (address `0x0`), the guide `NAHRANI.txt` and the `arduino/firmware/` folder for the Arduino IDE (with the version and board included) |
-| `esp32-s3-vX.Y.Z.zip` | ESP32-S3: the same for the S3 (`firmware-full-ESP32-S3-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
-| `esp32-s3-360-vX.Y.Z.zip` | ESP32-S3 with the 2.1" 360×360 display (GC9B72): the same (`firmware-full-ESP32-S3-360-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
-| `firmware-ota-ESP32-C3-vX.Y.Z.bin` | ESP32-C3: update over WiFi (OTA), the devices fetch it themselves |
-| `firmware-ota-ESP32-S3-vX.Y.Z.bin` | ESP32-S3: update over WiFi (OTA), the devices fetch it themselves |
-| `firmware-ota-ESP32-S3-360-vX.Y.Z.bin` | ESP32-S3 with the 2.1" display: update over WiFi (OTA) |
+| `esp32-c3-gc9a01-vX.Y.Z.zip` | ESP32-C3: folder `esp32-c3-gc9a01/` with `firmware-full-ESP32-C3-GC9A01-vX.Y.Z.bin` for the first flash over USB (address `0x0`), the guide `NAHRANI.txt` and the `arduino/firmware/` folder for the Arduino IDE (with the version and board included) |
+| `esp32-s3-gc9a01-vX.Y.Z.zip` | ESP32-S3: the same for the S3 (`firmware-full-ESP32-S3-GC9A01-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
+| `esp32-s3-gc9b72-vX.Y.Z.zip` | ESP32-S3 with the 2.1" 360×360 display (GC9B72): the same (`firmware-full-ESP32-S3-GC9B72-vX.Y.Z.bin`, `NAHRANI.txt`, `arduino/firmware/`) |
+| `firmware-ota-ESP32-C3-GC9A01-vX.Y.Z.bin` | ESP32-C3: update over WiFi (OTA), the devices fetch it themselves |
+| `firmware-ota-ESP32-S3-GC9A01-vX.Y.Z.bin` | ESP32-S3: update over WiFi (OTA), the devices fetch it themselves |
+| `firmware-ota-ESP32-S3-GC9B72-vX.Y.Z.bin` | ESP32-S3 with the 2.1" display: update over WiFi (OTA) |
+| `firmware-ota-ESP32-C3-vX.Y.Z.bin`, `firmware-ota-ESP32-S3-vX.Y.Z.bin`, `firmware-ota-ESP32-S3-360-vX.Y.Z.bin` | temporary copies under the old names (without the display) for devices on versions up to v0.22.x, which only look for these names. After updating they download the files with the display in the name. |
 
 Pushing a `vX.Y.Z` tag by hand works too. Every push to `main` is built automatically. Before the build, checks run that stop the release on error:
 - `tools/check_web_js.py` – JavaScript syntax of the web pages in all 7 languages (a wrong character in a translation would break the map and controls),
@@ -130,13 +134,13 @@ Pushing a `vX.Y.Z` tag by hand works too. Every push to `main` is built automati
 
 **ESP32-S3:** the wiring is the same as on the C3, only the display RST goes to GPIO 2. On the S3, GPIO 0 is the BOOT button and pressing it would reset the display. Do not put the backlight on GPIO 19/20, those belong to USB.
 
-**ESP32-S3 with the round 2.1" 360×360 display (GC9B72 controller, module with pins GND VCC SCL SDA RST DC CS BL SDO TE):** same wiring as the S3 above, plus **BL → GPIO 5** (default backlight pin, brightness is PWM-controlled by time of day). SDO and TE stay unconnected. It is a separate build (`esp32s3_360`, package `esp32-s3-360-…`): the screens are drawn at 240×240 and enlarged 1.5× with smoothing when sent to the display, so the layout stays the same. The display SPI runs at 40 MHz.
+**ESP32-S3 with the round 2.1" 360×360 display (GC9B72 controller, module with pins GND VCC SCL SDA RST DC CS BL SDO TE):** same wiring as the S3 above, plus **BL → GPIO 5** (default backlight pin, brightness is PWM-controlled by time of day). SDO and TE stay unconnected. It is a separate build (`esp32s3_360`, package `esp32-s3-gc9b72-…`): the screens are drawn at 240×240 and enlarged 1.5× with smoothing when sent to the display, so the layout stays the same. The display SPI runs at 40 MHz.
 
 Pins and other board differences are in `firmware/board.h`, the display configuration in `firmware/display.h`.
 
 ### ESP32-C3 vs. ESP32-S3
 
-The code is shared; the board is detected at build time from the chip (PlatformIO `esp32c3` / `esp32s3`, in the Arduino IDE from the selected board).
+The code is shared; the board is detected at build time from the chip (PlatformIO `esp32c3` / `esp32s3`, in the Arduino IDE from the selected board). The 2.1″ GC9B72 display has its own build `esp32s3_360` (macro `FW_BOARD_ESP32S3_360`).
 
 | | ESP32-C3 Super Mini | ESP32-S3 Super Mini |
 |---|---|---|
@@ -146,7 +150,7 @@ The code is shared; the board is detected at build time from the chip (PlatformI
 | Own aircraft receiver | every 5 s | every 2 s |
 | Flight route cache | 6 | 12 |
 | WiFi TX power | reduced (poor antenna) | full |
-| Release files | `esp32-c3-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-C3-vX.Y.Z.bin` | `esp32-s3-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-S3-vX.Y.Z.bin` |
+| Release files | `esp32-c3-gc9a01-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-C3-GC9A01-vX.Y.Z.bin` | `esp32-s3-gc9a01-vX.Y.Z.zip`, OTA `firmware-ota-ESP32-S3-GC9A01-vX.Y.Z.bin` |
 
 The S3 build targets the common variant with 4 MB flash and 2 MB PSRAM (ESP32-S3FH4R2 chip) and also works on boards with more flash. Public aircraft APIs (15 s), the ČHMI radar (5 min) and weather (10 min) are fetched equally often on both boards, because the data is not published more often or the APIs do not allow it.
 
@@ -160,15 +164,15 @@ ready STL files for the ESP32-C3 and ESP32-S3 Super Mini with the 1.28" GC9A01 a
 
 ## First flash over USB
 
-**A) Prebuilt image from a Release (easiest).** Download the package for your board, `esp32-c3-vX.Y.Z.zip` or `esp32-s3-vX.Y.Z.zip`, unzip it and flash `firmware-full-ESP32-C3-vX.Y.Z.bin` or `firmware-full-ESP32-S3-vX.Y.Z.bin` to address `0x0` in the browser via https://espressif.github.io/esptool-js/, or with:
+**A) Prebuilt image from a Release (easiest).** Download the package for your board, `esp32-c3-gc9a01-vX.Y.Z.zip` or `esp32-s3-gc9a01-vX.Y.Z.zip`, unzip it and flash `firmware-full-ESP32-C3-GC9A01-vX.Y.Z.bin` or `firmware-full-ESP32-S3-GC9A01-vX.Y.Z.bin` to address `0x0` in the browser via https://espressif.github.io/esptool-js/, or with:
 
 ```bash
-esptool.py --chip esp32c3 write_flash 0x0 esp32-c3/firmware-full-ESP32-C3-vX.Y.Z.bin   # ESP32-C3
-esptool.py --chip esp32s3 write_flash 0x0 esp32-s3/firmware-full-ESP32-S3-vX.Y.Z.bin   # ESP32-S3
-esptool.py --chip esp32s3 write_flash 0x0 esp32-s3-360/firmware-full-ESP32-S3-360-vX.Y.Z.bin   # ESP32-S3 + 2.1" GC9B72
+esptool.py --chip esp32c3 write_flash 0x0 esp32-c3-gc9a01/firmware-full-ESP32-C3-GC9A01-vX.Y.Z.bin   # ESP32-C3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3-gc9a01/firmware-full-ESP32-S3-GC9A01-vX.Y.Z.bin   # ESP32-S3
+esptool.py --chip esp32s3 write_flash 0x0 esp32-s3-gc9b72/firmware-full-ESP32-S3-GC9B72-vX.Y.Z.bin   # ESP32-S3 + 2.1" GC9B72
 ```
 
-**B) Arduino IDE.** Download the package for your board from the Release (`esp32-c3-vX.Y.Z.zip`, `esp32-s3-vX.Y.Z.zip` or `esp32-s3-360-vX.Y.Z.zip` for the 2.1" display), unzip it and open `arduino/firmware/firmware.ino`. If a different board is selected in the Arduino IDE, the build stops with an error saying what to choose. The code is in the `.cpp`/`.h` files in the same folder. `fw_version.h` carries the version number, so automatic updates work too.
+**B) Arduino IDE.** Download the package for your board from the Release (`esp32-c3-gc9a01-vX.Y.Z.zip`, `esp32-s3-gc9a01-vX.Y.Z.zip` or `esp32-s3-gc9b72-vX.Y.Z.zip` for the 2.1" display), unzip it and open `arduino/firmware/firmware.ino`. If a different board is selected in the Arduino IDE, the build stops with an error saying what to choose. The code is in the `.cpp`/`.h` files in the same folder. `fw_version.h` carries the version number, so automatic updates work too.
 - Board (esp32 by Espressif 2.0.17): **ESP32C3 Dev Module**, *USB CDC On Boot: Enabled*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - For the ESP32-S3: **ESP32S3 Dev Module**, *USB CDC On Boot: Enabled*, *Flash Size: 4MB*, *PSRAM: QSPI PSRAM*, *Partition Scheme: Minimal SPIFFS (1.9MB APP with OTA)*, *Flash Mode: DIO*.
 - Libraries: **LovyanGFX 1.2.7**, **ArduinoJson 7.2.1**, **PNGdec 1.1.7**.
@@ -227,8 +231,8 @@ All of them are free and need no registration.
 | `docs/i18n/navod.<lang>.json` | guide translations (en, de, it, pt, es, vi) per paragraph, keyed by the Czech text |
 | `tools/make_docs.py` | builds `docs/navod.html` (all languages + switcher) and lists untranslated paragraphs; `--dump` prints the Czech blocks |
 | `CHANGELOG.md`, `CHANGELOG.en.md`, `tools/release_notes.py` | release notes (new features, improvements, bug fixes) from which the GitHub Release text is built. After a CHANGELOG change in `main` the workflow `.github/workflows/release-notes.yml` rewrites the text of already published versions |
-| `firmware/board.h` | ESP32-C3 / ESP32-S3 differences (pins, button, limits, OTA file) |
-| `firmware/display.h` | display configuration |
+| `firmware/board.h` | ESP32-C3 / ESP32-S3 / ESP32-S3 with 2.1″ display differences (pins, button, limits, OTA file) |
+| `firmware/display.h` | display configuration (GC9A01, or GC9B72 including its init sequence) |
 | `firmware/fonts_cz.h` | font with accents, generated by `tools/make_fonts.py` |
 | `firmware/mapdata.h` | outline map, generated by `tools/make_map.py` |
 | `firmware/namedays.h` | Czech name day calendar |
@@ -254,6 +258,6 @@ On the System page watch the RAM **minimum**. If it stays above ~15 kB, everythi
 
 - **Serial console (115200)** prints WiFi and OTA status, number of aircraft, radar images, routes and logos and all ČHMI quantities (code, time, value).
 - **A ČHMI station value is missing:** check the quantity code in the output and adjust it at the top of `main.cpp` if needed (`EL_TEMP`, `EL_HUM`, …).
-- **Colours are inverted:** toggle `cfg.invert` in `display.h`.
+- **Colours are inverted:** toggle `cfg.invert` in `display.h`. On the 2.1″ display (GC9B72) the default is `false`; swapped red and blue are fixed with `cfg.rgb_order`.
 - **Cannot log in to the web:** hold BOOT for 5 s, connect to the hotspot `Letadla-XXXX`, open http://192.168.4.1 (no password), tick “Remove password” and save. You will also see the saved user name there.
 - **Backup before reflashing:** System page → “Download backup” (with passwords), after flashing use “Restore from file”.

@@ -777,20 +777,68 @@ static void requestPortal() {
   ESP.restart();
 }
 
+// Hlavní a záložní WiFi: když se k jedné nepodaří připojit, zkusí se druhá.
+// Zůstává se u té, která naposledy fungovala. Na záložní síti se jednou za čas
+// ověří, jestli už je hlavní zase vidět, a pokud ano, přepne se zpátky.
+static int sWifiIdx = 0;  // 0 hlavní, 1 záložní síť
+static const uint32_t WIFI_PRIMARY_CHECK_MS = 15 * 60 * 1000UL;
+
+static bool hasBackupWifi() { return gCfg.ssid2.length() > 0 && gCfg.ssid2 != gCfg.ssid; }
+
+static bool wifiTry(int idx) {
+  const String& ssid = idx ? gCfg.ssid2 : gCfg.ssid;
+  const String& pass = idx ? gCfg.pass2 : gCfg.pass;
+  Serial.printf("[WiFi] připojuji k %s%s...\n", ssid.c_str(), idx ? " (záložní)" : "");
+  WiFi.disconnect();
+  WiFi.begin(ssid.c_str(), pass.c_str());
+  if (WIFI_LOW_TX_POWER) WiFi.setTxPower(WIFI_POWER_8_5dBm);
+  uint32_t t0 = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - t0 < 20000) {
+    vTaskDelay(pdMS_TO_TICKS(250));
+    // síť není vidět / špatné heslo: se zálohou nečekat celých 20 s
+    wl_status_t st = WiFi.status();
+    if (hasBackupWifi() && millis() - t0 > 8000 && (st == WL_NO_SSID_AVAIL || st == WL_CONNECT_FAILED)) break;
+  }
+  return WiFi.status() == WL_CONNECTED;
+}
+
 static void ensureWiFi() {
   static bool everConnected = false;
   static int failures = 0;
-  if (WiFi.status() == WL_CONNECTED) return;
-  Serial.printf("[WiFi] připojuji k %s...\n", gCfg.ssid.c_str());
-  WiFi.disconnect();
-  WiFi.begin(gCfg.ssid.c_str(), gCfg.pass.c_str());
-  if (WIFI_LOW_TX_POWER) WiFi.setTxPower(WIFI_POWER_8_5dBm);
-  uint32_t t0 = millis();
-  while (WiFi.status() != WL_CONNECTED && millis() - t0 < 20000) vTaskDelay(pdMS_TO_TICKS(250));
+  static uint32_t lastPrimaryCheck = 0;
   if (WiFi.status() == WL_CONNECTED) {
+    // na záložní síti: je hlavní zase dostupná?
+    if (sWifiIdx == 1 && millis() - lastPrimaryCheck >= WIFI_PRIMARY_CHECK_MS) {
+      lastPrimaryCheck = millis();
+      int n = WiFi.scanNetworks(false, false, false, 300, 0, gCfg.ssid.c_str());
+      bool seen = false;
+      for (int i = 0; i < n; i++)
+        if (WiFi.SSID(i) == gCfg.ssid && WiFi.RSSI(i) > -80) seen = true;
+      WiFi.scanDelete();
+      if (seen) {
+        Serial.println("[WiFi] hlavní síť je zase dostupná – přepínám");
+        if (wifiTry(0)) {
+          sWifiIdx = 0;
+          Serial.printf("[WiFi] OK, IP %s, RSSI %d\n", WiFi.localIP().toString().c_str(), WiFi.RSSI());
+        } else {
+          wifiTry(1);  // zpátky na záložní (jinak to dořeší další průchod)
+        }
+      }
+    }
+    return;
+  }
+  if (!hasBackupWifi()) sWifiIdx = 0;
+  bool ok = wifiTry(sWifiIdx);
+  if (!ok && hasBackupWifi()) {
+    sWifiIdx ^= 1;  // zkusit druhou síť
+    ok = wifiTry(sWifiIdx);
+  }
+  if (ok) {
     everConnected = true;
     failures = 0;
-    Serial.printf("[WiFi] OK, IP %s, RSSI %d\n", WiFi.localIP().toString().c_str(), WiFi.RSSI());
+    lastPrimaryCheck = millis();
+    Serial.printf("[WiFi] OK%s, IP %s, RSSI %d\n", sWifiIdx ? " (záložní síť)" : "",
+                  WiFi.localIP().toString().c_str(), WiFi.RSSI());
   } else {
     Serial.println("[WiFi] nepodařilo se připojit");
     // od zapnutí se ještě nikdy nepřipojilo (špatné heslo, jiná síť...) -> hotspot
@@ -939,6 +987,13 @@ static uint16_t lightColor(uint8_t r8, uint8_t g8, uint8_t b8) {
   float L = (mx + mn) / 2, d = mx - mn;
   float S = d <= 0.001f ? 0 : d / (1 - fabsf(2 * L - 1) + 1e-6f);  // sytost (HSL)
   if (S > 1) S = 1;
+  // tmavé barvy (L < 0,3) jsou na černém pozadí jemné podklady (paprsek radaru, kruhy, sloupce):
+  // ve světlém motivu z nich budou světlé odstíny stejné barvy (obrácený jas HSL, stejný odstín i sytost)
+  if (L < 0.3f) {
+    uint8_t o[3];
+    for (int i = 0; i < 3; i++) o[i] = (uint8_t)constrain(lroundf((c[i] + 1 - 2 * L) * 255), 0L, 255L);
+    return lgfx::color565(o[0], o[1], o[2]);
+  }
   float s[3] = {c[0], c[1], c[2]};
   if (s[0] >= s[1] && s[1] > s[2]) s[1] = s[2] + (s[1] - s[2]) * 0.7f;  // žlutá -> zlatá, ne olivová
   float m = (s[0] + s[1] + s[2]) / 3;
@@ -2915,7 +2970,7 @@ static void drawAirliner(int x, int y, float heading, uint16_t col, float s) {
   tri(w, s * 0.6f, s * 0.38f, s * 0.92f, w, s * 0.85f);
 }
 
-// Úvodní obrazovka po zapnutí (~3 s): otáčející se radar, letadlo, autor a verze
+// Úvodní obrazovka po zapnutí (~3 s): otáčející se radar, letadlo, autor, verze, deska a displej
 static void showSplash(uint32_t ms) {
   const uint16_t RING = rgb(0, 70, 35), SWEEP1 = rgb(0, 45, 20), SWEEP2 = rgb(0, 85, 35);
   const uint16_t AMBER = rgb(255, 190, 60), CLAUDE = rgb(217, 119, 87);
@@ -2949,10 +3004,13 @@ static void showSplash(uint32_t ms) {
       spr.setTextDatum(textdatum_t::middle_center);
       spr.setFont(&fontCZ_16);
       spr.setTextColor(rgb(90, 200, 255));
-      spr.drawString(versionText(), CX, 152);
+      spr.drawString(versionText(), CX, 150);
       spr.setFont(&fontCZ_12);
+      spr.setTextColor(rgb(150, 150, 150));
+      spr.drawString(BOARD_NAME, CX, 170);
+      spr.drawString(sysinfoDisplayName(), CX, 184);
       spr.setTextColor(CLAUDE);
-      spr.drawString("powered by Claude Code", CX, 190);
+      spr.drawString("powered by Claude Code", CX, 204);
     });
     delay(20);
   }
@@ -2962,7 +3020,7 @@ void setup() {
   Serial.begin(115200);
   pinMode(PIN_BUTTON, INPUT_PULLUP);
   attachInterrupt(digitalPinToInterrupt(PIN_BUTTON), buttonIsr, CHANGE);
-  Serial.printf("\nesp32-stand-system %s\n", FW_VERSION);
+  Serial.printf("\nesp32-stand-system %s (%s)\n", FW_VERSION, BOARD_NAME);
 
   tft.init();
   tft.setRotation(0);

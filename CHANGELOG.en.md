@@ -11,10 +11,25 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 ## Upcoming
 
 ### New features
+- **Backup WiFi.** Besides the main network the settings can store a second one (SSID and password). When the main network is not available the device connects to the backup one; while on it, it checks every 15 minutes whether the main one is visible again and switches back. It only falls back to the hotspot when neither works. The network saved so far stays the main one after an update, and the settings backup (with passwords) includes both networks (`ssid2`, `pass2`).
 - **Round display stand** in `hardware/krabicka`: a parametric OpenSCAD model (round bezel on a low base, tilted back), no screws (snap-fit display cover and base cover), raised flexible BOOT and RESET keys in the lid, ready STL files for the ESP32-C3 and ESP32-S3 Super Mini with the 1.28" GC9A01 and 2.1" GC9B72 displays, previews and assembly instructions.
+
+## v0.22.1 – 2026-12-04
+
+### Improvements
+- The splash screen after power-on, the System page and the settings (Firmware section) show the board (ESP32-C3 / S3 Super Mini) and the display (e.g. GC9B72 2.1" 360x360). `/api/status` has `board` and `display` fields.
+- File names in the release now include the display type: packages `esp32-c3-gc9a01-…`, `esp32-s3-gc9a01-…` and `esp32-s3-gc9b72-…`, firmware e.g. `firmware-full-ESP32-S3-GC9B72-vX.Y.Z.bin` and `firmware-ota-ESP32-C3-GC9A01-vX.Y.Z.bin`. Devices on versions up to v0.22.x keep updating: the release also contains the OTA files under the old names.
+
+### Bug fixes
+- Light theme: the rotating sweep of the aircraft radar (and other dark backgrounds such as the radar rings) was drawn dark and looked like a piece of the dark theme on the white background. Dark background colours now become light tints of the same colour in the light theme.
+
+## v0.22.0 – 2026-12-04
+
+### New features
 - **ESP32-S3 Super Mini with a round 2.1" 360×360 display (GC9B72).** New `esp32s3_360` build with its own package `esp32-s3-360-vX.Y.Z.zip` and OTA file `firmware-ota-ESP32-S3-360-vX.Y.Z.bin`. Wiring is the same as for the S3, plus BL on GPIO 5 (default backlight pin, brightness by time of day). The screens are enlarged 1.5× with smoothing. The guide has its own board choice for this variant.
 
 ### Improvements
+- The README and the guide (7 languages) describe the 2.1″ display variant, including wiring, downloads and colour fixes. The guide now says that the weather radar on the ESP32-S3 shows 1 h of precipitation.
 - Releases no longer include the `firmware.bin` copy for ESP32-C3 devices on older versions (up to v0.19.x). Devices from v0.20.0 only download `firmware-ota-<board>-<version>.bin`.
 - Every release has notes (new features, improvements, bug fixes) in Czech and English, taken from this file. After a CHANGELOG change in main, the text of already published versions updates itself (the “Poznámky k vydání” workflow).
 

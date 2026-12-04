@@ -1903,5 +1903,45 @@
   "Tema do ecrã",
   "Tema de la pantalla",
   "Giao diện màn hình"
+ ],
+ "Board": [
+  "Placa",
+  "Placa",
+  "Bo mạch"
+ ],
+ "Display": [
+  "Ecrã",
+  "Pantalla",
+  "Màn hình"
+ ],
+ "display": [
+  "ecrã",
+  "pantalla",
+  "màn hình"
+ ],
+ "backup network": [
+  "rede de reserva",
+  "red de respaldo",
+  "mạng dự phòng"
+ ],
+ "Backup WiFi (optional)": [
+  "WiFi de reserva (opcional)",
+  "WiFi de respaldo (opcional)",
+  "WiFi dự phòng (không bắt buộc)"
+ ],
+ "If the device cannot connect to the main network, it tries this one. Empty name = no backup network.": [
+  "Se o dispositivo não conseguir ligar-se à rede principal, tenta esta. Nome vazio = sem rede de reserva.",
+  "Si el dispositivo no puede conectarse a la red principal, prueba esta. Nombre vacío = sin red de respaldo.",
+  "Nếu thiết bị không kết nối được mạng chính, nó sẽ thử mạng này. Để trống tên = không có mạng dự phòng."
+ ],
+ "Backup network name (SSID)": [
+  "Nome da rede de reserva (SSID)",
+  "Nombre de la red de respaldo (SSID)",
+  "Tên mạng dự phòng (SSID)"
+ ],
+ "Backup network password": [
+  "Palavra-passe da rede de reserva",
+  "Contraseña de la red de respaldo",
+  "Mật khẩu mạng dự phòng"
  ]
 }

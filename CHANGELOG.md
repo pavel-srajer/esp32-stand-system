@@ -11,10 +11,25 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 ## Připravuje se
 
 ### Novinky
+- **Záložní WiFi.** V nastavení lze kromě hlavní sítě uložit i druhou (SSID a heslo). Když hlavní síť není dostupná, zařízení se připojí k záložní; na ní každých 15 minut ověří, jestli už je hlavní zase vidět, a vrátí se na ni. Do hotspotu přejde, až když nejde ani jedna. Dosavadní uložená síť zůstává po aktualizaci hlavní, záloha nastavení (s hesly) obsahuje obě sítě (`ssid2`, `pass2`).
 - **Stojánek s kulatým displejem** ve složce `hardware/krabicka`: parametrický model v OpenSCADu (kulatý rámeček na nízkém podstavci, nakloněný dozadu), bez šroubků (víčko displeje a kryt podstavce na zacvaknutí), vystouplá pružná tlačítka BOOT a RESET ve víku, hotová STL pro ESP32-C3 i ESP32-S3 Super Mini a displeje 1,28" GC9A01 a 2,1" GC9B72, náhledy a návod na sestavení.
+
+## v0.22.1 – 2026-12-04
+
+### Vylepšení
+- Úvodní obrazovka po zapnutí, stránka Systém a nastavení (sekce Firmware) ukazují desku (ESP32-C3 / S3 Super Mini) a displej (např. GC9B72 2,1" 360x360). V `/api/status` jsou pole `board` a `display`.
+- Názvy souborů ve vydání obsahují i typ displeje: balíčky `esp32-c3-gc9a01-…`, `esp32-s3-gc9a01-…` a `esp32-s3-gc9b72-…`, firmware např. `firmware-full-ESP32-S3-GC9B72-vX.Y.Z.bin` a `firmware-ota-ESP32-C3-GC9A01-vX.Y.Z.bin`. Zařízení s verzí do v0.22.x se aktualizují dál: vydání obsahuje i OTA soubory se starými názvy.
+
+### Opravy chyb
+- Světlý motiv: otáčející se paprsek radaru letadel (a další tmavé podklady, např. kruhy radaru) se kreslil tmavě a na bílém pozadí vypadal jako kus tmavého motivu. Tmavé podkladové barvy se teď ve světlém motivu mění na světlé odstíny stejné barvy.
+
+## v0.22.0 – 2026-12-04
+
+### Novinky
 - **ESP32-S3 Super Mini s kulatým displejem 2,1" 360×360 (GC9B72).** Nové sestavení `esp32s3_360` s vlastním balíčkem `esp32-s3-360-vX.Y.Z.zip` a OTA souborem `firmware-ota-ESP32-S3-360-vX.Y.Z.bin`. Zapojení je stejné jako u S3, navíc BL na GPIO 5 (výchozí pin podsvícení, jas podle denní doby). Obrazovky se zvětší 1,5× s vyhlazením. Návod má pro tuto variantu vlastní volbu desky.
 
 ### Vylepšení
+- README a návod (7 jazyků) popisují variantu s displejem 2,1″ včetně zapojení, souborů ke stažení a řešení barev. Návod u meteoradaru nově uvádí, že ESP32-S3 ukazuje srážky za 1 h.
 - Vydání už neobsahuje kopii `firmware.bin` pro ESP32-C3 se starší verzí (do v0.19.x). Zařízení od v0.20.0 stahují jen `firmware-ota-<deska>-<verze>.bin`.
 - Každé vydání má poznámky (novinky, vylepšení, opravy chyb) česky i anglicky, převzaté z tohoto souboru. Po změně CHANGELOGu v main se text už vydaných verzí sám aktualizuje (workflow „Poznámky k vydání“).
 
