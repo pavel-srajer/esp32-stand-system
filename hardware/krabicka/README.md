@@ -10,7 +10,7 @@ tlačítko BOOT se mačká kolíkem nahoře na víku.
 | ![1,28" zezadu](nahled/gc9a01-1.28-zadek.png) | ![2,1" zezadu](nahled/gc9b72-2.1-zadek.png) |
 | ![1,28" řez](nahled/gc9a01-1.28-rez.png) | ![2,1" řez](nahled/gc9b72-2.1-rez.png) |
 
-> Firmware zatím umí jen displej GC9A01 1,28". Krabička pro 2,1" GC9B72 je připravená dopředu.
+> Podpora displeje 2,1" GC9B72 ve firmwaru přibývá v samostatném PR (sestavení `esp32s3_360`).
 
 ## Varianty a rozměry (při náklonu 25°)
 
