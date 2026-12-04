@@ -8,7 +8,7 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
-## Připravuje se
+## v0.23.4 – 2026-12-04
 
 ### Vylepšení
 - Světlý motiv: bledé barevné texty (rychlost, vzdálenost, svátek) mají stejný odstín v plné sytosti, takže jsou na bílém pozadí čitelné.
