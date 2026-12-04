@@ -619,7 +619,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
         <text x="80" y="20" text-anchor="middle" fill="#fff" font-size="11">16:35</text>
         <g fill="#5a5a5a"><circle cx="65" cy="27" r="1.5"/><circle cx="71" cy="27" r="1.5"/><circle cx="77" cy="27" r="1.5"/><circle cx="83" cy="27" r="1.5"/><circle cx="89" cy="27" r="1.5"/></g><circle cx="95" cy="27" r="2" fill="#fff"/>
         <text x="80" y="128" text-anchor="middle" fill="#ffbe3c" font-size="7.5">Déšť 14 km Z, dorazí asi za 25 min</text><text x="80" y="138" text-anchor="middle" fill="#969696" font-size="7">postup 35 km/h k východu</text></svg>
-      <h3>Meteoradar</h3><p>Animace srážek za posledních 30 min na obrysové mapě. Dole je vyhodnocení, co k tobě dorazí a kdy.</p>
+      <h3>Meteoradar</h3><p>Animace srážek za posledních 30 min (na ESP32-S3 za 1 h) na obrysové mapě. Dole je vyhodnocení, co k tobě dorazí a kdy.</p>
     </div>
     <div class="screen">
       <svg viewBox="0 0 160 160" role="img" aria-label="Obrazovka spotová cena elektřiny"><circle cx="80" cy="80" r="76" fill="var(--screen)"/>
@@ -745,7 +745,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <ol class="steps">
     <li><div><p>Udělej změny ve firmwaru a pushni je do větve <code>main</code>. Každý push se automaticky zkusí přeložit, takže chyba se ukáže hned.</p></div></li>
     <li><div><p>Do <code>CHANGELOG.md</code> a <code>CHANGELOG.en.md</code> zapiš, co je v nové verzi nového, co je vylepšené a jaké chyby jsou opravené. Z toho se složí text vydání. Pak v souboru <code>VERSION</code> zvyš číslo, např. z <code>0.1.2</code> na <code>0.2.0</code>, a pushni. Jde to i přímo v editoru na webu GitHubu (ikona tužky).</p></div></li>
-    <li><div><p>GitHub Actions přeloží firmware pro obě desky a vytvoří Release <code>v0.2.0</code>. V něm jsou balíčky <code>esp32-c3-v0.2.0.zip</code> a <code>esp32-s3-v0.2.0.zip</code> (každý se složkou pro svou desku s <code>firmware-full-ESP32-xx-v0.2.0.bin</code> pro USB a zdrojáky pro Arduino IDE s vloženou verzí) a soubory <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> pro OTA. Trvá to asi tři minuty.</p></div></li>
+    <li><div><p>GitHub Actions přeloží firmware pro všechny tři varianty a vytvoří Release <code>v0.2.0</code>. V něm jsou balíčky <code>esp32-c3-v0.2.0.zip</code>, <code>esp32-s3-v0.2.0.zip</code> a <code>esp32-s3-360-v0.2.0.zip</code> (každý se složkou pro svou desku s <code>firmware-full-ESP32-xx-v0.2.0.bin</code> pro USB a zdrojáky pro Arduino IDE s vloženou verzí) a soubory <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> pro OTA. Trvá to asi tři minuty.</p></div></li>
     <li><div><p>Zařízení si novou verzi stáhne při nejbližší denní kontrole. Hned ji nainstaluješ restartem zařízení nebo tlačítkem ve webovém nastavení.</p></div></li>
   </ol>
   <p class="note"><b>Podmínky:</b> repozitář musí být veřejný, protože zařízení se ke GitHubu připojuje bez hesla. Číslo verze musí vždy stoupat.</p>

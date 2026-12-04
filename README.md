@@ -72,7 +72,7 @@ Když se zařízení po zapnutí třikrát nepřipojí k uložené WiFi (asi 1 m
 Tlačítko **Uložit a restartovat** uloží nastavení a restartuje zařízení. Stránka počká, až zařízení znovu naběhne (pár sekund), a sama se vrátí do nastavení; při zapnutém hesle ukáže, pod jakým jménem se přihlásit. Při prvním nastavení přes hotspot se zařízení přesune do domácí sítě a stránku stačí zavřít.
 
 **Jas a pin podsvícení:**
-- **Modul s pinem BL/BLK:** připoj ho na volný GPIO (u C3 5, 6, 7, 20 nebo 21, u S3 5–9 nebo 11–13) a vyber ho v nastavení. Jas se pak řídí PWM podsvícením.
+- **Modul s pinem BL/BLK:** připoj ho na volný GPIO (u C3 5, 6, 7, 20 nebo 21, u S3 5–9 nebo 11–13) a vyber ho v nastavení. Jas se pak řídí PWM podsvícením. Displej 2,1″ (GC9B72) pin BL má, ve variantě `esp32s3_360` je výchozí GPIO 5.
 - **Modul bez pinu BL** (většina 7pinových): podsvícení svítí stále a ztmavuje se jen obraz. Černé pozadí proto dál slabě prosvítá.
 
 **Systémové informace** (`http://<IP zařízení>/system`) se obnovují každé 3 s. Ukazují:
@@ -134,7 +134,7 @@ Piny a další rozdíly desek jsou ve `firmware/board.h`, konfigurace displeje v
 
 ### Rozdíly ESP32-C3 a ESP32-S3
 
-Kód je společný, deska se pozná při sestavení podle čipu (PlatformIO `esp32c3` / `esp32s3`, v Arduino IDE podle vybrané desky).
+Kód je společný, deska se pozná při sestavení podle čipu (PlatformIO `esp32c3` / `esp32s3`, v Arduino IDE podle vybrané desky). Displej 2,1″ GC9B72 má vlastní sestavení `esp32s3_360` (makro `FW_BOARD_ESP32S3_360`).
 
 | | ESP32-C3 Super Mini | ESP32-S3 Super Mini |
 |---|---|---|
@@ -217,8 +217,8 @@ Všechny jsou zdarma a bez registrace.
 | `docs/i18n/navod.<jazyk>.json` | překlady návodu (en, de, it, pt, es, vi) po odstavcích, klíčem je český text |
 | `tools/make_docs.py` | sestaví `docs/navod.html` (všechny jazyky + přepínač) a vypíše odstavce bez překladu; `--dump` vypíše české bloky |
 | `CHANGELOG.md`, `CHANGELOG.en.md`, `tools/release_notes.py` | poznámky k vydáním (novinky, vylepšení, opravy chyb), z nichž se skládá text GitHub Release. Po změně CHANGELOGu v `main` workflow `.github/workflows/release-notes.yml` sám přepíše text už vydaných verzí |
-| `firmware/board.h` | rozdíly desek ESP32-C3 / ESP32-S3 (piny, tlačítko, limity, soubor pro OTA) |
-| `firmware/display.h` | konfigurace displeje |
+| `firmware/board.h` | rozdíly desek ESP32-C3 / ESP32-S3 / ESP32-S3 s displejem 2,1″ (piny, tlačítko, limity, soubor pro OTA) |
+| `firmware/display.h` | konfigurace displeje (GC9A01, nebo GC9B72 včetně jeho inicializace) |
 | `firmware/fonts_cz.h` | písmo s diakritikou, generuje `tools/make_fonts.py` |
 | `firmware/mapdata.h` | obrysová mapa, generuje `tools/make_map.py` |
 | `firmware/namedays.h` | česká jména v kalendáři |
@@ -244,6 +244,6 @@ Na stránce Systém sleduj u RAM hodnotu **minimum**. Když zůstává nad ~15 k
 
 - **Sériová linka (115200)** vypisuje stav WiFi, OTA, počet letadel, snímky radaru, trasy a loga a všechny veličiny ČHMI (kód, čas, hodnota).
 - **Chybí hodnota z ČHMI stanice:** zkontroluj ve výpisu kód veličiny a případně ho uprav nahoře v `main.cpp` (`EL_TEMP`, `EL_HUM`, …).
-- **Barvy jsou obrácené:** přepni `cfg.invert` v `display.h`.
+- **Barvy jsou obrácené:** přepni `cfg.invert` v `display.h`. U displeje 2,1″ (GC9B72) je výchozí `false`; prohozenou červenou a modrou opraví `cfg.rgb_order`.
 - **Nejde se přihlásit do webu:** podrž BOOT 5 s, připoj se k hotspotu `Letadla-XXXX`, otevři http://192.168.4.1 (bez hesla), zaškrtni „Zrušit heslo“ a ulož. Tam uvidíš i uložené jméno.
 - **Záloha před přeflashováním:** stránka Systém → „Stáhnout zálohu“ (s hesly), po nahrání firmwaru „Obnovit ze souboru“.

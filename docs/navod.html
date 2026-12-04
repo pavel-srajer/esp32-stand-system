@@ -629,7 +629,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
         <text x="80" y="20" text-anchor="middle" fill="#fff" font-size="11">16:35</text>
         <g fill="#5a5a5a"><circle cx="65" cy="27" r="1.5"/><circle cx="71" cy="27" r="1.5"/><circle cx="77" cy="27" r="1.5"/><circle cx="83" cy="27" r="1.5"/><circle cx="89" cy="27" r="1.5"/></g><circle cx="95" cy="27" r="2" fill="#fff"/>
         <text x="80" y="128" text-anchor="middle" fill="#ffbe3c" font-size="7.5">Déšť 14 km Z, dorazí asi za 25 min</text><text x="80" y="138" text-anchor="middle" fill="#969696" font-size="7">postup 35 km/h k východu</text></svg>
-      <h3>Meteoradar</h3><p>Animace srážek za posledních 30 min na obrysové mapě. Dole je vyhodnocení, co k tobě dorazí a kdy.</p>
+      <h3>Meteoradar</h3><p>Animace srážek za posledních 30 min (na ESP32-S3 za 1 h) na obrysové mapě. Dole je vyhodnocení, co k tobě dorazí a kdy.</p>
     </div>
     <div class="screen">
       <svg viewBox="0 0 160 160" role="img" aria-label="Obrazovka spotová cena elektřiny"><circle cx="80" cy="80" r="76" fill="var(--screen)"/>
@@ -755,7 +755,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <ol class="steps">
     <li><div><p>Udělej změny ve firmwaru a pushni je do větve <code>main</code>. Každý push se automaticky zkusí přeložit, takže chyba se ukáže hned.</p></div></li>
     <li><div><p>Do <code>CHANGELOG.md</code> a <code>CHANGELOG.en.md</code> zapiš, co je v nové verzi nového, co je vylepšené a jaké chyby jsou opravené. Z toho se složí text vydání. Pak v souboru <code>VERSION</code> zvyš číslo, např. z <code>0.1.2</code> na <code>0.2.0</code>, a pushni. Jde to i přímo v editoru na webu GitHubu (ikona tužky).</p></div></li>
-    <li><div><p>GitHub Actions přeloží firmware pro obě desky a vytvoří Release <code>v0.2.0</code>. V něm jsou balíčky <code>esp32-c3-v0.2.0.zip</code> a <code>esp32-s3-v0.2.0.zip</code> (každý se složkou pro svou desku s <code>firmware-full-ESP32-xx-v0.2.0.bin</code> pro USB a zdrojáky pro Arduino IDE s vloženou verzí) a soubory <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> pro OTA. Trvá to asi tři minuty.</p></div></li>
+    <li><div><p>GitHub Actions přeloží firmware pro všechny tři varianty a vytvoří Release <code>v0.2.0</code>. V něm jsou balíčky <code>esp32-c3-v0.2.0.zip</code>, <code>esp32-s3-v0.2.0.zip</code> a <code>esp32-s3-360-v0.2.0.zip</code> (každý se složkou pro svou desku s <code>firmware-full-ESP32-xx-v0.2.0.bin</code> pro USB a zdrojáky pro Arduino IDE s vloženou verzí) a soubory <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> pro OTA. Trvá to asi tři minuty.</p></div></li>
     <li><div><p>Zařízení si novou verzi stáhne při nejbližší denní kontrole. Hned ji nainstaluješ restartem zařízení nebo tlačítkem ve webovém nastavení.</p></div></li>
   </ol>
   <p class="note"><b>Podmínky:</b> repozitář musí být veřejný, protože zařízení se ke GitHubu připojuje bez hesla. Číslo verze musí vždy stoupat.</p>
@@ -1288,7 +1288,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
         <text x="80" y="20" text-anchor="middle" fill="#fff" font-size="11">16:35</text>
         <g fill="#5a5a5a"><circle cx="65" cy="27" r="1.5"/><circle cx="71" cy="27" r="1.5"/><circle cx="77" cy="27" r="1.5"/><circle cx="83" cy="27" r="1.5"/><circle cx="89" cy="27" r="1.5"/></g><circle cx="95" cy="27" r="2" fill="#fff"/>
         <text x="80" y="128" text-anchor="middle" fill="#ffbe3c" font-size="7.5">Rain 14 km W, arrives in ~25 min</text><text x="80" y="138" text-anchor="middle" fill="#969696" font-size="7">moving 35 km/h to E</text></svg>
-      <h3>Weather radar</h3><p>Animation of precipitation over the last 30 min on an outline map. Below is an analysis of what will reach you and when.</p>
+      <h3>Weather radar</h3><p>Animation of precipitation over the last 30 min (1 h on the ESP32-S3) on an outline map. Below is an analysis of what will reach you and when.</p>
     </div>
     <div class="screen">
       <svg viewBox="0 0 160 160" role="img" aria-label="Spot electricity price screen"><circle cx="80" cy="80" r="76" fill="var(--screen)"/>
@@ -1414,7 +1414,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <ol class="steps">
     <li><div><p>Make your changes to the firmware and push them to the <code>main</code> branch. Every push is built automatically, so errors show up right away.</p></div></li>
     <li><div><p>In <code>CHANGELOG.md</code> and <code>CHANGELOG.en.md</code>, write what is new in the version, what is improved and which bugs are fixed. The release text is built from this. Then raise the number in the <code>VERSION</code> file, e.g. from <code>0.1.2</code> to <code>0.2.0</code>, and push. You can also do it right in the GitHub web editor (pencil icon).</p></div></li>
-    <li><div><p>GitHub Actions builds the firmware for both boards and creates Release <code>v0.2.0</code>. It contains the packages <code>esp32-c3-v0.2.0.zip</code> and <code>esp32-s3-v0.2.0.zip</code> (each with a folder for its board holding <code>firmware-full-ESP32-xx-v0.2.0.bin</code> for USB and the sources for the Arduino IDE with the version included) and the files <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> for OTA. It takes about three minutes.</p></div></li>
+    <li><div><p>GitHub Actions builds the firmware for all three variants and creates Release <code>v0.2.0</code>. It contains the packages <code>esp32-c3-v0.2.0.zip</code>, <code>esp32-s3-v0.2.0.zip</code> and <code>esp32-s3-360-v0.2.0.zip</code> (each with a folder for its board holding <code>firmware-full-ESP32-xx-v0.2.0.bin</code> for USB and the sources for the Arduino IDE with the version included) and the files <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> for OTA. It takes about three minutes.</p></div></li>
     <li><div><p>Devices download the new version at their next daily check. To install it right away, restart the device or use the button in the web settings.</p></div></li>
   </ol>
   <p class="note"><b>Requirements:</b> the repository must be public, because the device connects to GitHub without a password. The version number must always go up.</p>
@@ -1944,7 +1944,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
         <text x="80" y="20" text-anchor="middle" fill="#fff" font-size="11">16:35</text>
         <g fill="#5a5a5a"><circle cx="65" cy="27" r="1.5"/><circle cx="71" cy="27" r="1.5"/><circle cx="77" cy="27" r="1.5"/><circle cx="83" cy="27" r="1.5"/><circle cx="89" cy="27" r="1.5"/></g><circle cx="95" cy="27" r="2" fill="#fff"/>
         <text x="80" y="128" text-anchor="middle" fill="#ffbe3c" font-size="7.5">Regen 14 km W, kommt in ca. 25 min</text><text x="80" y="138" text-anchor="middle" fill="#969696" font-size="7">Zug 35 km/h nach O</text></svg>
-      <h3>Wetterradar</h3><p>Animation des Niederschlags der letzten 30 min auf einer Umrisskarte. Unten steht die Auswertung, was wann bei dir ankommt.</p>
+      <h3>Wetterradar</h3><p>Animation des Niederschlags der letzten 30 min (auf dem ESP32-S3 1 h) auf einer Umrisskarte. Unten steht die Auswertung, was wann bei dir ankommt.</p>
     </div>
     <div class="screen">
       <svg viewBox="0 0 160 160" role="img" aria-label="Bildschirm Strom-Spotpreis"><circle cx="80" cy="80" r="76" fill="var(--screen)"/>
@@ -2070,7 +2070,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <ol class="steps">
     <li><div><p>Ändere die Firmware und pushe in den Branch <code>main</code>. Jeder Push wird automatisch gebaut, Fehler zeigen sich also sofort.</p></div></li>
     <li><div><p>Trage in <code>CHANGELOG.md</code> und <code>CHANGELOG.en.md</code> ein, was in der neuen Version neu ist, was verbessert wurde und welche Fehler behoben sind. Daraus entsteht der Release-Text. Erhöhe dann die Nummer in der Datei <code>VERSION</code>, z. B. von <code>0.1.2</code> auf <code>0.2.0</code>, und pushe. Das geht auch direkt im Editor auf der GitHub-Website (Stift-Symbol).</p></div></li>
-    <li><div><p>GitHub Actions baut die Firmware für beide Boards und erstellt das Release <code>v0.2.0</code>. Es enthält die Pakete <code>esp32-c3-v0.2.0.zip</code> und <code>esp32-s3-v0.2.0.zip</code> (jeweils mit einem Ordner für das Board mit <code>firmware-full-ESP32-xx-v0.2.0.bin</code> für USB und den Quellen für die Arduino IDE mit eingetragener Version) und die Dateien <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> für OTA. Das dauert etwa drei Minuten.</p></div></li>
+    <li><div><p>GitHub Actions baut die Firmware für alle drei Varianten und erstellt das Release <code>v0.2.0</code>. Es enthält die Pakete <code>esp32-c3-v0.2.0.zip</code>, <code>esp32-s3-v0.2.0.zip</code> und <code>esp32-s3-360-v0.2.0.zip</code> (jeweils mit einem Ordner für das Board mit <code>firmware-full-ESP32-xx-v0.2.0.bin</code> für USB und den Quellen für die Arduino IDE mit eingetragener Version) und die Dateien <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> für OTA. Das dauert etwa drei Minuten.</p></div></li>
     <li><div><p>Die Geräte holen die neue Version bei der nächsten täglichen Prüfung. Sofort installierst du sie mit einem Neustart des Geräts oder der Taste in den Web-Einstellungen.</p></div></li>
   </ol>
   <p class="note"><b>Voraussetzungen:</b> Das Repository muss öffentlich sein, weil sich das Gerät ohne Passwort mit GitHub verbindet. Die Versionsnummer muss immer steigen.</p>
@@ -2600,7 +2600,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
         <text x="80" y="20" text-anchor="middle" fill="#fff" font-size="11">16:35</text>
         <g fill="#5a5a5a"><circle cx="65" cy="27" r="1.5"/><circle cx="71" cy="27" r="1.5"/><circle cx="77" cy="27" r="1.5"/><circle cx="83" cy="27" r="1.5"/><circle cx="89" cy="27" r="1.5"/></g><circle cx="95" cy="27" r="2" fill="#fff"/>
         <text x="80" y="128" text-anchor="middle" fill="#ffbe3c" font-size="7.5">Pioggia a 14 km O, arriva tra ~25 min</text><text x="80" y="138" text-anchor="middle" fill="#969696" font-size="7">si muove a 35 km/h verso E</text></svg>
-      <h3>Radar meteo</h3><p>Animazione delle precipitazioni degli ultimi 30 min su una mappa a contorni. Sotto c’è la valutazione di cosa arriverà da te e quando.</p>
+      <h3>Radar meteo</h3><p>Animazione delle precipitazioni degli ultimi 30 min (1 h sull’ESP32-S3) su una mappa a contorni. Sotto c’è la valutazione di cosa arriverà da te e quando.</p>
     </div>
     <div class="screen">
       <svg viewBox="0 0 160 160" role="img" aria-label="Schermata prezzo spot dell’elettricità"><circle cx="80" cy="80" r="76" fill="var(--screen)"/>
@@ -2726,7 +2726,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <ol class="steps">
     <li><div><p>Fai le modifiche al firmware e fai push nel branch <code>main</code>. Ogni push viene compilato automaticamente, quindi gli errori si vedono subito.</p></div></li>
     <li><div><p>In <code>CHANGELOG.md</code> e <code>CHANGELOG.en.md</code> scrivi cosa c’è di nuovo nella versione, cosa è migliorato e quali errori sono corretti. Da qui nasce il testo della release. Poi aumenta il numero nel file <code>VERSION</code>, ad es. da <code>0.1.2</code> a <code>0.2.0</code>, e fai push. Si può fare anche direttamente nell’editor sul sito di GitHub (icona della matita).</p></div></li>
-    <li><div><p>GitHub Actions compila il firmware per entrambe le schede e crea la Release <code>v0.2.0</code>. Contiene i pacchetti <code>esp32-c3-v0.2.0.zip</code> e <code>esp32-s3-v0.2.0.zip</code> (ognuno con una cartella per la sua scheda con <code>firmware-full-ESP32-xx-v0.2.0.bin</code> per l’USB e i sorgenti per Arduino IDE con la versione inclusa) e i file <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> per l’OTA. Ci vogliono circa tre minuti.</p></div></li>
+    <li><div><p>GitHub Actions compila il firmware per tutte e tre le varianti e crea la Release <code>v0.2.0</code>. Contiene i pacchetti <code>esp32-c3-v0.2.0.zip</code>, <code>esp32-s3-v0.2.0.zip</code> e <code>esp32-s3-360-v0.2.0.zip</code> (ognuno con una cartella per la sua scheda con <code>firmware-full-ESP32-xx-v0.2.0.bin</code> per l’USB e i sorgenti per Arduino IDE con la versione inclusa) e i file <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> per l’OTA. Ci vogliono circa tre minuti.</p></div></li>
     <li><div><p>I dispositivi scaricano la nuova versione al successivo controllo giornaliero. Per installarla subito riavvia il dispositivo o usa il pulsante nelle impostazioni web.</p></div></li>
   </ol>
   <p class="note"><b>Requisiti:</b> il repository deve essere pubblico, perché il dispositivo si collega a GitHub senza password. Il numero di versione deve sempre crescere.</p>
@@ -3256,7 +3256,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
         <text x="80" y="20" text-anchor="middle" fill="#fff" font-size="11">16:35</text>
         <g fill="#5a5a5a"><circle cx="65" cy="27" r="1.5"/><circle cx="71" cy="27" r="1.5"/><circle cx="77" cy="27" r="1.5"/><circle cx="83" cy="27" r="1.5"/><circle cx="89" cy="27" r="1.5"/></g><circle cx="95" cy="27" r="2" fill="#fff"/>
         <text x="80" y="128" text-anchor="middle" fill="#ffbe3c" font-size="7.5">Chuva 14 km O, chega em ~25 min</text><text x="80" y="138" text-anchor="middle" fill="#969696" font-size="7">move-se a 35 km/h para E</text></svg>
-      <h3>Radar meteorológico</h3><p>Animação da precipitação dos últimos 30 min num mapa de contornos. Em baixo está a análise do que vai chegar a ti e quando.</p>
+      <h3>Radar meteorológico</h3><p>Animação da precipitação dos últimos 30 min (1 h no ESP32-S3) num mapa de contornos. Em baixo está a análise do que vai chegar a ti e quando.</p>
     </div>
     <div class="screen">
       <svg viewBox="0 0 160 160" role="img" aria-label="Ecrã preço spot da eletricidade"><circle cx="80" cy="80" r="76" fill="var(--screen)"/>
@@ -3382,7 +3382,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <ol class="steps">
     <li><div><p>Faz as alterações ao firmware e faz push para o ramo <code>main</code>. Cada push é compilado automaticamente, por isso os erros aparecem logo.</p></div></li>
     <li><div><p>Em <code>CHANGELOG.md</code> e <code>CHANGELOG.en.md</code>, escreve o que há de novo na versão, o que foi melhorado e que erros foram corrigidos. O texto da release é feito a partir daí. Depois aumenta o número no ficheiro <code>VERSION</code>, p. ex. de <code>0.1.2</code> para <code>0.2.0</code>, e faz push. Também dá para fazer diretamente no editor do site do GitHub (ícone do lápis).</p></div></li>
-    <li><div><p>O GitHub Actions compila o firmware para as duas placas e cria a Release <code>v0.2.0</code>. Contém os pacotes <code>esp32-c3-v0.2.0.zip</code> e <code>esp32-s3-v0.2.0.zip</code> (cada um com uma pasta para a sua placa com o <code>firmware-full-ESP32-xx-v0.2.0.bin</code> para USB e o código para o Arduino IDE com a versão incluída) e os ficheiros <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> para OTA. Demora cerca de três minutos.</p></div></li>
+    <li><div><p>O GitHub Actions compila o firmware para as três variantes e cria a Release <code>v0.2.0</code>. Contém os pacotes <code>esp32-c3-v0.2.0.zip</code>, <code>esp32-s3-v0.2.0.zip</code> e <code>esp32-s3-360-v0.2.0.zip</code> (cada um com uma pasta para a sua placa com o <code>firmware-full-ESP32-xx-v0.2.0.bin</code> para USB e o código para o Arduino IDE com a versão incluída) e os ficheiros <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> para OTA. Demora cerca de três minutos.</p></div></li>
     <li><div><p>Os dispositivos descarregam a nova versão na próxima verificação diária. Para a instalar já, reinicia o dispositivo ou usa o botão nas definições web.</p></div></li>
   </ol>
   <p class="note"><b>Requisitos:</b> o repositório tem de ser público, porque o dispositivo liga-se ao GitHub sem palavra-passe. O número da versão tem de subir sempre.</p>
@@ -3912,7 +3912,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
         <text x="80" y="20" text-anchor="middle" fill="#fff" font-size="11">16:35</text>
         <g fill="#5a5a5a"><circle cx="65" cy="27" r="1.5"/><circle cx="71" cy="27" r="1.5"/><circle cx="77" cy="27" r="1.5"/><circle cx="83" cy="27" r="1.5"/><circle cx="89" cy="27" r="1.5"/></g><circle cx="95" cy="27" r="2" fill="#fff"/>
         <text x="80" y="128" text-anchor="middle" fill="#ffbe3c" font-size="7.5">Lluvia 14 km O, llega en ~25 min</text><text x="80" y="138" text-anchor="middle" fill="#969696" font-size="7">se mueve a 35 km/h hacia el E</text></svg>
-      <h3>Radar meteorológico</h3><p>Animación de la precipitación de los últimos 30 min sobre un mapa de contornos. Abajo está el análisis de qué llegará a ti y cuándo.</p>
+      <h3>Radar meteorológico</h3><p>Animación de la precipitación de los últimos 30 min (1 h en el ESP32-S3) sobre un mapa de contornos. Abajo está el análisis de qué llegará a ti y cuándo.</p>
     </div>
     <div class="screen">
       <svg viewBox="0 0 160 160" role="img" aria-label="Pantalla precio spot de la electricidad"><circle cx="80" cy="80" r="76" fill="var(--screen)"/>
@@ -4038,7 +4038,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <ol class="steps">
     <li><div><p>Haz los cambios en el firmware y súbelos (push) a la rama <code>main</code>. Cada push se compila automáticamente, así que los errores se ven enseguida.</p></div></li>
     <li><div><p>En <code>CHANGELOG.md</code> y <code>CHANGELOG.en.md</code>, escribe qué hay de nuevo en la versión, qué se ha mejorado y qué errores se han corregido. Con ello se compone el texto de la release. Después sube el número en el archivo <code>VERSION</code>, p. ej. de <code>0.1.2</code> a <code>0.2.0</code>, y haz push. También se puede hacer directamente en el editor de la web de GitHub (icono del lápiz).</p></div></li>
-    <li><div><p>GitHub Actions compila el firmware para ambas placas y crea la Release <code>v0.2.0</code>. Contiene los paquetes <code>esp32-c3-v0.2.0.zip</code> y <code>esp32-s3-v0.2.0.zip</code> (cada uno con una carpeta para su placa con <code>firmware-full-ESP32-xx-v0.2.0.bin</code> para USB y el código para Arduino IDE con la versión incluida) y los archivos <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> para OTA. Tarda unos tres minutos.</p></div></li>
+    <li><div><p>GitHub Actions compila el firmware para las tres variantes y crea la Release <code>v0.2.0</code>. Contiene los paquetes <code>esp32-c3-v0.2.0.zip</code>, <code>esp32-s3-v0.2.0.zip</code> y <code>esp32-s3-360-v0.2.0.zip</code> (cada uno con una carpeta para su placa con <code>firmware-full-ESP32-xx-v0.2.0.bin</code> para USB y el código para Arduino IDE con la versión incluida) y los archivos <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> para OTA. Tarda unos tres minutos.</p></div></li>
     <li><div><p>Los dispositivos descargan la nueva versión en la siguiente comprobación diaria. Para instalarla ya, reinicia el dispositivo o usa el botón de la configuración web.</p></div></li>
   </ol>
   <p class="note"><b>Requisitos:</b> el repositorio debe ser público, porque el dispositivo se conecta a GitHub sin contraseña. El número de versión siempre debe subir.</p>
@@ -4568,7 +4568,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
         <text x="80" y="20" text-anchor="middle" fill="#fff" font-size="11">16:35</text>
         <g fill="#5a5a5a"><circle cx="65" cy="27" r="1.5"/><circle cx="71" cy="27" r="1.5"/><circle cx="77" cy="27" r="1.5"/><circle cx="83" cy="27" r="1.5"/><circle cx="89" cy="27" r="1.5"/></g><circle cx="95" cy="27" r="2" fill="#fff"/>
         <text x="80" y="128" text-anchor="middle" fill="#ffbe3c" font-size="7.5">Mưa 14 km T, tới sau ~25 phút</text><text x="80" y="138" text-anchor="middle" fill="#969696" font-size="7">di chuyển 35 km/h về hướng Đ</text></svg>
-      <h3>Radar thời tiết</h3><p>Hoạt ảnh lượng mưa trong 30 phút qua trên bản đồ đường viền. Bên dưới là phân tích mưa nào sẽ đến chỗ bạn và khi nào.</p>
+      <h3>Radar thời tiết</h3><p>Hoạt ảnh lượng mưa trong 30 phút qua (1 giờ trên ESP32-S3) trên bản đồ đường viền. Bên dưới là phân tích mưa nào sẽ đến chỗ bạn và khi nào.</p>
     </div>
     <div class="screen">
       <svg viewBox="0 0 160 160" role="img" aria-label="Màn hình giá điện giao ngay"><circle cx="80" cy="80" r="76" fill="var(--screen)"/>
@@ -4694,7 +4694,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <ol class="steps">
     <li><div><p>Sửa firmware và đẩy (push) lên nhánh <code>main</code>. Mỗi lần push đều được biên dịch tự động, nên lỗi hiện ra ngay.</p></div></li>
     <li><div><p>Trong <code>CHANGELOG.md</code> và <code>CHANGELOG.en.md</code>, ghi những gì mới trong phiên bản, những gì được cải thiện và lỗi nào đã được sửa. Nội dung bản phát hành được tạo từ đó. Sau đó tăng số trong tệp <code>VERSION</code>, ví dụ từ <code>0.1.2</code> lên <code>0.2.0</code>, rồi push. Cũng có thể làm trực tiếp trong trình soạn thảo trên web GitHub (biểu tượng bút chì).</p></div></li>
-    <li><div><p>GitHub Actions biên dịch firmware cho cả hai bo mạch và tạo Release <code>v0.2.0</code>. Trong đó có các gói <code>esp32-c3-v0.2.0.zip</code> và <code>esp32-s3-v0.2.0.zip</code> (mỗi gói có một thư mục cho bo mạch của nó chứa <code>firmware-full-ESP32-xx-v0.2.0.bin</code> để nạp qua USB và mã nguồn cho Arduino IDE kèm số phiên bản) và các tệp <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> cho OTA. Mất khoảng ba phút.</p></div></li>
+    <li><div><p>GitHub Actions biên dịch firmware cho cả ba biến thể và tạo Release <code>v0.2.0</code>. Trong đó có các gói <code>esp32-c3-v0.2.0.zip</code>, <code>esp32-s3-v0.2.0.zip</code> và <code>esp32-s3-360-v0.2.0.zip</code> (mỗi gói có một thư mục cho bo mạch của nó chứa <code>firmware-full-ESP32-xx-v0.2.0.bin</code> để nạp qua USB và mã nguồn cho Arduino IDE kèm số phiên bản) và các tệp <code>firmware-ota-ESP32-xx-v0.2.0.bin</code> cho OTA. Mất khoảng ba phút.</p></div></li>
     <li><div><p>Các thiết bị tải phiên bản mới ở lần kiểm tra hằng ngày tiếp theo. Muốn cài ngay thì khởi động lại thiết bị hoặc dùng nút trong cài đặt web.</p></div></li>
   </ol>
   <p class="note"><b>Điều kiện:</b> kho mã phải công khai, vì thiết bị kết nối GitHub mà không có mật khẩu. Số phiên bản phải luôn tăng.</p>

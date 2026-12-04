@@ -8,12 +8,13 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
-## Připravuje se
+## v0.22.0 – 2026-12-04
 
 ### Novinky
 - **ESP32-S3 Super Mini s kulatým displejem 2,1" 360×360 (GC9B72).** Nové sestavení `esp32s3_360` s vlastním balíčkem `esp32-s3-360-vX.Y.Z.zip` a OTA souborem `firmware-ota-ESP32-S3-360-vX.Y.Z.bin`. Zapojení je stejné jako u S3, navíc BL na GPIO 5 (výchozí pin podsvícení, jas podle denní doby). Obrazovky se zvětší 1,5× s vyhlazením. Návod má pro tuto variantu vlastní volbu desky.
 
 ### Vylepšení
+- README a návod (7 jazyků) popisují variantu s displejem 2,1″ včetně zapojení, souborů ke stažení a řešení barev. Návod u meteoradaru nově uvádí, že ESP32-S3 ukazuje srážky za 1 h.
 - Vydání už neobsahuje kopii `firmware.bin` pro ESP32-C3 se starší verzí (do v0.19.x). Zařízení od v0.20.0 stahují jen `firmware-ota-<deska>-<verze>.bin`.
 - Každé vydání má poznámky (novinky, vylepšení, opravy chyb) česky i anglicky, převzaté z tohoto souboru. Po změně CHANGELOGu v main se text už vydaných verzí sám aktualizuje (workflow „Poznámky k vydání“).
 

@@ -8,12 +8,13 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
-## Upcoming
+## v0.22.0 – 2026-12-04
 
 ### New features
 - **ESP32-S3 Super Mini with a round 2.1" 360×360 display (GC9B72).** New `esp32s3_360` build with its own package `esp32-s3-360-vX.Y.Z.zip` and OTA file `firmware-ota-ESP32-S3-360-vX.Y.Z.bin`. Wiring is the same as for the S3, plus BL on GPIO 5 (default backlight pin, brightness by time of day). The screens are enlarged 1.5× with smoothing. The guide has its own board choice for this variant.
 
 ### Improvements
+- The README and the guide (7 languages) describe the 2.1″ display variant, including wiring, downloads and colour fixes. The guide now says that the weather radar on the ESP32-S3 shows 1 h of precipitation.
 - Releases no longer include the `firmware.bin` copy for ESP32-C3 devices on older versions (up to v0.19.x). Devices from v0.20.0 only download `firmware-ota-<board>-<version>.bin`.
 - Every release has notes (new features, improvements, bug fixes) in Czech and English, taken from this file. After a CHANGELOG change in main, the text of already published versions updates itself (the “Poznámky k vydání” workflow).
 
