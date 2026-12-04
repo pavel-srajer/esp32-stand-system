@@ -1,9 +1,11 @@
 // Krabička pro kulatý displej GC9A01 1,28" nebo GC9B72 2,1" + ESP32-C3 / ESP32-S3 Super Mini
 // Stojí na stole pod monitorem, displej je nakloněný dozadu (parametr tilt).
 //
-// Díly: shell (tělo), bezel (čelní deska s oknem, na ni se přišroubuje displej),
-// clamp (příložka, tiskne displej k čelní desce, 2 kusy), base (dno s lůžkem desky),
-// rods (tlačítko BOOT – kolík, tři délky).
+// Bez šroubků: příložky displeje se nalisují na kolíčky čelní desky, dno se zacvakne
+// do bočních okének, čelní deska drží v rámečku na tření.
+// Díly: shell (tělo), bezel (čelní deska s oknem a kolíčky pro příložky),
+// clamp (příložka, tiskne displej k čelní desce, 2 kusy), base (dno s lůžkem desky a západkami),
+// rods (tlačítka BOOT a RESET – kolíky, tři délky).
 // STL a náhledy: ./build.sh (volání openscad s -D part=... board=... display=...)
 //
 // Souřadnice: x = šířka, y = hloubka (0 = spodní hrana čela, roste dozadu), z = výška.
@@ -35,12 +37,18 @@ base_t = 2;          // tloušťka dna
 usb_hole_w = 12.5;   // otvor pro USB-C konektor kabelu (koncovka kabelu)
 usb_hole_h = 7.5;
 btn_h = 1.5;         // výška hmatníku tlačítka nad horní stranou DPS
-rod_head_gap = 0.7;  // o kolik vyčnívá hlavička kolíku BOOT nad víko v klidu
+rod_head_gap = 0.7;  // o kolik vyčnívá tlačítko (kolík) nad víko v klidu
 boot_side = -1;      // na které straně USB-C je BOOT (-1 vlevo, 1 vpravo při pohledu shora, USB vzadu)
 
-/* [Šrouby] */
-screw_hole = 1.7;    // pro samořezný šroub M2
-screw_clear = 2.4;
+/* [Spoje bez šroubků] */
+peg_d = 2.5;         // kolíček na čelní desce pro příložku displeje
+peg_hole = 2.6;      // otvor v příložce (tištěný otvor vyjde o ~0,1–0,2 menší → nalisování)
+clip_h = 10;         // výška západky dna
+clip_t = 1.6;        // tloušťka západky (PETG pruží dobře)
+clip_w = 8;          // šířka západky
+clip_bump = 0.8;     // o kolik zub západky zapadne do okénka ve stěně
+rod_d = 5;           // průměr tlačítka (kolíku) ve víku
+label = true;        // vyrýt BOOT / RST vedle tlačítek
 
 /* [Hidden] */
 section_x = 0;
@@ -102,16 +110,22 @@ btn_top = pcb_top + btn_h;
 boot_x = boot_side * btn_off;
 rst_x = -boot_x;
 btn_y = usb_edge_y - btn_from_usb;
-tube_bot = max(btn_top + 2, pcb_top + usb_h + 0.5);
-rod_len = H - btn_top + rod_head_gap;
+// kolík: hrot Ø3 na tlačítko, nákružek (nepustí kolík ven víkem), dřík Ø rod_d ve vodítku
+collar_t = 1.2;
+collar_bot = max(btn_top + 2, pcb_top + usb_h + 0.5);   // nákružek nad konektorem USB-C
+tube_bot = collar_bot + collar_t + 1.5;                 // 1,5 mm zdvih
+rod_len = H + rod_head_gap - btn_top;                   // celková délka kolíku v klidu
 
 post_x = width / 2 - wall - 3;
 post_pos = [[post_x, 0.45 * depth], [-post_x, 0.45 * depth],
             [post_x, depth - wall - 3], [-post_x, depth - wall - 3]];
-post_h = 8;
+post_h = 3;                                          // dorazy dna
+bx = width/2 - wall - 0.2;                           // polovina šířky dna
+clip_y = [0.25 * depth, 0.72 * depth];
+clip_zb = base_t + clip_h - 1.8;                     // spodní (držící) hrana zubu
 
 echo(str("Krabička ", display, " + ", board, ": výška ", H, " mm, půdorys ", width, " × ", depth, " mm, náklon ", t, "°"));
-echo(str("Kolík BOOT: délka dříku ", rod_len, " mm (náhradní ±0,5 mm)"));
+echo(str("Kolík BOOT/RESET: délka ", rod_len, " mm (náhradní ±0,5 mm)"));
 
 // lokální souřadnice čela: x, u (nahoru po čele od spodní hrany), w (ven z čela, ke čtenáři)
 module face() {
@@ -144,16 +158,21 @@ module shell() {
                 outer_solid();
                 face() translate([-bezel_w/2, u0 + bezel_len - 1.5, -bezel_t - 3]) cube([bezel_w, 30, 3]);
             }
-            // sloupky pro šrouby dna (se zkosením, aby se tiskly bez podpor dnem vzhůru)
+            // dorazy dna (se zkosením, aby se tiskly bez podpor víkem dolů)
             for (p = post_pos) post(p);
-            // vodítko kolíku BOOT a otvor na reset (kancelářská sponka)
-            tube(boot_x, 6.6);
-            tube(rst_x, 4.6);
+            // vodítka tlačítek BOOT a RESET
+            for (x = [boot_x, rst_x]) tube(x, rod_d + 3.6);
         }
         // otvory
-        for (p = post_pos) translate([p[0], p[1], base_t - eps]) cylinder(d = screw_hole, h = post_h - 1);
-        translate([boot_x, btn_y, tube_bot - 1]) cylinder(d = 3.5, h = H);
-        translate([rst_x, btn_y, tube_bot - 1]) cylinder(d = 1.8, h = H);
+        for (x = [boot_x, rst_x]) translate([x, btn_y, tube_bot - 1]) cylinder(d = rod_d + 0.6, h = H);
+        // okénka pro západky dna (malým šroubovákem se zub zatlačí a dno jde ven)
+        for (sx = [-1, 1], cy = clip_y)
+            translate([sx > 0 ? width/2 - wall - 1 : -width/2 - 1, cy - clip_w/2 - 0.3, clip_zb - 0.1])
+                cube([wall + 2, clip_w + 0.6, 1.8]);
+        // popisky
+        if (label) for (l = [[boot_x, "BOOT"], [rst_x, "RST"]])
+            translate([l[0], btn_y - rod_d/2 - 4.5, H - 0.6]) linear_extrude(1)
+                text(l[1], size = 2.8, font = "DejaVu Sans:style=Bold", halign = "center", valign = "center");
         // USB-C
         translate([0, depth + 1, usb_cz]) rotate([90, 0, 0])
             linear_extrude(wall + 3) offset(r = 2) square([usb_hole_w - 4, usb_hole_h - 4], center = true);
@@ -186,13 +205,13 @@ module bezel() {
             // vymezovací kroužek (u výstupku s kolíky vynechaný)
             translate([0, vc, bezel_t]) rotate([0, 0, 90 * tab_dir + skip])
                 rotate_extrude(angle = 360 - 2 * skip) translate([r_ring, 0]) square([ring_w, min(disp_t, 3)]);
-            for (a = [45, 135, 225, 315]) translate([r_boss * cos(a), vc + r_boss * sin(a), bezel_t])
+            for (a = [45, 135, 225, 315]) translate([r_boss * cos(a), vc + r_boss * sin(a), bezel_t]) {
                 cylinder(d = 5, h = boss_h);
+                cylinder(d = peg_d, h = boss_h + 2.5 + 0.8);   // kolíček prochází příložkou, přečnívá 0,8 mm
+            }
         }
         translate([0, vc, -eps]) cylinder(d1 = win_d + 2 * win_chamfer, d2 = win_d, h = win_chamfer + eps);
         translate([0, vc, -1]) cylinder(d = win_d, h = bezel_t + 2);
-        for (a = [45, 135, 225, 315]) translate([r_boss * cos(a), vc + r_boss * sin(a), bezel_t + 0.6])
-            cylinder(d = screw_hole, h = boss_h);
     }
 }
 
@@ -204,7 +223,7 @@ module clamp() {
             translate([-(s_boss + 3), -3.5, 0]) cube([2 * (s_boss + 3), 7, 2.5]);
             for (sx = [-1, 1]) translate([sx * pad_x - 2, -3.5, -pad]) cube([4, 7, pad + eps]);
         }
-        for (sx = [-1, 1]) translate([sx * s_boss, 0, -5]) cylinder(d = screw_clear, h = 10);
+        for (sx = [-1, 1]) translate([sx * s_boss, 0, -5]) cylinder(d = peg_hole, h = 10);
     }
 }
 
@@ -212,7 +231,6 @@ module clamp() {
 module base() {
     y0 = 3.6;
     y1 = depth - wall - 0.2;
-    bx = width/2 - wall - 0.2;
     by0 = usb_edge_y - b_len;
     difference() {
         union() {
@@ -224,27 +242,37 @@ module base() {
             // boční vodítka u zarážky (mimo řady vývodů, jen u konce desky)
             for (sx = [-1, 1]) translate([sx * (b_w/2 + 0.3) + (sx > 0 ? 0 : -1.2), by0 - 2.3, base_t - eps])
                 cube([1.2, 4, rib_h + pcb_t + 1]);
-        }
-        for (p = post_pos) {
-            translate([p[0], p[1], -1]) cylinder(d = screw_clear, h = 10);
-            translate([p[0], p[1], -eps]) cylinder(d1 = 4.4, d2 = screw_clear, h = 1);
+            // západky
+            for (sx = [-1, 1], cy = clip_y) clip(sx, cy);
         }
     }
 }
 
-// ---------- kolík BOOT (3 délky) ----------
+module clip(sx, cy) {
+    // ramínko u boční stěny + zub ven (spodní plocha drží, horní zkosená pro nasunutí)
+    translate([0, cy - clip_w/2, 0]) mirror([sx > 0 ? 0 : 1, 0, 0]) {
+        translate([bx - clip_t, 0, base_t - eps]) cube([clip_t, clip_w, clip_h + eps]);
+        translate([0, clip_w, 0]) rotate([90, 0, 0]) linear_extrude(clip_w)
+            polygon([[bx - eps, clip_zb], [bx + clip_bump, clip_zb], [bx + clip_bump, clip_zb + 0.6],
+                     [bx - eps, clip_zb + 0.6 + clip_bump + 0.2]]);
+    }
+}
+
+// ---------- kolíky BOOT a RESET (3 délky) ----------
+// osa z, hrot (z = 0) dosedá na tlačítko
 module rod(len, fn = 32) {
-    cylinder(d = 6, h = 1.6, $fn = fn);
-    cylinder(d = 2.9, h = 1.6 + len, $fn = fn);
+    cb = collar_bot - btn_top;
+    cylinder(d = 3, h = cb + eps, $fn = fn);
+    translate([0, 0, cb]) cylinder(d = rod_d + 2.5, h = collar_t, $fn = fn);
+    translate([0, 0, cb + collar_t - eps]) cylinder(d = rod_d, h = len - cb - collar_t, $fn = fn);
 }
 module rods() {
-    // tisknou se naležato, osmiboké, dřík i hlavička leží plochou stranou na podložce
-    k = cos(22.5);
-    for (i = [0:2]) translate([0, i * 9, 0]) {
-        translate([0, 0, 3 * k]) rotate([0, 90, 0]) rotate([0, 0, 22.5]) cylinder(d = 6, h = 1.6, $fn = 8);
-        translate([0, 0, 1.45 * k]) rotate([0, 90, 0]) rotate([0, 0, 22.5])
-            cylinder(d = 2.9, h = 1.6 + rod_len - 0.5 + i * 0.5, $fn = 8);
-    }
+    // tisknou se naležato na seříznuté straně; 2 kusy od každé délky (−0,5 / 0 / +0,5 mm)
+    for (i = [0:2], j = [0:1]) translate([0, (i * 2 + j) * 10, 1.2]) rotate([0, 90, 0])
+        intersection() {
+            rod(rod_len - 0.5 + i * 0.5);
+            translate([-20 + 1.2, -20, -1]) cube([20, 40, 200]);
+        }
 }
 
 // ---------- jednoduché modely pro náhled ----------
@@ -255,8 +283,8 @@ module display_model() {
         translate([-tab_w/2, tab_dir > 0 ? tab_len - 2 : -tab_len, 0]) cube([tab_w, 2, 1]);
     }
     color("#111") cylinder(d = disp_glass, h = disp_t - 1);
-    color("#3a3") translate([-tab_w/2 + 2, tab_dir > 0 ? tab_len - 3 : -tab_len + 0.5, disp_t])
-        cube([tab_w - 4, 2.5, 8]);
+    color("#c33") for (i = [0:6]) translate([-7.6 + i * 2.54, tab_dir > 0 ? tab_len - 2 : -tab_len + 2, disp_t])
+        cylinder(d = 0.8, h = 6, $fn = 8);   // připájené drátky
 }
 module board_model() {
     by0 = usb_edge_y - b_len;
@@ -275,7 +303,7 @@ module assembly() {
     }
     color("#bbb") base();
     board_model();
-    color("#c33") translate([boot_x, btn_y, btn_top + rod_len + 1.6]) rotate([180, 0, 0]) rod(rod_len);
+    for (x = [boot_x, rst_x]) color("#555") translate([x, btn_y, btn_top]) rod(rod_len);
 }
 
 if (part == "assembly") assembly();

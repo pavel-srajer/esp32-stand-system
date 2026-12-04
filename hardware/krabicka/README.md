@@ -2,7 +2,8 @@
 
 Tisknutelná krabička pro zařízení z tohoto repozitáře. Stojí na stole pod monitorem a displej je nakloněný dozadu
 (výchozí náklon je 25° od svislice), takže na něj vidíš z místa u počítače. Kabel USB-C vede ze zadní strany,
-tlačítko BOOT se mačká kolíkem nahoře na víku.
+tlačítka BOOT a RESET jsou nahoře na víku. Krabička drží pohromadě **bez šroubků**: dno se zacvakne, displej
+drží nalisované příložky a čelní deska sedí v rámečku na tření.
 
 | 1,28" GC9A01 (240×240) | 2,1" GC9B72 (360×360) |
 |---|---|
@@ -31,36 +32,55 @@ V každé složce `stl/<deska>-<displej>/` je:
 | Soubor | Co to je | Kusů | Jak tisknout |
 |---|---|---|---|
 | `shell.stl` | tělo krabičky | 1 | víkem dolů (už je otočené), bez podpor |
-| `bezel.stl` | čelní deska s oknem, na ni se přišroubuje displej | 1 | čelem dolů, bez podpor; tmavý materiál vypadá nejlíp |
+| `bezel.stl` | čelní deska s oknem a čtyřmi kolíčky pro příložky | 1 | čelem dolů, bez podpor; tmavý filament vypadá nejlíp |
 | `clamp.stl` | příložka, která tiskne displej k čelní desce | **2** | plochou stranou dolů |
-| `base.stl` | dno s lůžkem desky | 1 | jak leží |
-| `rods.stl` | kolík tlačítka BOOT ve třech délkách (−0,5 / 0 / +0,5 mm) | 1 sada | naležato |
+| `base.stl` | dno s lůžkem desky a čtyřmi západkami | 1 | jak leží, bez podpor |
+| `rods.stl` | tlačítka BOOT a RESET (kolíky), od každé délky dva kusy (−0,5 / 0 / +0,5 mm) | 1 sada | naležato na seříznuté straně |
 
-PLA nebo PETG, vrstva 0,2 mm, 3 perimetry, výplň 15–20 %.
+Žádný díl nepotřebuje podpory. Všechny se vejdou na podložku 220 × 220 mm.
+
+### Nastavení pro Ender 3 V2 Neo a PETG
+
+| | |
+|---|---|
+| tryska | 0,4 mm |
+| vrstva | 0,2 mm (kolíky klidně 0,16 mm) |
+| teplota trysky / podložky | 235–240 °C / 75–80 °C |
+| ventilátor | 30–50 % (u můstků nad okénky a otvory klidně víc) |
+| perimetry / výplň | 3 / 20 % (tělo), dno a příložky 4 perimetry |
+| rychlost | 40–50 mm/s, první vrstva 20 mm/s |
+| retrakce | 5–6 mm při 40 mm/s (Bowden), PETG jinak táhne vlásky |
+| přilnavost | brim 4–5 mm u kolíků; PETG drží na plátu Enderu dobře, na hladkém PEI použij tenkou vrstvu lepidla jako separátor |
+
+Než vytiskneš celé tělo, vyplatí se zkušební tisk `clamp.stl` a `bezel.stl`: ověříš, jestli příložka jde na
+kolíčky ztuha (má jít), a jestli displej sedí v kroužku.
 
 ## Co budeš potřebovat
 
-- 4× samořezný šroub M2 × 6 (příložky displeje),
-- 4× samořezný šroub M2 × 8 (dno),
-- displej a desku propojené vodiči (zapojení je v hlavním [README](../../README.md#zapojení)),
-- volitelně 4 samolepicí nožičky a kapku lepidla.
+- displej a desku propojené **připájenými drátky** (asi 10–12 cm, nejlépe lanko 0,14–0,25 mm²);
+  zapojení je v hlavním [README](../../README.md#zapojení),
+- žádné šrouby; volitelně kapku vteřinového lepidla a 4 samolepicí nožičky.
 
 ## Sestavení
 
-1. **Displej na čelní desku.** Vlož displej sklem do okna čelní desky (výstupek s kolíky nahoru, v mezeře
-   vymezovacího kroužku). Přes zadní stranu dej obě příložky výstupky k displeji a přišroubuj je čtyřmi šroubky
-   M2 × 6. Utahuj jen tak, aby displej nedrnčel.
-2. **Vodiče.** K displeji připoj vodiče (dupont nebo připájené), dlouhé asi 10–12 cm.
-3. **Čelní deska do těla.** Vodiče protáhni otvorem v čele dovnitř a čelní desku s displejem zatlač zepředu do
-   rámečku, dokud nedosedne na horní doraz. Drží na tření, případně ji zajisti kapkou lepidla po stranách.
-4. **Deska do dna.** Polož desku součástkami nahoru na podpěru na dně, konektorem USB-C k zadní hraně a druhým
-   koncem k zarážce. Zespodu může být přichycená kouskem oboustranné pásky. Připoj vodiče z displeje.
-5. **Kolík BOOT.** Zastrč kolík shora do otvoru ve víku. Má viset volně, dosedat na tlačítko BOOT a hlavička má
-   být asi 0,7 mm nad víkem. Když tlačítko nereaguje, použij delší kolík, když hlavička leží na víku a tlačítko
-   „nepouští", kratší.
-6. **Dno.** Nasaď dno zespodu a přišroubuj ho čtyřmi šroubky M2 × 8. Pak připoj kabel USB-C zezadu.
+1. **Drátky.** Připájej drátky k displeji (z boku nebo zezadu na ploškách výstupku, kolíkovou lištu nepájej)
+   a k desce. Spoje na desce veď tak, aby nic netrčelo pod ní víc než 3 mm (výška podpěry).
+2. **Displej na čelní desku.** Vlož displej sklem do okna čelní desky, výstupkem nahoru do mezery ve vymezovacím
+   kroužku. Na kolíčky nasaď obě příložky výstupky k displeji a zatlač je až na doraz (ztuha, případně jemně
+   poklepej). Když příložka drží volně, kápni na kolíček vteřinové lepidlo, nebo konec kolíčku roztav
+   hrotem páječky, aby vznikla hlavička.
+3. **Čelní deska do těla.** Drátky protáhni otvorem v čele dovnitř a čelní desku s displejem zatlač zepředu
+   do rámečku, dokud nedosedne na horní doraz. Drží na tření, případně ji zajisti kapkou lepidla po stranách.
+4. **Tlačítka.** Otoč tělo víkem dolů a zevnitř zasuň oba kolíky do vodítek (tenčím hrotem dovnitř krabičky).
+   Nákružek jim nedovolí vypadnout víkem ven.
+5. **Deska do dna.** Polož desku součástkami nahoru na podpěru na dně, konektorem USB-C k zadní hraně a druhým
+   koncem k zarážce. Můžeš ji přichytit tenkou oboustrannou páskou nebo kapkou tavného lepidla u zarážky.
+6. **Dno.** Zasuň dno do těla tak, aby konektor USB-C seděl v otvoru v zadní stěně, a zatlač, až všechny čtyři
+   západky cvaknou do okének v bocích. Krabičku otoč a připoj kabel USB-C zezadu.
 
-Malý otvor vedle kolíku vede nad tlačítko RESET: v případě potřeby ho zmáčkneš kancelářskou sponkou.
+Kolíky leží volně na tlačítkách desky a horní konec vyčnívá asi 0,7 mm nad víko. Když tlačítko nereaguje, dej
+delší kolík; když je kolík zapuštěný pod víkem nebo tlačítko zůstává stisknuté, kratší.
+Dno jde zase ven: malým plochým šroubovákem zatlač zuby západek přes okénka v bocích dovnitř.
 
 ## Úpravy v OpenSCADu
 
@@ -77,7 +97,10 @@ nastav, co potřebuješ. Nejdůležitější parametry:
 | `boot_side` | −1 | na které straně USB-C je tlačítko BOOT (−1 vlevo, 1 vpravo při pohledu shora, USB vzadu) |
 | `disp_t_override` | 0 | změřená tloušťka modulu displeje, když se liší od tabulky |
 | `fit` | 0,2 | vůle čelní desky v rámečku (čím volnější tiskárna, tím menší) |
-| `rod_head_gap` | 0,7 | o kolik hlavička kolíku BOOT vyčnívá nad víko |
+| `rod_head_gap` | 0,7 | o kolik tlačítka (kolíky) vyčnívají nad víko |
+| `peg_hole` | 2,6 | otvor v příložce pro kolíček Ø 2,5 (když příložka nejde nasadit, zvětši o 0,1) |
+| `clip_bump` | 0,8 | jak hluboko zapadne zub západky dna (menší = dno jde lehčeji) |
+| `label` | `true` | vyrýt nápisy BOOT a RST na víko |
 
 Pro výšku pod monitorem je rozhodující `tilt`: OpenSCAD po vykreslení vypíše výšku krabičky.
 Pak `part` přepni na jednotlivé díly (F6, Export STL), nebo spusť `./build.sh` (např. `TILT=30 ./build.sh`),

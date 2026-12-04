@@ -146,7 +146,7 @@ Sestavení S3 je pro běžnou variantu se 4 MB flash a 2 MB PSRAM (čip ESP32-S3
 
 ### Krabička
 
-Tisknutelná krabička pod monitor (displej nakloněný dozadu, USB-C zezadu, tlačítko BOOT kolíkem na víku) je ve složce
+Tisknutelná krabička pod monitor (displej nakloněný dozadu, USB-C zezadu, tlačítka BOOT a RESET na víku, bez šroubků) je ve složce
 [`hardware/krabicka`](hardware/krabicka/README.md): parametrický model v OpenSCADu, hotová STL pro ESP32-C3 i ESP32-S3
 Super Mini a displeje 1,28" GC9A01 a 2,1" GC9B72, náhledy a návod na sestavení.
 
