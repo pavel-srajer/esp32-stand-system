@@ -2,6 +2,7 @@
 #include "ota.h"
 #include "i18n.h"
 #include "settings.h"
+#include "board.h"
 #include <time.h>
 #include <WiFi.h>
 #include <esp_freertos_hooks.h>
@@ -77,6 +78,13 @@ static const char* resetReason() {
   }
 }
 
+const char* sysinfoDisplayName() {
+  static char b[32];
+  snprintf(b, sizeof b, "%s %d%c%s\" %dx%d", BOARD_DISPLAY_CHIP, BOARD_DISPLAY_INCH_INT,
+           gCfg.lang == LANG_EN ? '.' : ',', BOARD_DISPLAY_INCH_FRAC, BOARD_PANEL_SIZE, BOARD_PANEL_SIZE);
+  return b;
+}
+
 void sysinfoJson(JsonObject o) {
   // teplotu čteme max. 1× za 2 s (senzor se pokaždé zapíná/vypíná)
   static float temp = NAN;
@@ -90,6 +98,8 @@ void sysinfoJson(JsonObject o) {
 
   o["fw"] = FW_VERSION;
   o["build"] = __DATE__ " " __TIME__;
+  o["board"] = BOARD_NAME;
+  o["display"] = sysinfoDisplayName();
   o["chip"] = ESP.getChipModel();
   o["rev"] = ESP.getChipRevision();
   o["mhz"] = ESP.getCpuFreqMHz();

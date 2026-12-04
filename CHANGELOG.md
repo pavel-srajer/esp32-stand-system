@@ -10,6 +10,9 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 
 ## v0.22.1 – 2026-12-04
 
+### Vylepšení
+- Úvodní obrazovka po zapnutí, stránka Systém a nastavení (sekce Firmware) ukazují desku (ESP32-C3 / S3 Super Mini) a displej (např. GC9B72 2,1" 360x360). V `/api/status` jsou pole `board` a `display`.
+
 ### Opravy chyb
 - Světlý motiv: otáčející se paprsek radaru letadel (a další tmavé podklady, např. kruhy radaru) se kreslil tmavě a na bílém pozadí vypadal jako kus tmavého motivu. Tmavé podkladové barvy se teď ve světlém motivu mění na světlé odstíny stejné barvy.
 
