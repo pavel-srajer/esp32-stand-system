@@ -8,6 +8,12 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
+## v0.23.4 – 2026-12-04
+
+### Improvements
+- Light theme: pale colored texts (speed, distance, name day) use the same hue at full saturation, so they are readable on the white background.
+- Light theme: past quarter-hours in the spot price chart are lightened instead of darkened.
+
 ## v0.23.3 – 2026-12-04
 
 ### Improvements

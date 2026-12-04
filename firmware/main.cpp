@@ -976,7 +976,7 @@ static const int CX = 120, CY = 120;
 // ---------------- Denní (světlý) / noční (tmavý) motiv ----------------
 // Obrazovky se kreslí barvami pro černé pozadí. Ve světlém motivu se každá barva z rgb()
 // přepočítá pro bílé pozadí: šedé odstíny se obrátí (bílý text -> černý, tmavá mřížka ->
-// světle šedá, šedý text -> tmavě šedý), barevné zůstanou stejné jako v tmavém motivu.
+// světle šedá, šedý text -> tmavě šedý), barevné zůstanou jako v tmavém motivu (bledé v plné sytosti).
 static bool gLight = false;  // právě se kreslí obrazovka ve světlém motivu
 
 static uint16_t rgbRaw(uint8_t r, uint8_t g, uint8_t b) { return lgfx::color565(r, g, b); }
@@ -1001,9 +1001,9 @@ static uint16_t lightColor(uint8_t r8, uint8_t g8, uint8_t b8) {
     for (int i = 0; i < 3; i++) o[i] = (uint8_t)constrain(lroundf((1 - c[i]) * 0.55f * 255), 0L, 255L);
     return lgfx::color565(o[0], o[1], o[2]);
   }
-  // barevné zůstanou přesně jako v tmavém motivu (odstín je přednější než kontrast,
-  // světlé jako žlutá jsou proto na bílé hůř čitelné)
-  for (int i = 0; i < 3; i++) o[i] = (uint8_t)lroundf(c[i] * 255);
+  // barevné si nechají odstín i jas z tmavého motivu, jen bledé (pastelové) dostanou plnou
+  // sytost (nejslabší složka na 0): světle žlutá -> žlutá, světle modrá -> modrá, jinak na bílé mizí
+  for (int i = 0; i < 3; i++) o[i] = (uint8_t)lroundf((c[i] - mn) / d * mx * 255);
   return lgfx::color565(o[0], o[1], o[2]);
 }
 
@@ -2269,7 +2269,11 @@ static void drawPrice(uint32_t now) {
     int yv = yOf(v);
     uint16_t c = colOf(v);
     if (!showTom && i == slot) c = rgb(255, 255, 255);
-    else if (!showTom && i < slot) c = lgfx::color565(((c >> 11) & 31) * 3, ((c >> 5) & 63) * 1, (c & 31) * 3);  // minulost tlumeně
+    else if (!showTom && i < slot) {  // minulost tlumeně: v tmavém motivu ztmavená, ve světlém zesvětlená
+      int r5 = (c >> 11) & 31, g6 = (c >> 5) & 63, b5 = c & 31;
+      if (gLight) c = lgfx::color565((r5 + 31) * 4, (g6 + 63) * 2, (b5 + 31) * 4);
+      else c = lgfx::color565(r5 * 3, g6 * 1, b5 * 3);
+    }
     int ya = min(yv, y0), yb = max(yv, y0);
     spr.fillRect(gx + i * 2, ya, 2, max(1, yb - ya), c);
   }
