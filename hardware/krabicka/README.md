@@ -64,7 +64,7 @@ a víčko zacvakne (má jít ztuha).
 
 - displej a desku propojené **připájenými drátky** (asi 6–8 cm, nejlépe silikonové lanko 28–30 AWG);
   zapojení je v hlavním [README](../../README.md#zapojení),
-- žádné šrouby; volitelně kousek tenké oboustranné pásky a 4 samolepicí nožičky.
+- žádné šrouby ani lepidlo; volitelně 4 samolepicí nožičky.
 
 ## Sestavení
 
@@ -75,9 +75,10 @@ a víčko zacvakne (má jít ztuha).
 3. **Víčko displeje.** Zatlač víčko zezadu do rámečku, až zacvakne do drážky. Mezikruží na víčku tlačí
    na okraj desky displeje. Ven jde víčko vypáčit zářezem nahoře.
 4. **Deska.** Polož desku součástkami nahoru na podpěru v podstavci, anténou dopředu k zarážce a konektorem
-   USB-C dozadu. Můžeš ji přichytit kouskem oboustranné pásky.
+   USB-C dozadu. Vpředu ji drží zarážka a boční lišty, vzadu dvě zarážky vedle konektoru USB-C.
 5. **Kryt.** Zasuň kryt zezadu víkem napřed po lištách v bocích, až konektor USB-C sedí v otvoru a obě
-   západky cvaknou do okének v bocích. Připoj kabel USB-C.
+   západky cvaknou do okének v bocích. Přítlak na spodku víka dosedne na plášť konektoru USB-C a drží desku
+   dole, takže se nehne ani při zasouvání a vytahování kabelu. Připoj kabel USB-C.
 
 Kryt jde ven, když malým plochým šroubovákem zatlačíš zuby západek přes okénka v bocích dovnitř a kryt
 vytáhneš dozadu.
@@ -104,6 +105,7 @@ nastav, co potřebuješ. Nejdůležitější parametry:
 | `key_gap` | 0,4 | vůle mezi kolíčkem jazýčku a tlačítkem na desce |
 | `key_d`, `key_h` | 5, 1,5 | průměr a výška vystouplého hmatníku |
 | `tongue_t` | 1,2 | tloušťka jazýčku (tenčí = měkčí tlačítko) |
+| `usb_press_gap` | 0 | mezera mezi přítlakem v krytu a pláštěm USB-C; když deska v krytu hraje, dej −0,2 |
 | `label` | `true` | vyrýt nápisy BOOT a RST do víka |
 
 OpenSCAD po vykreslení vypíše výšku stojánku a rozměry podstavce. Díly vyexportuješ přepnutím `part`

@@ -42,6 +42,7 @@ key_gap = 0.4;       // mezera mezi kolíčkem jazýčku a tlačítkem na desce
 tongue_w = 8;        // šířka pružného jazýčku (jazýček pruží od boku podstavce ke středu)
 tongue_t = 1.2;      // tloušťka jazýčku
 slot = 0.6;          // šířka prořezu kolem jazýčku
+usb_press_gap = 0;   // mezera mezi přítlakem v krytu a pláštěm USB-C (záporná = přitlačí víc)
 
 /* [Kryt – západky] */
 clip_len = 9;
@@ -205,6 +206,9 @@ module board_bed() {
     translate([-5, by0 - 0.3 - 2, floor_t - eps]) cube([10, 2, rib_h + pcb_t + 1.5]);
     for (sx = [-1, 1]) translate([sx * (b_w / 2 + 0.3) + (sx > 0 ? 0 : -1.2), by0 - 2.3, floor_t - eps])
         cube([1.2, 4, rib_h + pcb_t + 1]);
+    // zarážky za zadní hranou DPS (vedle konektoru USB-C), deska nemůže dozadu
+    for (sx = [-1, 1]) let(xa = usb_x + sx * (usb_w / 2 + 0.6), xb = sx * (b_w / 2 - 0.8))
+        translate([min(xa, xb), pcb_edge_y + 0.2, floor_t - eps]) cube([abs(xb - xa), back_in - 0.1 - pcb_edge_y - 0.2, rib_h + pcb_t + 0.8]);
 }
 
 clip_z = (floor_t + plate_top) / 2;
@@ -252,6 +256,8 @@ module cover() {
                 translate([p[0], p[1], btn_top + key_gap]) cylinder(d = 3, h = hb - tongue_t - btn_top - key_gap + eps);
                 translate([p[0], p[1], hb - eps]) cylinder(d1 = key_d, d2 = key_d - 1, h = key_h + eps);
             }
+            // přítlak na plášť konektoru USB-C: drží desku dole a na místě (bez pásky)
+            usb_press();
         }
         for (p = btns) tongue_cut(p);
         translate([usb_x, Db + 1, usb_cz]) rotate([90, 0, 0])
@@ -260,6 +266,12 @@ module cover() {
             translate([(i == 0 ? -1 : 1) * max(abs(btns[i][0]), 5.5), btns[i][1] - tongue_w / 2 - slot - 3, hb - 0.6])
                 linear_extrude(1) text(btn_names[i], size = 2.6, font = "DejaVu Sans:style=Bold", halign = "center", valign = "center");
     }
+}
+module usb_press() {
+    z0 = pcb_top + usb_h + usb_press_gap;
+    y0 = usb_edge_y - 5.5; y1 = usb_edge_y - 1;
+    translate([usb_x, 0, 0]) rotate([90, 0, 90]) linear_extrude(usb_w - 2, center = true)
+        polygon([[y0, hb - wall + eps], [y0, z0], [y1 - 1, z0], [y1, z0 + 1], [y1, hb - wall + eps]]);
 }
 module arm(hw) {
     translate([0, 0, clip_z - clip_w / 2]) linear_extrude(clip_w)

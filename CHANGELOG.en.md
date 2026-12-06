@@ -12,6 +12,7 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 
 ### Improvements
 - Stand: the dimensions of the ESP32-C3 and ESP32-S3 Super Mini boards, the USB-C connector and the position of the BOOT and RST buttons are now measured with calipers (previously estimated). The buttons sit close together on the boards, so the flexible tongues in the lid run from the sides towards the middle. New measurement sheet `hardware/krabicka/koty-desek.xlsx` for boards from other makers.
+- Stand: the ESP board is held without tape. Two stops sit behind the rear edge of the board and the cover presses on the USB-C connector shell, so the board does not move when the cable is plugged in or pulled out.
 
 ## v0.23.4 – 2026-12-04
 
