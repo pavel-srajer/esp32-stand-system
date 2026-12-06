@@ -8,6 +8,11 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
+## Upcoming
+
+### Improvements
+- Stand: the dimensions of the ESP32-C3 and ESP32-S3 Super Mini boards, the USB-C connector and the position of the BOOT and RST buttons are now measured with calipers (previously estimated). The buttons sit close together on the boards, so the flexible tongues in the lid run from the sides towards the middle. New measurement sheet `hardware/krabicka/koty-desek.xlsx` for boards from other makers.
+
 ## v0.23.4 – 2026-12-04
 
 ### Improvements

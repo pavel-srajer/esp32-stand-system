@@ -30,20 +30,16 @@ disp_t_override = 0; // změřená tloušťka modulu (sklo + DPS), 0 = podle tab
 snap = 0.4;          // výstupek víčka, který zacvakne do drážky v rámečku
 
 /* [Deska] */
-pcb_t = 1.0;         // tloušťka DPS desky
 rib_h = 1.5;         // výška podpěry pod deskou (cín zespodu)
 floor_t = 1.6;       // tloušťka dna
 usb_hole_w = 12.5;   // otvor pro koncovku kabelu USB-C
 usb_hole_h = 7.5;
-boot_side = -1;      // na které straně USB-C je BOOT (-1 vlevo, 1 vpravo při pohledu zepředu)
 
 /* [Tlačítka v krytu] */
-btn_h = 1.5;         // výška hmatníku tlačítka na desce nad DPS
-key_d = 6;           // průměr vystouplého hmatníku nahoře
+key_d = 5;           // průměr vystouplého hmatníku nahoře
 key_h = 1.5;         // o kolik hmatník vystupuje
 key_gap = 0.4;       // mezera mezi kolíčkem jazýčku a tlačítkem na desce
-tongue_w = 8;        // šířka pružného jazýčku
-tongue_len = 13;     // délka jazýčku (pruží od přední strany)
+tongue_w = 8;        // šířka pružného jazýčku (jazýček pruží od boku podstavce ke středu)
 tongue_t = 1.2;      // tloušťka jazýčku
 slot = 0.6;          // šířka prořezu kolem jazýčku
 
@@ -59,14 +55,18 @@ $fn = 96;
 t = tilt;
 eps = 0.01;
 
-// Desky: [délka, šířka, výška USB-C, šířka USB-C, tlačítko: od hrany s USB, od osy]
-// Délky/šířky: espboards.dev (C3 22,52 × 18, S3 23,5 × 18), TH3D datasheet C3.
-// Poloha tlačítek není v žádném zdroji v číslech – odhad (po stranách USB-C), ověř posuvkou.
+// Desky – změřeno posuvkou (Pavel, 2026-12-06), deska součástkami nahoru, USB-C od sebe:
+// [L délka DPS, W šířka DPS, E tloušťka DPS, U1 přesah USB-C přes hranu DPS, U2 šířka USB-C,
+//  U3 levý bok DPS -> osa USB-C, G výška USB-C nad DPS,
+//  levé tlačítko [A od hrany DPS u USB-C, B od levého boku], pravé [C, D od pravého boku] (ke středu hmatníku),
+//  F vršek hmatníku nad DPS, K průměr hmatníku, BOOT vlevo (true) / vpravo (false)]
+// Kótovací list: viz README (Z čeho jsou rozměry).
 function board_dims(b) = b == "S3"
-    ? [23.5, 18, 3.3, 9.0, 2.6, 6.6]
-    : [22.52, 18, 3.3, 9.0, 2.6, 6.6];
+    ? [23.60, 18.05, 1.09, 1.76, 8.86, 8.94, 3.06, [8.68, 5.05], [8.68, 5.05], 1.44, 1.34, true]
+    : [22.70, 17.80, 0.90, 1.63, 8.86, 8.94, 3.06, [9.19, 5.72], [9.19, 5.72], 2.07, 1.64, true];
 B = board_dims(board);
-b_len = B[0]; b_w = B[1]; usb_h = B[2]; usb_w = B[3]; btn_from_usb = B[4]; btn_off = B[5];
+b_len = B[0]; b_w = B[1]; pcb_t = B[2]; usb_over = B[3]; usb_w = B[4]; usb_x = B[5] - B[1] / 2; usb_h = B[6];
+btn_l = B[7]; btn_r = B[8]; btn_h = B[9]; btn_k = B[10]; boot_left = B[11];
 
 // Displeje: [průměr kulaté DPS, délka DPS s výstupkem, tloušťka, průměr skla, aktivní plocha, okno, šířka výstupku]
 // GC9A01 1,28": 38 × 45,5 × 4,5 mm, aktivní Ø 32,4 (datasheet 1,28" TFT, protosupplies.com);
@@ -99,12 +99,13 @@ Db = box_depth;
 back_in = Db - wall - fit;                 // vnitřní plocha zadní stěny
 pcb_z = floor_t + rib_h;
 pcb_top = pcb_z + pcb_t;
-usb_edge_y = back_in - 0.3;
+usb_edge_y = back_in - 0.3;               // čelo konektoru USB-C
+pcb_edge_y = usb_edge_y - usb_over;       // hrana DPS u USB-C
 usb_cz = pcb_top + usb_h / 2;
 btn_top = pcb_top + btn_h;
-boot_x = boot_side * btn_off;
-rst_x = -boot_x;
-btn_y = usb_edge_y - btn_from_usb;
+// tlačítka: [x, y] středu hmatníku, levé = -x při pohledu zepředu
+btns = [[-(b_w / 2 - btn_l[1]), pcb_edge_y - btn_l[0]], [b_w / 2 - btn_r[1], pcb_edge_y - btn_r[0]]];
+btn_names = boot_left ? ["BOOT", "RST"] : ["RST", "BOOT"];
 // výška podstavce: víko nad konektorem USB-C a nad otvorem pro kabel
 hb = ceil((max(usb_cz + usb_hole_h / 2 + 1, pcb_top + usb_h + 1) + wall) * 2) / 2;
 plate_top = hb - wall;
@@ -183,19 +184,23 @@ module front() {
 // přední hrana víka (svět y) – rovina zadní strany rámečku ve výšce spodku víka
 lid_front_y = (ring_d + fit + (hb - wall) * sin(t)) / cos(t);
 
-// prořez kolem jazýčku (otevřený dopředu = ohyb vpředu) a ztenčení jazýčku
-module tongue_cut(x) {
-    y0 = btn_y - tongue_len + 3;   // ohyb
-    y1 = btn_y + 3;                 // volný konec
-    translate([x, 0, hb - wall - 1]) linear_extrude(wall + 2) difference() {
-        translate([-tongue_w / 2 - slot, y0]) square([tongue_w + 2 * slot, y1 - y0 + slot]);
-        translate([-tongue_w / 2, y0 - 1]) square([tongue_w, y1 - y0 + 1]);
+// prořez kolem jazýčku a jeho ztenčení: jazýček vede od boku víka (ohyb) ke středu (volný konec)
+function tongue_free(p) = sign(p[0]) * max(slot / 2, abs(p[0]) - key_d / 2 - 0.6);
+module tongue_cut(p) {
+    s_ = sign(p[0]);
+    xf = tongue_free(p);                  // volný konec
+    xh = s_ * (cav_x - fit - 1.5);         // ohyb (u boku nechá okraj 1,5 mm)
+    x0 = min(xf, xh); x1 = max(xf, xh);
+    y0 = p[1] - tongue_w / 2; y1 = p[1] + tongue_w / 2;
+    translate([0, 0, hb - wall - 1]) linear_extrude(wall + 2) difference() {
+        translate([s_ > 0 ? x0 - slot : x0, y0 - slot]) square([x1 - x0 + slot, y1 - y0 + 2 * slot]);
+        translate([x0 - (s_ > 0 ? 0 : 1), y0]) square([x1 - x0 + 1, y1 - y0]);
     }
-    translate([x - tongue_w / 2, y0, hb - wall - 1]) cube([tongue_w, y1 - y0, 1 + wall - tongue_t]);
+    translate([x0, y0, hb - wall - 1]) cube([x1 - x0, y1 - y0, 1 + wall - tongue_t]);
 }
 
 module board_bed() {
-    by0 = usb_edge_y - b_len;
+    by0 = pcb_edge_y - b_len;
     translate([-3, by0, floor_t - eps]) cube([6, b_len, rib_h + eps]);
     translate([-5, by0 - 0.3 - 2, floor_t - eps]) cube([10, 2, rib_h + pcb_t + 1.5]);
     for (sx = [-1, 1]) translate([sx * (b_w / 2 + 0.3) + (sx > 0 ? 0 : -1.2), by0 - 2.3, floor_t - eps])
@@ -243,17 +248,17 @@ module cover() {
             // výstupky do důlků v bocích
             for (sx = [-1, 1]) translate([sx * hw, lid_front_y + 3, hb - wall / 2]) sphere(r = 0.5, $fn = 16);
             // kolíčky jazýčků a vystouplé hmatníky
-            for (x = [boot_x, rst_x]) {
-                translate([x, btn_y, btn_top + key_gap]) cylinder(d = 3, h = hb - tongue_t - btn_top - key_gap + eps);
-                translate([x, btn_y, hb - eps]) cylinder(d1 = key_d, d2 = key_d - 1, h = key_h + eps);
+            for (p = btns) {
+                translate([p[0], p[1], btn_top + key_gap]) cylinder(d = 3, h = hb - tongue_t - btn_top - key_gap + eps);
+                translate([p[0], p[1], hb - eps]) cylinder(d1 = key_d, d2 = key_d - 1, h = key_h + eps);
             }
         }
-        for (x = [boot_x, rst_x]) tongue_cut(x);
-        translate([0, Db + 1, usb_cz]) rotate([90, 0, 0])
+        for (p = btns) tongue_cut(p);
+        translate([usb_x, Db + 1, usb_cz]) rotate([90, 0, 0])
             linear_extrude(wall + fit + 2) offset(r = 2) square([usb_hole_w - 4, usb_hole_h - 4], center = true);
-        if (label) for (l = [[boot_x, "BOOT"], [rst_x, "RST"]])
-            translate([l[0], btn_y - tongue_len + 3 - 3.5, hb - 0.6]) linear_extrude(1)
-                text(l[1], size = 2.6, font = "DejaVu Sans:style=Bold", halign = "center", valign = "center");
+        if (label) for (i = [0, 1])
+            translate([(i == 0 ? -1 : 1) * max(abs(btns[i][0]), 5.5), btns[i][1] - tongue_w / 2 - slot - 3, hb - 0.6])
+                linear_extrude(1) text(btn_names[i], size = 2.6, font = "DejaVu Sans:style=Bold", halign = "center", valign = "center");
     }
 }
 module arm(hw) {
@@ -272,10 +277,10 @@ module display_model() {   // souřadnice hlavy
     color("#111") ycyl(disp_glass / 2, lip, lip + disp_t - 1);
 }
 module board_model() {
-    by0 = usb_edge_y - b_len;
+    by0 = pcb_edge_y - b_len;
     color("#2b2b2b") translate([-b_w / 2, by0, pcb_z]) cube([b_w, b_len, pcb_t]);
-    color("silver") translate([-usb_w / 2, usb_edge_y - 7.3, pcb_top]) cube([usb_w, 7.5, usb_h]);
-    color("#ddd") for (x = [boot_x, rst_x]) translate([x - 1.5, btn_y - 2, pcb_top]) cube([3, 4, btn_h]);
+    color("silver") translate([usb_x - usb_w / 2, usb_edge_y - 7.3, pcb_top]) cube([usb_w, 7.3, usb_h]);
+    color("#ddd") for (p = btns) translate([p[0], p[1], pcb_top]) cylinder(d = btn_k, h = btn_h);
 }
 module assembly() {
     color("#5b6470") front();
