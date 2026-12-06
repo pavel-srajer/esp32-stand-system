@@ -23,7 +23,8 @@ se zacvaknou.
 | GC9B72 2,1" | ESP32-C3 Super Mini | 73 mm | Ø 64 mm | 38 × 40 × 12,5 mm | [`stl/c3-gc9b72-2.1/`](stl/c3-gc9b72-2.1/) |
 | GC9B72 2,1" | ESP32-S3 Super Mini | 73 mm | Ø 64 mm | 38 × 40 × 12,5 mm | [`stl/s3-gc9b72-2.1/`](stl/s3-gc9b72-2.1/) |
 
-Desky C3 a S3 se liší jen délkou (22,52 vs. 23,5 mm), proto se liší jen lůžko desky v předním dílu.
+Desky C3 a S3 se liší rozměry (22,70 × 17,80 vs. 23,60 × 18,05 mm) a polohou tlačítek, proto se liší lůžko desky
+v předním dílu a tlačítka v krytu.
 
 ## Díly a tisk
 
@@ -38,9 +39,10 @@ V každé složce `stl/<deska>-<displej>/` je:
 Žádný díl nepotřebuje podpory a všechno se vejde na podložku 220 × 220 mm. Čelo předního dílu leží na
 podložce, takže bude hladké (na texturovaném plátu dostane jeho texturu).
 
-**Tlačítka:** ve víku jsou dva jazýčky, proříznuté ze tří stran a ztenčené na 1,2 mm, takže pruží. Nahoře
-mají vystouplý hmatník (Ø 6 mm, 1,5 mm nad víkem), zespodu kolíček, který při stisku zmáčkne tlačítko na
-desce. V klidu je mezi kolíčkem a tlačítkem 0,4 mm vůle, aby tlačítko nezůstalo stisknuté.
+**Tlačítka:** ve víku jsou dva jazýčky, proříznuté ze tří stran a ztenčené na 1,2 mm, takže pruží. Každý vede
+od boku víka ke středu, kde mají oba volné konce (tlačítka na deskách jsou blízko u sebe). Nahoře mají vystouplý
+hmatník (Ø 5 mm, 1,5 mm nad víkem), zespodu kolíček, který při stisku zmáčkne tlačítko na desce. V klidu je mezi
+kolíčkem a tlačítkem 0,4 mm vůle, aby tlačítko nezůstalo stisknuté.
 
 ### Nastavení pro Ender 3 V2 Neo a PETG
 
@@ -62,7 +64,7 @@ a víčko zacvakne (má jít ztuha).
 
 - displej a desku propojené **připájenými drátky** (asi 6–8 cm, nejlépe silikonové lanko 28–30 AWG);
   zapojení je v hlavním [README](../../README.md#zapojení),
-- žádné šrouby; volitelně kousek tenké oboustranné pásky a 4 samolepicí nožičky.
+- žádné šrouby ani lepidlo; volitelně 4 samolepicí nožičky.
 
 ## Sestavení
 
@@ -73,9 +75,10 @@ a víčko zacvakne (má jít ztuha).
 3. **Víčko displeje.** Zatlač víčko zezadu do rámečku, až zacvakne do drážky. Mezikruží na víčku tlačí
    na okraj desky displeje. Ven jde víčko vypáčit zářezem nahoře.
 4. **Deska.** Polož desku součástkami nahoru na podpěru v podstavci, anténou dopředu k zarážce a konektorem
-   USB-C dozadu. Můžeš ji přichytit kouskem oboustranné pásky.
+   USB-C dozadu. Vpředu ji drží zarážka a boční lišty, vzadu dvě zarážky vedle konektoru USB-C.
 5. **Kryt.** Zasuň kryt zezadu víkem napřed po lištách v bocích, až konektor USB-C sedí v otvoru a obě
-   západky cvaknou do okének v bocích. Připoj kabel USB-C.
+   západky cvaknou do okének v bocích. Přítlak na spodku víka dosedne na plášť konektoru USB-C a drží desku
+   dole, takže se nehne ani při zasouvání a vytahování kabelu. Připoj kabel USB-C.
 
 Kryt jde ven, když malým plochým šroubovákem zatlačíš zuby západek přes okénka v bocích dovnitř a kryt
 vytáhneš dozadu.
@@ -95,14 +98,14 @@ nastav, co potřebuješ. Nejdůležitější parametry:
 | `display` | `GC9A01_128` | displej `GC9A01_128` nebo `GC9B72_21` |
 | `tilt` | 15 | náklon hlavy dozadu od svislice (°), 0 = svisle |
 | `box_depth` | 40 | hloubka podstavce |
-| `boot_side` | −1 | na které straně USB-C je tlačítko BOOT (−1 vlevo, 1 vpravo při pohledu zepředu) |
 | `disp_t_override` | 0 | změřená tloušťka modulu displeje, když se liší od tabulky |
 | `fit` | 0,2 | vůle mezi díly (čím přesnější tiskárna, tím menší) |
 | `snap` | 0,4 | jak hluboko víčko displeje zacvakne do drážky |
 | `clip_bump` | 0,7 | jak hluboko zapadnou zuby západek krytu |
 | `key_gap` | 0,4 | vůle mezi kolíčkem jazýčku a tlačítkem na desce |
-| `key_d`, `key_h` | 6, 1,5 | průměr a výška vystouplého hmatníku |
+| `key_d`, `key_h` | 5, 1,5 | průměr a výška vystouplého hmatníku |
 | `tongue_t` | 1,2 | tloušťka jazýčku (tenčí = měkčí tlačítko) |
+| `usb_press_gap` | 0 | mezera mezi přítlakem v krytu a pláštěm USB-C; když deska v krytu hraje, dej −0,2 |
 | `label` | `true` | vyrýt nápisy BOOT a RST do víka |
 
 OpenSCAD po vykreslení vypíše výšku stojánku a rozměry podstavce. Díly vyexportuješ přepnutím `part`
@@ -116,14 +119,13 @@ a náhledy.
 | GC9A01 1,28" | DPS 38 × 45,5 mm, tloušťka 4,5 mm, aktivní plocha Ø 32,4 mm | [datasheet 1,28" TFT](https://cdn.shopify.com/s/files/1/1509/1638/files/1_28inchTFT_datasheet.pdf), [ProtoSupplies](https://protosupplies.com/product/ips-lcd-128-round-pcb-gc9a01/) |
 | GC9A01 1,28" | doporučené okno Ø 33 mm | [lcddisplay.co](https://lcddisplay.co/en/1-28-240x240-circular-display-spi-interface/) |
 | GC9B72 2,1" | DPS 59,24 × 67,47 mm, sklo Ø 55,92, aktivní Ø 52,92, tloušťka 3,51 mm, výstupek 30 mm, 10 kolíků | výkres výrobce (TZT) |
-| ESP32-C3 Super Mini | 22,52 × 18 mm, součástky jen na horní straně | [espboards.dev](https://www.espboards.dev/esp32/esp32-c3-super-mini/), [datasheet (TH3D)](https://www.th3dstudio.com/wp-content/uploads/2024/05/ESP32-C3-SuperMini-datasheet.pdf) |
-| ESP32-S3 Super Mini | 23,5 × 18 mm | [espboards.dev](https://www.espboards.dev/esp32/esp32-s3-super-mini/) |
+| ESP32-C3 Super Mini | DPS 22,70 × 17,80 × 0,90 mm, USB-C přečnívá 1,63 mm, tlačítka 9,19 mm od hrany s USB-C a 5,72 mm od boku, BOOT vlevo | změřeno posuvkou (deska TENSTAR ROBOT), [`koty-desek.xlsx`](koty-desek.xlsx) |
+| ESP32-S3 Super Mini | DPS 23,60 × 18,05 × 1,09 mm, USB-C přečnívá 1,76 mm, tlačítka 8,68 mm od hrany s USB-C a 5,05 mm od boku, BOOT vlevo | změřeno posuvkou, [`koty-desek.xlsx`](koty-desek.xlsx) |
 
-Co žádný zdroj v číslech neuvádí, a je proto odhadnuté (před tiskem ověř posuvkou):
+Rozměry desek jsou změřené na konkrétních kusech. Desky Super Mini od jiných výrobců se můžou lišit hlavně
+polohou tlačítek. Pak vyplň kótovací list [`koty-desek.xlsx`](koty-desek.xlsx) (obrázek s kótami je
+[`koty-desek.png`](koty-desek.png)) a hodnoty přepiš do funkce `board_dims()` v `krabicka.scad`.
+Rozměry displejů jsou ve funkci `disp_dims()`.
 
-- **poloha tlačítek BOOT a RESET na desce** (model počítá s tlačítky po stranách USB-C, střed 2,6 mm od hrany
-  a 6,6 mm od osy desky), strana, na které je BOOT (`boot_side`), a jejich výška (`btn_h`, 1,5 mm),
-- **tloušťka DPS desky** (1,0 mm) a **výška konektoru USB-C** (3,3 mm),
-- **šířka výstupku s kolíky u 1,28" displeje** (18 mm; podle ní je široký průchod z rámečku do podstavce).
-
-Rozměry desek a polohu tlačítek uprav ve funkci `board_dims()` v `krabicka.scad`, rozměry displejů v `disp_dims()`.
+Odhadnutá zůstává jen **šířka výstupku s kolíky u 1,28" displeje** (18 mm; podle ní je široký průchod
+z rámečku do podstavce).

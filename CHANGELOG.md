@@ -8,6 +8,12 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
+## Připravuje se
+
+### Vylepšení
+- Stojánek: rozměry desek ESP32-C3 a ESP32-S3 Super Mini, konektoru USB-C a poloha tlačítek BOOT a RST jsou změřené posuvkou (dřív odhad). Tlačítka jsou na deskách blízko u sebe, proto pružné jazýčky ve víku vedou od boků ke středu. Nový kótovací list `hardware/krabicka/koty-desek.xlsx` pro desky jiných výrobců.
+- Stojánek: deska ESP drží bez pásky. Za zadní hranou desky jsou dvě zarážky a kryt přitlačí plášť konektoru USB-C, takže se deska nehne ani při zasouvání a vytahování kabelu.
+
 ## v0.23.4 – 2026-12-04
 
 ### Vylepšení

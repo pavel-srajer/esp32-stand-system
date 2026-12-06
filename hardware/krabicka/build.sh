@@ -30,5 +30,5 @@ for disp in GC9A01_128 GC9B72_21; do
   O="--imgsize=1000,900 --colorscheme=Tomorrow -D display=\"$disp\" -D board=\"S3\" -D tilt=$TILT"
   $RUN openscad -q -o nahled/$dn-predek.png --camera=$cam,72,0,25,$dist $O $SCAD
   $RUN openscad -q -o nahled/$dn-zadek.png --camera=$cam,62,0,215,$dist $O $SCAD
-  $RUN openscad -q -o nahled/$dn-rez.png --camera=$cam,80,0,90,$dist -D 'part="section"' -D 'section_x=-6.6' $O $SCAD
+  $RUN openscad -q -o nahled/$dn-rez.png --camera=$cam,80,0,90,$dist -D 'part="section"' -D 'section_x=-3.97' $O $SCAD
 done
