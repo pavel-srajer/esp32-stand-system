@@ -1003,7 +1003,13 @@ static uint16_t lightColor(uint8_t r8, uint8_t g8, uint8_t b8) {
   }
   // barevné si nechají odstín i jas z tmavého motivu, jen bledé (pastelové) dostanou plnou
   // sytost (nejslabší složka na 0): světle žlutá -> žlutá, světle modrá -> modrá, jinak na bílé mizí
-  for (int i = 0; i < 3; i++) o[i] = (uint8_t)lroundf((c[i] - mn) / d * mx * 255);
+  float s[3];
+  for (int i = 0; i < 3; i++) s[i] = (c[i] - mn) / d * mx;
+  // nejsvětlejší barvy (žlutá, světle modrá, zelená) jsou na bílé i v plné sytosti skoro
+  // neviditelné: ztmaví se na jas nejvýš Y = 0,35 (gama 2), ostatní zůstanou beze změny
+  float Y = 0.2126f * s[0] * s[0] + 0.7152f * s[1] * s[1] + 0.0722f * s[2] * s[2];
+  float k = Y > 0.35f ? sqrtf(0.35f / Y) : 1.0f;
+  for (int i = 0; i < 3; i++) o[i] = (uint8_t)lroundf(s[i] * k * 255);
   return lgfx::color565(o[0], o[1], o[2]);
 }
 

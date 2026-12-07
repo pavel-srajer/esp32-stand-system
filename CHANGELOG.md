@@ -14,6 +14,11 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 - Stojánek: rozměry desek ESP32-C3 a ESP32-S3 Super Mini, konektoru USB-C a poloha tlačítek BOOT a RST jsou změřené posuvkou (dřív odhad). Tlačítka jsou na deskách blízko u sebe, proto pružné jazýčky ve víku vedou od boků ke středu. Nový kótovací list `hardware/krabicka/koty-desek.xlsx` pro desky jiných výrobců.
 - Stojánek: deska ESP drží bez pásky. Za zadní hranou desky jsou dvě zarážky a kryt přitlačí plášť konektoru USB-C, takže se deska nehne ani při zasouvání a vytahování kabelu.
 
+## Připravuje se
+
+### Vylepšení
+- Světlý motiv: nejsvětlejší barvy (žlutá, světle modrá, zelená) jsou ztmavené, aby byly na bílém pozadí čitelné (rychlost v detailu letadla, popisky letadel na radaru).
+
 ## v0.23.4 – 2026-12-04
 
 ### Vylepšení
