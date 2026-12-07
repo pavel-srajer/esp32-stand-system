@@ -1016,6 +1016,13 @@ static uint16_t lightColor(uint8_t r8, uint8_t g8, uint8_t b8) {
 static uint16_t rgb(uint8_t r, uint8_t g, uint8_t b) { return gLight ? lightColor(r, g, b) : rgbRaw(r, g, b); }
 static uint16_t bgColor() { return gLight ? rgbRaw(255, 255, 255) : rgbRaw(0, 0, 0); }
 
+// tenké barevné písmo je na bílém pozadí hůř vidět než na černém: ve světlém motivu se
+// takový text vykreslí podruhé o pixel vpravo (tučně), v tmavém zůstane jednou
+static void drawStringBold(const char* str, int x, int y) {
+  spr.drawString(str, x, y);
+  if (gLight) spr.drawString(str, x + 1, y);
+}
+
 // Východ a západ slunce (rovnice NOAA, přesnost ~1 min) pro den, ve kterém je čas t (UTC).
 // Vrací false při polárním dni / noci (polarDay říká, který to je).
 static bool sunTimes(time_t t, float lat, float lon, time_t& rise, time_t& set, bool& polarDay) {
@@ -1557,14 +1564,14 @@ static void drawDetail(const PlaneData& pd) {
           size_t l = strlen(b);
           snprintf(b + l, sizeof b - l, " · %ld°", lroundf(pl.track));
         }
-        spr.drawString(b, CX, cy);
+        drawStringBold(b, CX, cy);
         break;
       case I_DIST:
         spr.setFont(&fontCZ_16);
         spr.setTextColor(rgb(120, 200, 255));
         fmtDec(t, sizeof t, pl.distKm, 1);
         snprintf(b, sizeof b, "%s km %s", t, compass8(pl.brg));
-        spr.drawString(b, CX, cy);
+        drawStringBold(b, CX, cy);
         break;
       case I_INDEX:
         spr.setFont(&fontCZ_12);
