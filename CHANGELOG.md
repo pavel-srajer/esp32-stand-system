@@ -12,6 +12,7 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 
 ### Vylepšení
 - ESP32-S3: webové nastavení má vlastní úlohu, takže odpovídá hned i ve chvíli, kdy zařízení stahuje data (dřív čekalo, než stahování skončí). Na stránce Systém je u volného zásobníku i úloha webu.
+- ESP32-S3: obraz se do displeje posílá po větších blocích (12 řádků místo 4), takže se kreslí rychleji, a v paměti se drží 4× víc log leteckých společností (C3 zůstává kvůli paměti beze změny).
 
 ### Opravy chyb
 - Po uložení nastavení se stránka znovu vrací do nastavení. Po restartu zařízení nejdřív obslouží web a teprve pak začne stahovat data; stránka „Uloženo“ čeká na odpověď déle a zkouší to i po 90 s.

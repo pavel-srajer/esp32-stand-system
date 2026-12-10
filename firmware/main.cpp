@@ -2381,7 +2381,7 @@ static void beginHalf(int half) {
 static void pushHalf(int half) {
   int soft = gPwm ? 100 : gCurPct;
   if (soft != gLutPct) buildLut(soft);
-  static const int LINES = 4;  // řádků najednou (dřív 12 = o 3,8 kB RAM víc)
+  static const int LINES = BOARD_PUSH_LINES;  // řádků najednou (C3: 4 kvůli RAM, S3: 12)
   static_assert(HALF % LINES == 0, "HALF musí být dělitelné LINES");
 #if BOARD_PANEL_SIZE == 360
   // Displej 360×360: snímek 240×240 se zvětší 1,5× – každé 2 pixely (řádky) dají 3,
