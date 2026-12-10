@@ -8,7 +8,7 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
-## Připravuje se
+## v0.23.6 – 2026-12-10
 
 ### Vylepšení
 - Světlý motiv: rychlost a vzdálenost v detailu letadla jsou psané tučně, aby byly na bílém pozadí dobře vidět.
