@@ -1304,7 +1304,7 @@ static void drawRadar(const PlaneData& pd, uint32_t now) {
     spr.setFont(&fonts::Font0);
     spr.setTextColor(col);
     spr.setTextDatum(x > CX + 60 ? textdatum_t::middle_right : textdatum_t::middle_left);
-    spr.drawString(pl.flight, x > CX + 60 ? x - 9 : x + 9, y - 6);
+    drawStringBold(pl.flight, x > CX + 60 ? x - 9 : x + 9, y - 6);
   }
 
   // počet a nejbližší letadlo
@@ -1326,7 +1326,7 @@ static void drawRadar(const PlaneData& pd, uint32_t now) {
     spr.drawString(n.flight, CX, 189);
     snprintf(b, sizeof b, "%s km · %s", d, alt);
     spr.setTextColor(altColor(n.alt));
-    spr.drawString(b, CX, 203);
+    drawStringBold(b, CX, 203);
   } else if (!pd.ok) {
     spr.setTextColor(rgb(255, 120, 0));
     spr.setTextDatum(textdatum_t::top_center);
@@ -2251,7 +2251,7 @@ static void drawPrice(uint32_t now) {
                nxt > cur + 0.005f ? "↑" : nxt < cur - 0.005f ? "↓" : "→");
       spr.setFont(&fontCZ_12);
       spr.setTextColor(colOf(nxt));
-      spr.drawString(b, CX, 108);
+      drawStringBold(b, CX, 108);
     }
   } else {
     spr.setFont(&fontCZ_16);

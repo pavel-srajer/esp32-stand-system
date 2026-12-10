@@ -8,6 +8,11 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
+## v0.23.7 – 2026-12-10
+
+### Improvements
+- Light theme: aircraft labels and the nearest-aircraft details on the radar and the "next 15 min" line of the spot price are bold too.
+
 ## v0.23.6 – 2026-12-10
 
 ### Improvements

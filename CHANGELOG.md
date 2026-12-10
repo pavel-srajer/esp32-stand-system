@@ -8,6 +8,11 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
+## v0.23.7 – 2026-12-10
+
+### Vylepšení
+- Světlý motiv: tučně jsou i popisky letadel a údaje o nejbližším letadle na radaru a řádek „další 15 min“ u spotové ceny.
+
 ## v0.23.6 – 2026-12-10
 
 ### Vylepšení
