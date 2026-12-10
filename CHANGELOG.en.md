@@ -10,6 +10,9 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 
 ## v0.23.8 – 2026-12-10
 
+### Improvements
+- ESP32-S3: the web settings run in their own task, so they answer right away even while the device is downloading data (before they waited for the download to finish). The System page also shows the free stack of the web task.
+
 ### Bug fixes
 - After saving the settings the page returns to the settings again. After the restart the device serves the web first and only then starts downloading data; the "Saved" page waits longer for an answer and keeps trying even after 90 s.
 

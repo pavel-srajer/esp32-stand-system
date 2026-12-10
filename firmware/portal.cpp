@@ -299,7 +299,7 @@ function load(){if(busy)return;busy=true;clearTimeout(tmr);
   ['{{forecast}} Open-Meteo',age(a.fc_age)+(a.fc_age>=0?' · {{alerts}}: '+a.fc_alerts:'')+(a.fc_err?' · {{error}}: '+esc(a.fc_err):'')],
   ['{{rainradar}}',a.rain_frames+' {{frames}}, '+age(a.rain_age)+(a.rain_err?' · '+esc(a.rain_err):'')],['{{radarhere}}',esc(a.rain_info||'–')],['{{logos}}',esc(a.logo||'–')],['{{route}}',esc(a.route||'–')],['{{price}}',(a.price_src?esc(a.price_src)+' · ':'')+age(a.price_age)+(a.price_age>=0?' · {{tomorrow}}: '+(a.price_tom?'✔':'–'):'')+(a.price_err?' · '+esc(a.price_err):'')],['{{station}}',esc(a.station)],
   ['{{pwin}}',a.price_win&&a.price_win.length?a.price_win.map(esc).join('<br>'):'–'],['{{alerts_now}}',a.alerts_now?esc(a.alerts_now):'–'],
-  ['{{bright}}',a.bright+' % ('+esc(a.period)+'), '+esc(a.backlight)],['{{theme}}',esc(a.theme||'–')],['{{time}}',esc(a.ntp)],['{{update}}',esc(a.ota)],['{{stack}}',a.stack_net+' B (net), '+a.stack_loop+' B (UI)']]);
+  ['{{bright}}',a.bright+' % ('+esc(a.period)+'), '+esc(a.backlight)],['{{theme}}',esc(a.theme||'–')],['{{time}}',esc(a.ntp)],['{{update}}',esc(a.ota)],['{{stack}}',a.stack_net+' B (net), '+a.stack_loop+' B (UI)'+(a.stack_web?', '+a.stack_web+' B (web)':'')]]);
  var x=a.rx;g('rxs').className=x?'':'hide';
  if(x)rows('rx',[['{{rx_planes}}',x.pos+' / '+x.total],['{{rx_max}}',x.max+' km'+(x.max_cs?' ('+esc(x.max_cs)+')':'')],
   ['{{rx_today}}',x.max_today+' km'+(x.max_today_cs?' ('+esc(x.max_today_cs)+')':'')],['{{rx_rate}}',x.rate!=null?x.rate+' /s':'–'],
@@ -1694,6 +1694,16 @@ static void handleNotFound() {
   }
 }
 
+static TaskHandle_t sWebTask = nullptr;
+#if WEB_OWN_TASK
+static void webTask(void*) {
+  for (;;) {
+    if (WiFi.status() == WL_CONNECTED) server.handleClient();
+    vTaskDelay(pdMS_TO_TICKS(10));
+  }
+}
+#endif
+
 void webBegin(bool apMode) {
   gAp = apMode;
   if (apMode) {
@@ -1724,10 +1734,19 @@ void webBegin(bool apMode) {
   server.onNotFound(handleNotFound);
   server.begin();
   gLastActivity = millis();
+#if WEB_OWN_TASK
+  // S3: web ve vlastní úloze, odpovídá i během stahování (paměti je dost i pro souběh
+  // webu a šifrovaného spojení). V hotspotu web dál obsluhuje hlavní smyčka.
+  if (!apMode) xTaskCreate(webTask, "web", 8192, nullptr, 1, &sWebTask);
+#endif
 }
 
 void webLoop() {
+  if (sWebTask) return;  // obsluhuje vlastní úloha
   if (gAp) dns.processNextRequest();
   server.handleClient();
 }
+
+bool webOwnTask() { return sWebTask != nullptr; }
+uint32_t webTaskStackFree() { return sWebTask ? uxTaskGetStackHighWaterMark(sWebTask) : 0; }
 
