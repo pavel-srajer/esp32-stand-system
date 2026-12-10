@@ -866,8 +866,23 @@ static void otaRetryAfterRestart() {
 static void netTask(void*) {
   uint32_t lastPlanes = 0, lastWeather = 0;
   uint32_t weatherInterval = WEATHER_REFRESH_MS;
+  bool webFirst = webTakeBackAfterRestart();  // restart po uložení nastavení z webu
   for (;;) {
     ensureWiFi();
+    if (webFirst && WiFi.status() == WL_CONNECTED) {
+      // Prohlížeč čeká na stránce „Uloženo“ a zkouší, jestli zařízení už odpovídá. Než se
+      // začne stahovat (každé stahování na pár sekund zablokuje web), obsluhovat jen web:
+      // dokud se nenačte stránka nastavení (+3 s na její další dotazy), nejdéle 30 s.
+      webFirst = false;
+      uint32_t t0 = millis();
+      Serial.println("[Web] po uložení nastavení: nejdřív web");
+      while (millis() - t0 < 30000) {
+        uint32_t r = webRootServedAt();
+        if (r && millis() - r > 3000) break;
+        webLoop();
+        vTaskDelay(pdMS_TO_TICKS(10));
+      }
+    }
     if (WiFi.status() == WL_CONNECTED && gOtaBootMode) {
       // restart kvůli aktualizaci: stáhnout hned, dokud je paměť volná
       String url = settingsTakeOtaUrl();

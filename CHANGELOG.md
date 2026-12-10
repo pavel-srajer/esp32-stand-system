@@ -8,6 +8,11 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
+## v0.23.8 – 2026-12-10
+
+### Opravy chyb
+- Po uložení nastavení se stránka znovu vrací do nastavení. Po restartu zařízení nejdřív obslouží web a teprve pak začne stahovat data; stránka „Uloženo“ čeká na odpověď déle a zkouší to i po 90 s.
+
 ## v0.23.7 – 2026-12-10
 
 ### Vylepšení
