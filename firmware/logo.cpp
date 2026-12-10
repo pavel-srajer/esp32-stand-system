@@ -1,4 +1,5 @@
 #include "logo.h"
+#include "board.h"
 #include "http_body.h"
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
@@ -13,8 +14,9 @@ static const char* LOGO_URL = "https://raw.githubusercontent.com/Jxck-S/airline-
 // Logo 56×56 má nekomprimované 3 136 B, komprimované typicky 0,2–1,5 kB (průměr
 // ~750 B), takže se do 6 kB vejde zhruba 8 log (dřív 3 nekomprimovaná do 9,4 kB).
 // Pevný blok navíc nedrobí haldu (jinak by chyběl souvislý blok pro šifrování).
-static const int CACHE = 16;                       // max. počet log (i "logo neexistuje")
-static const int POOL = 2 * LOGO_SIZE * LOGO_SIZE;  // 6 272 B ≈ 8 log
+static const int CACHE = BOARD_LOGO_CACHE;  // max. počet log (i "logo neexistuje"), viz board.h
+static const int POOL = BOARD_LOGO_POOL_X * 2 * LOGO_SIZE * LOGO_SIZE;  // C3: 6 272 B ≈ 8 log, S3: 4× víc
+static_assert(POOL < 65536, "off/len jsou uint16_t");
 
 struct Entry {
   char icao[4];    // "" = volné místo

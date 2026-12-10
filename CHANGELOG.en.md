@@ -8,6 +8,15 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
+## v0.23.8 – 2026-12-10
+
+### Improvements
+- ESP32-S3: the web settings run in their own task, so they answer right away even while the device is downloading data (before they waited for the download to finish). The System page also shows the free stack of the web task.
+- ESP32-S3: the image is sent to the display in larger blocks (12 lines instead of 4), so it draws faster, and 4× more airline logos are kept in memory (C3 stays unchanged because of its memory).
+
+### Bug fixes
+- After saving the settings the page returns to the settings again. After the restart the device serves the web first and only then starts downloading data; the "Saved" page waits longer for an answer and keeps trying even after 90 s.
+
 ## v0.23.7 – 2026-12-10
 
 ### Improvements

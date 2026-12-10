@@ -10,6 +10,7 @@
 #include <WebServer.h>
 #include "libb64/cdecode.h"
 #include <DNSServer.h>
+#include <esp_system.h>
 #include <vector>
 #include <algorithm>
 
@@ -60,6 +61,23 @@ String apName() {
 }
 
 uint32_t webLastActivity() { return gLastActivity; }
+
+// Restart po uložení z webu: příznak v RAM, která restart přežije (RTC_NOINIT). Po startu
+// síťová úloha nejdřív chvíli obsluhuje jen web, aby se stránka „Uloženo“ vrátila do
+// nastavení (jinak čeká, než doběhne první kolo stahování – desítky sekund).
+#define WEB_BACK_MAGIC 0x5AFEBAC0u
+static RTC_NOINIT_ATTR uint32_t sWebBackTag;
+static volatile uint32_t sRootServedAt = 0;
+
+static void webMarkBackAfterRestart() { sWebBackTag = WEB_BACK_MAGIC; }
+
+bool webTakeBackAfterRestart() {
+  bool r = sWebBackTag == WEB_BACK_MAGIC && esp_reset_reason() == ESP_RST_SW;
+  sWebBackTag = 0;
+  return r;
+}
+
+uint32_t webRootServedAt() { return sRootServedAt; }
 
 static void scan() {
   gNets.clear();
@@ -281,7 +299,7 @@ function load(){if(busy)return;busy=true;clearTimeout(tmr);
   ['{{forecast}} Open-Meteo',age(a.fc_age)+(a.fc_age>=0?' · {{alerts}}: '+a.fc_alerts:'')+(a.fc_err?' · {{error}}: '+esc(a.fc_err):'')],
   ['{{rainradar}}',a.rain_frames+' {{frames}}, '+age(a.rain_age)+(a.rain_err?' · '+esc(a.rain_err):'')],['{{radarhere}}',esc(a.rain_info||'–')],['{{logos}}',esc(a.logo||'–')],['{{route}}',esc(a.route||'–')],['{{price}}',(a.price_src?esc(a.price_src)+' · ':'')+age(a.price_age)+(a.price_age>=0?' · {{tomorrow}}: '+(a.price_tom?'✔':'–'):'')+(a.price_err?' · '+esc(a.price_err):'')],['{{station}}',esc(a.station)],
   ['{{pwin}}',a.price_win&&a.price_win.length?a.price_win.map(esc).join('<br>'):'–'],['{{alerts_now}}',a.alerts_now?esc(a.alerts_now):'–'],
-  ['{{bright}}',a.bright+' % ('+esc(a.period)+'), '+esc(a.backlight)],['{{theme}}',esc(a.theme||'–')],['{{time}}',esc(a.ntp)],['{{update}}',esc(a.ota)],['{{stack}}',a.stack_net+' B (net), '+a.stack_loop+' B (UI)']]);
+  ['{{bright}}',a.bright+' % ('+esc(a.period)+'), '+esc(a.backlight)],['{{theme}}',esc(a.theme||'–')],['{{time}}',esc(a.ntp)],['{{update}}',esc(a.ota)],['{{stack}}',a.stack_net+' B (net), '+a.stack_loop+' B (UI)'+(a.stack_web?', '+a.stack_web+' B (web)':'')]]);
  var x=a.rx;g('rxs').className=x?'':'hide';
  if(x)rows('rx',[['{{rx_planes}}',x.pos+' / '+x.total],['{{rx_max}}',x.max+' km'+(x.max_cs?' ('+esc(x.max_cs)+')':'')],
   ['{{rx_today}}',x.max_today+' km'+(x.max_today_cs?' ('+esc(x.max_today_cs)+')':'')],['{{rx_rate}}',x.rate!=null?x.rate+' /s':'–'],
@@ -552,6 +570,7 @@ static void handleConfigPost() {
   }
   appPauseForRestart();
   settingsFromJson(doc.as<JsonObjectConst>());
+  webMarkBackAfterRestart();
   server.send(200, "text/plain", "ok");
   delay(1000);
   ESP.restart();
@@ -631,6 +650,7 @@ static void handleBright() {
 
 static void handleRoot() {
   gLastActivity = millis();
+  sRootServedAt = gLastActivity ? gLastActivity : 1;
   if (gOtaBootMode || gOta.state == OTA_DOWNLOADING) {  // během aktualizace jen krátká stránka (šetří RAM)
     String pg = F("<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>"
                   "<meta http-equiv='refresh' content='30'>"
@@ -1622,20 +1642,23 @@ static void handleSave() {
     }
     pg += tr("Zařízení se restartuje, za chvíli se vrátíš do nastavení…", "The device is restarting, you will be back in the settings shortly…",
              "Das Gerät startet neu, gleich geht es zurück zu den Einstellungen…", "Il dispositivo si riavvia, a breve tornerai alle impostazioni…");
-    pg += F("</p><p id='t' style='color:#8b949e'></p><script>var t0=Date.now(),"
+    // Zkouší dostupnost opakovaně (i po 90 s, kdy jen ukáže radu) a do nastavení přejde,
+    // až zařízení odpoví. Limit dotazu je delší: po startu může web chvíli čekat na stahování.
+    pg += F("</p><p id='t' style='color:#8b949e'></p><script>var t0=Date.now(),w=0,"
             "back=function(){location.replace('/')};"
             "function poll(){var s=Math.round((Date.now()-t0)/1000);document.getElementById('t').textContent=s+' s';"
-            "if(s>90){document.getElementById('m').innerHTML=\"");
+            "if(s>90&&!w){w=1;document.getElementById('m').innerHTML=\"");
     pg += tr("Zařízení zatím neodpovídá (možná změnilo adresu).", "The device is not responding yet (its address may have changed).",
              "Das Gerät antwortet noch nicht (evtl. neue Adresse).", "Il dispositivo non risponde ancora (forse ha cambiato indirizzo).");
     pg += F(" <a href='/' style='color:#58a6ff'>");
     pg += tr("Zkusit znovu", "Try again", "Erneut versuchen", "Riprova");
-    pg += F("</a>\";return}"
-            "var c=new AbortController();setTimeout(function(){c.abort()},2500);"
+    pg += F("</a>\"}"
+            "var c=new AbortController();setTimeout(function(){c.abort()},8000);"
             "fetch('/api/status',{cache:'no-store',signal:c.signal}).then(function(r){if(r.ok||r.status==401)back();else setTimeout(poll,1500)})"
             ".catch(function(){setTimeout(poll,1500)})}"
             "setTimeout(poll,5000)</script></body>");
   }
+  if (!gAp) webMarkBackAfterRestart();
   server.send(200, "text/html; charset=utf-8", pg);
   delay(1500);
   ESP.restart();
@@ -1671,6 +1694,16 @@ static void handleNotFound() {
   }
 }
 
+static TaskHandle_t sWebTask = nullptr;
+#if WEB_OWN_TASK
+static void webTask(void*) {
+  for (;;) {
+    if (WiFi.status() == WL_CONNECTED) server.handleClient();
+    vTaskDelay(pdMS_TO_TICKS(10));
+  }
+}
+#endif
+
 void webBegin(bool apMode) {
   gAp = apMode;
   if (apMode) {
@@ -1701,10 +1734,19 @@ void webBegin(bool apMode) {
   server.onNotFound(handleNotFound);
   server.begin();
   gLastActivity = millis();
+#if WEB_OWN_TASK
+  // S3: web ve vlastní úloze, odpovídá i během stahování (paměti je dost i pro souběh
+  // webu a šifrovaného spojení). V hotspotu web dál obsluhuje hlavní smyčka.
+  if (!apMode) xTaskCreate(webTask, "web", 8192, nullptr, 1, &sWebTask);
+#endif
 }
 
 void webLoop() {
+  if (sWebTask) return;  // obsluhuje vlastní úloha
   if (gAp) dns.processNextRequest();
   server.handleClient();
 }
+
+bool webOwnTask() { return sWebTask != nullptr; }
+uint32_t webTaskStackFree() { return sWebTask ? uxTaskGetStackHighWaterMark(sWebTask) : 0; }
 

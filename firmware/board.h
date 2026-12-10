@@ -36,6 +36,10 @@
 #define BOARD_RADAR_FRAMES 12       // 12 × 5 min = 1 h animace
 #define BOARD_RADAR_POOL 32768      // S3 má 512 kB RAM, vejde se i bez PSRAM
 #define BOARD_ROUTE_CACHE 12
+#define WEB_OWN_TASK 1              // web ve vlastní úloze, odpovídá i během stahování
+#define BOARD_PUSH_LINES 12         // řádků na jedno odeslání do displeje (méně přenosů -> rychlejší obraz)
+#define BOARD_LOGO_CACHE 48         // log v RAM (i "logo neexistuje")
+#define BOARD_LOGO_POOL_X 4         // blok pro loga v RAM = X × 6 272 B (≈ 32 log)
 #define BOARD_FB_PARTS 1            // celý snímek 240×240 najednou (57 kB) -> obraz se kreslí jedním průchodem
 #if defined(FW_BOARD_ESP32S3_360)
 // varianta s kulatým displejem 2,1" 360×360 (řadič GC9B72, modul TZT s piny GND VCC SCL SDA RST DC CS BL SDO TE)
@@ -70,6 +74,10 @@
 #define BOARD_RADAR_POOL 12288      // každý kB tu chybí šifrovanému spojení
 #define BOARD_ROUTE_CACHE 6
 #define BOARD_FB_PARTS 3            // obraz po třetinách (19 kB), celý snímek by chyběl pro TLS
+#define WEB_OWN_TASK 0              // web obsluhuje síťová úloha mezi stahováními (zásobník navíc se nevejde)
+#define BOARD_PUSH_LINES 4          // každý kB RAM tu chybí šifrovanému spojení (12 řádků = o 3,8 kB víc)
+#define BOARD_LOGO_CACHE 16
+#define BOARD_LOGO_POOL_X 1         // 6 272 B ≈ 8 log
 #define BOARD_FW_ASSET "firmware-ota-ESP32-C3-GC9A01-"
 #endif
 

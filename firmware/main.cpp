@@ -863,11 +863,39 @@ static void otaRetryAfterRestart() {
 // (~45 kB) tak nikdy nepotřebují paměť současně a displej/tlačítko pomalé posílání
 // stránky nebrzdí. (Vlastní úloha pro web by potřebovala další zásobník – na ten
 // už paměť nezbývala.)
+// Na ESP32-S3 má web vlastní úlohu (odpovídá i během stahování). Kvůli uložení nastavení
+// se pak síťová úloha musí zastavit jen mezi stahováními (ne uprostřed šifrovaného
+// spojení), proto se zastaví tady – volá se mezi jednotlivými stahováními.
+static volatile bool sNetPauseReq = false, sNetParked = false;
+static void netWeb() {
+  if (sNetPauseReq) {
+    sNetParked = true;
+    for (;;) vTaskDelay(pdMS_TO_TICKS(1000));  // čeká na restart
+  }
+  webLoop();  // s vlastní úlohou pro web nic nedělá
+}
+
 static void netTask(void*) {
   uint32_t lastPlanes = 0, lastWeather = 0;
   uint32_t weatherInterval = WEATHER_REFRESH_MS;
+  // restart po uložení nastavení z webu (s vlastní úlohou pro web není potřeba čekat)
+  bool webFirst = webTakeBackAfterRestart() && !webOwnTask();
   for (;;) {
     ensureWiFi();
+    if (webFirst && WiFi.status() == WL_CONNECTED) {
+      // Prohlížeč čeká na stránce „Uloženo“ a zkouší, jestli zařízení už odpovídá. Než se
+      // začne stahovat (každé stahování na pár sekund zablokuje web), obsluhovat jen web:
+      // dokud se nenačte stránka nastavení (+3 s na její další dotazy), nejdéle 30 s.
+      webFirst = false;
+      uint32_t t0 = millis();
+      Serial.println("[Web] po uložení nastavení: nejdřív web");
+      while (millis() - t0 < 30000) {
+        uint32_t r = webRootServedAt();
+        if (r && millis() - r > 3000) break;
+        netWeb();
+        vTaskDelay(pdMS_TO_TICKS(10));
+      }
+    }
     if (WiFi.status() == WL_CONNECTED && gOtaBootMode) {
       // restart kvůli aktualizaci: stáhnout hned, dokud je paměť volná
       String url = settingsTakeOtaUrl();
@@ -885,7 +913,7 @@ static void netTask(void*) {
         fetchPlanes();
         lastPlanes = millis();
       }
-      webLoop();
+      netWeb();
       // vojenská letadla pro internetové zdroje (vlastní přijímač posílá dbFlags sám)
       static uint32_t lastMil = 0;
       if ((gCfg.alertMask & ALERT_MIL) && !sLocalOk && (!lastMil || millis() - lastMil >= 120000)) {
@@ -897,7 +925,7 @@ static void netTask(void*) {
         bool ok = fetchWeather();
         weatherInterval = ok ? WEATHER_REFRESH_MS : 60000;  // při chybě zkus za minutu
         lastWeather = millis();
-        webLoop();
+        netWeb();
       }
       // spotová cena elektřiny (ceny se mění jednou denně; zítřek OTE zveřejní kolem 13:00)
       static uint32_t lastPrice = 0, priceInterval = 1800000;
@@ -910,11 +938,11 @@ static void netTask(void*) {
           lastPrice = millis();
         }
       }
-      webLoop();
+      netWeb();
       logoService();   // logo pro obrazovku Detail (jen když nějaké čeká)
-      webLoop();
+      netWeb();
       routeService();  // trasa letu pro obrazovku Detail
-      webLoop();
+      netWeb();
       // předpověď (Open-Meteo) – pro předpověď, meteoradar i hodiny
       static uint32_t lastFc = 0, fcInterval = FORECAST_REFRESH_MS;
       static bool fcDone = false;
@@ -924,7 +952,7 @@ static void netTask(void*) {
         fcDone = true;
         fcInterval = forecastUpdate() ? FORECAST_REFRESH_MS : 120000;
         lastFc = millis();
-        webLoop();
+        netWeb();
       }
       // meteoradar ČHMI
       static uint32_t lastRain = 0;
@@ -939,7 +967,7 @@ static void netTask(void*) {
           radarAnalyze(f.ok ? f.curT : NAN);  // kde prší, kam se to hýbe, kdy to dorazí
         }
         lastRain = millis();
-        webLoop();
+        netWeb();
       }
       // OTA: první kontrola minutu po startu, pak jednou denně; nebo na požádání z webu
       static uint32_t lastOta = 0;
@@ -959,7 +987,7 @@ static void netTask(void*) {
     }
     // mezi koly hlavně web (odezva do ~20 ms)
     for (int i = 0; i < 10; i++) {
-      webLoop();
+      netWeb();
       vTaskDelay(pdMS_TO_TICKS(20));
     }
   }
@@ -2353,7 +2381,7 @@ static void beginHalf(int half) {
 static void pushHalf(int half) {
   int soft = gPwm ? 100 : gCurPct;
   if (soft != gLutPct) buildLut(soft);
-  static const int LINES = 4;  // řádků najednou (dřív 12 = o 3,8 kB RAM víc)
+  static const int LINES = BOARD_PUSH_LINES;  // řádků najednou (C3: 4 kvůli RAM, S3: 12)
   static_assert(HALF % LINES == 0, "HALF musí být dělitelné LINES");
 #if BOARD_PANEL_SIZE == 360
   // Displej 360×360: snímek 240×240 se zvětší 1,5× – každé 2 pixely (řádky) dají 3,
@@ -2651,6 +2679,7 @@ void appStatusJson(JsonObject o) {
                         : String(tr("softwarové stmívání obrazu", "software dimming", "Software-Dimmung", "attenuazione software"));
   o["stack_net"] = gNetTask ? uxTaskGetStackHighWaterMark(gNetTask) : 0;
   o["stack_loop"] = gLoopTask ? uxTaskGetStackHighWaterMark(gLoopTask) : 0;
+  if (webOwnTask()) o["stack_web"] = webTaskStackFree();
 }
 
 static uint32_t gBtnHeldMs = 0;  // jak dlouho je tlačítko drženo (pro indikaci)
@@ -2809,7 +2838,13 @@ static void notePendingApply() {  // hlavní smyčka
 extern TaskHandle_t loopTaskHandle;
 void appPauseForRestart() {
   // web běží v síťové úloze – tu (sebe) nepozastavovat
-  if (gNetTask && xTaskGetCurrentTaskHandle() != gNetTask) vTaskSuspend(gNetTask);
+  if (gNetTask && xTaskGetCurrentTaskHandle() != gNetTask) {
+    if (webOwnTask()) {  // web ve vlastní úloze (S3): počkat, až síťová úloha dokončí stahování
+      sNetPauseReq = true;
+      for (int i = 0; i < 300 && !sNetParked; i++) vTaskDelay(pdMS_TO_TICKS(50));  // nejdéle 15 s
+    }
+    vTaskSuspend(gNetTask);
+  }
   if (loopTaskHandle && xTaskGetCurrentTaskHandle() != loopTaskHandle) {
     disableLoopWDT();  // pozastavená smyčka by jinak spustila watchdog
     vTaskSuspend(loopTaskHandle);
