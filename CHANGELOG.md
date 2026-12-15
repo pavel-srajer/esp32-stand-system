@@ -8,6 +8,11 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
+## Připravuje se
+
+### Opravy chyb
+- Stojánek: rámeček už nesedí na podstavci jen na tenkých klínech, stojí na plném krku v šířce podstavce (tenké stěny se nedaly vytisknout). Průchod výstupku displeje je vzadu otevřený a podstavec je hlubší (48–50 mm), aby za výstupkem zůstalo aspoň 10 mm na piny a připájené drátky. Rozměry 2,1" displeje podle měření posuvkou. Mezikruží na víčku 2,1" displeje má vybrání pro konektor FPC u okraje desky displeje.
+
 ## v0.23.8 – 2026-12-10
 
 ### Vylepšení

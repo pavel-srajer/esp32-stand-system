@@ -18,7 +18,9 @@ part = "assembly";   // [assembly, section, front, disc, cover]
 tilt = 15;           // náklon displeje dozadu od svislice ve stupních [0:1:30]
 wall = 2;            // tloušťka stěn
 fit = 0.2;           // vůle mezi díly
-box_depth = 40;      // hloubka podstavce
+box_depth = 40;      // nejmenší hloubka podstavce (prohloubí se, když je potřeba místo na piny)
+pin_room = 10;       // volné místo za DPS výstupku displeje na piny / připájené drátky
+pin_zone = 5;        // řada pinů je do 5 mm od konce výstupku
 box_r = 3;           // zaoblení horních hran podstavce
 label = true;        // vyrýt BOOT / RST na podstavec
 
@@ -71,13 +73,17 @@ btn_l = B[7]; btn_r = B[8]; btn_h = B[9]; btn_k = B[10]; boot_left = B[11];
 
 // Displeje: [průměr kulaté DPS, délka DPS s výstupkem, tloušťka, průměr skla, aktivní plocha, okno, šířka výstupku]
 // GC9A01 1,28": 38 × 45,5 × 4,5 mm, aktivní Ø 32,4 (datasheet 1,28" TFT, protosupplies.com);
-//   šířka výstupku 18 mm je odhad. GC9B72 2,1": výkres TZT 59,24 × 67,47, LCM Ø 55,92,
-//   AA Ø 52,92, tl. 3,51, výstupek 30 mm.
+//   šířka výstupku 18 mm je odhad. GC9B72 2,1": změřeno posuvkou (Pavel, 2026-12-15)
+//   59,37 × 67,42, výstupek 30,5 mm (výkres TZT 59,24 × 67,47, 30); LCM Ø 55,92, AA Ø 52,92,
+//   tl. 3,51 podle výkresu.
 function disp_dims(d) = d == "GC9B72_21"
-    ? [59.24, 67.47, 3.51, 55.92, 52.92, 53.6, 30]
+    ? [59.37, 67.42, 3.51, 55.92, 52.92, 53.6, 30.5]
     : [38, 45.5, 4.5, 35.6, 32.4, 33, 18];
 DD = disp_dims(display);
 disp_d = DD[0]; disp_len = DD[1]; disp_glass = DD[3]; win_d = DD[5]; tab_w = DD[6];
+// GC9B72 2,1": na zadní straně DPS je u okraje naproti výstupku konektor FPC (asi 10 mm široký, až k hraně),
+// mezikruží víčka v tom místě vynechá
+fpc_notch = display == "GC9B72_21" ? 16 : 0;
 disp_t = disp_t_override > 0 ? disp_t_override : DD[2];
 
 // ---------- rámeček (souřadnice hlavy) ----------
@@ -96,17 +102,10 @@ function h2w(p) = [p[0], p[1] * cos(t) + p[2] * sin(t), -p[1] * sin(t) + p[2] * 
 // ---------- podstavec (svět) ----------
 bw = max(36, ceil(tab_w + 2 * wall + 4));
 cav_x = bw / 2 - wall;
-Db = box_depth;
-back_in = Db - wall - fit;                 // vnitřní plocha zadní stěny
 pcb_z = floor_t + rib_h;
 pcb_top = pcb_z + pcb_t;
-usb_edge_y = back_in - 0.3;               // čelo konektoru USB-C
-pcb_edge_y = usb_edge_y - usb_over;       // hrana DPS u USB-C
 usb_cz = pcb_top + usb_h / 2;
 btn_top = pcb_top + btn_h;
-// tlačítka: [x, y] středu hmatníku, levé = -x při pohledu zepředu
-btns = [[-(b_w / 2 - btn_l[1]), pcb_edge_y - btn_l[0]], [b_w / 2 - btn_r[1], pcb_edge_y - btn_r[0]]];
-btn_names = boot_left ? ["BOOT", "RST"] : ["RST", "BOOT"];
 // výška podstavce: víko nad konektorem USB-C a nad otvorem pro kabel
 hb = ceil((max(usb_cz + usb_hole_h / 2 + 1, pcb_top + usb_h + 1) + wall) * 2) / 2;
 plate_top = hb - wall;
@@ -114,6 +113,17 @@ plate_top = hb - wall;
 // střed displeje: výstupek musí končit nad dnem
 zc = max((hb + 1) / cos(t), (floor_t + 2 + (lip + disp_t) * sin(t)) / cos(t) + tab_len);
 H = h2w([0, 0, zc + R_out])[2];
+
+// hloubka podstavce: za výstupkem displeje musí zůstat pin_room mm na piny / připájené drátky
+// až k zarážce před deskou ESP (zarážka je 2,3 mm před DPS), jinak se podstavec prohloubí
+tab_back_y = h2w([0, lip + disp_t, zc - tab_len + pin_zone])[1];
+Db = max(box_depth, ceil(tab_back_y + pin_room + 2.3 + b_len + usb_over + 0.3 + fit + wall));
+back_in = Db - wall - fit;                 // vnitřní plocha zadní stěny
+usb_edge_y = back_in - 0.3;               // čelo konektoru USB-C
+pcb_edge_y = usb_edge_y - usb_over;       // hrana DPS u USB-C
+// tlačítka: [x, y] středu hmatníku, levé = -x při pohledu zepředu
+btns = [[-(b_w / 2 - btn_l[1]), pcb_edge_y - btn_l[0]], [b_w / 2 - btn_r[1], pcb_edge_y - btn_r[0]]];
+btn_names = boot_left ? ["BOOT", "RST"] : ["RST", "BOOT"];
 
 echo(str("Stojánek ", display, " + ", board, ": výška ", H, " mm, rámeček Ø ", 2 * R_out,
          " mm, podstavec ", bw, " × ", Db, " × ", hb, " mm, náklon ", t, "°"));
@@ -139,6 +149,12 @@ module ring_cavity() tilted() {
     // zářez na páčení víčka nahoře
     translate([-3, ring_d - 1.2, zc + r_in - 1]) cube([6, 2, wall + 2]);
 }
+// krk mezi rámečkem a podstavcem: plná výplň v šířce podstavce od podstavce až po střed rámečku,
+// aby rámeček neseděl na podstavci jen tenkými klíny (vnitřek pak vyřízne ring_cavity a průchod)
+module neck() intersection() {
+    tilted() translate([-bw / 2, 0, -50]) cube([bw, ring_d, zc + 50]);
+    translate([-bw / 2, -100, 0]) cube([bw, 300, 300]);
+}
 module box_outer() intersection() { box_y(bw / 2, hb, box_r, -20, Db, 0); behind(0); }
 module box_cavity() intersection() { box_y(cav_x, hb - wall, max(0.5, box_r - wall), -20, Db + 1, -1); behind(lip); }
 
@@ -147,14 +163,12 @@ module front() {
     difference() {
         union() {
             difference() {
-                union() { ring_outer(); box_outer(); }
+                union() { ring_outer(); box_outer(); neck(); }
                 ring_cavity();
                 box_cavity();
-                // průchod výstupku displeje do podstavce (jen uvnitř obrysu rámečku, vrch podstavce vedle zůstane)
-                intersection() {
-                    tilted() translate([-(tab_w / 2 + 1), lip, -10]) cube([tab_w + 2, ring_d - disc_t - lip, zc + 10]);
-                    tilted() ycyl(R_out - 0.4, -1, ring_d + 1);
-                }
+                // průchod výstupku displeje krkem do podstavce, vzadu otevřený: displej se zasouvá zezadu
+                // a výstupek s piny/drátky projede dozadu volně; po stranách zůstanou plné stěny krku
+                tilted() translate([-(tab_w / 2 + 1), lip, -10]) cube([tab_w + 2, ring_d + 1 - lip, zc + 10]);
                 translate([-100, -100, -100]) cube([200, 300, 100]);   // pod stolem
             }
             // dno
@@ -229,6 +243,8 @@ module disc() {
             difference() {
                 cylinder(r = R - 1.5, h = disc_t + pad);
                 translate([0, 0, -1]) cylinder(r = R - 4, h = disc_t + pad + 2);
+                // vybrání pro konektor FPC u horního okraje DPS displeje (naproti výstupku)
+                if (fpc_notch > 0) translate([-fpc_notch / 2, 0, disc_t]) cube([fpc_notch, R, pad + 1]);
             }
         }
     }
@@ -286,6 +302,11 @@ module display_model() {   // souřadnice hlavy
         ycyl(R, lip + disp_t - 1, lip + disp_t);
         translate([-tab_w / 2, lip + disp_t - 1, zc - tab_len]) cube([tab_w, 1, tab_len]);
     }
+    // lišta s piny 2,54 mm (plast 2,5 + piny 6 mm dozadu) u konce výstupku
+    pins_w = min(tab_w - 2, (display == "GC9B72_21" ? 10 : 8) * 2.54);
+    color("#222") translate([-pins_w / 2, lip + disp_t, zc - tab_len + 1]) cube([pins_w, 2.5, 2.54]);
+    color("gold") for (i = [0 : (display == "GC9B72_21" ? 9 : 7)])
+        translate([-pins_w / 2 + 1.27 + i * 2.54 - 0.32, lip + disp_t, zc - tab_len + 1 + 1.27 - 0.32]) cube([0.64, 8.5, 0.64]);
     color("#111") ycyl(disp_glass / 2, lip, lip + disp_t - 1);
 }
 module board_model() {
