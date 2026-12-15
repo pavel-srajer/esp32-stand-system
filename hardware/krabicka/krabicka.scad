@@ -278,6 +278,14 @@ module disc() {
 // ---------- kryt podstavce: víko s tlačítky + zadní stěna (svět) ----------
 module cover() {
     hw = cav_x - fit;
+    // kolíčky jazýčků (kryt se tiskne víkem dolů, kolíčky rostou svisle nahoru);
+    // přidávají se až po prořezech, aby je ztenčení jazýčku neodřízlo
+    for (p = btns) {
+        zt = hb - tongue_t;
+        translate([p[0], p[1], btn_top + key_gap]) cylinder(d = peg_d, h = zt - btn_top - key_gap + 0.2);
+        rd_ = min(peg_d + 2, tongue_w(p) - 0.4);
+        translate([p[0], p[1], zt - 1.2]) cylinder(d1 = peg_d, d2 = rd_, h = 1.4);
+    }
     difference() {
         union() {
             // víko
@@ -291,13 +299,6 @@ module cover() {
             clip(); mirror([1, 0, 0]) clip();
             // výstupky do důlků v bocích
             for (sx = [-1, 1]) translate([sx * hw, lid_front_y + 3, hb - wall / 2]) sphere(r = 0.5, $fn = 16);
-            // kolíčky jazýčků (kryt se tiskne víkem dolů, kolíčky rostou svisle nahoru)
-            for (p = btns) {
-                zt = hb - tongue_t;
-                translate([p[0], p[1], btn_top + key_gap]) cylinder(d = peg_d, h = zt - btn_top - key_gap + eps);
-                rd_ = min(peg_d + 2, tongue_w(p) - 0.4);
-                translate([p[0], p[1], zt - 1.2]) cylinder(d1 = peg_d, d2 = rd_, h = 1.2 + eps);
-            }
             // přítlak na plášť konektoru USB-C: drží desku dole a na místě (bez pásky)
             usb_press();
         }
