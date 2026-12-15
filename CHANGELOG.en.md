@@ -8,6 +8,11 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
+## Upcoming
+
+### Bug fixes
+- Stand: the bezel no longer rests on the base on thin wedges only, it stands on a solid neck as wide as the base (the thin walls could not be printed). The passage for the display tab is open at the back and the base is deeper (48–50 mm), leaving at least 10 mm behind the tab for pins and soldered wires. 2.1" display dimensions now follow caliper measurements.
+
 ## v0.23.8 – 2026-12-10
 
 ### Improvements
