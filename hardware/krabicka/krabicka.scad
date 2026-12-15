@@ -99,7 +99,9 @@ R_out = r_in + wall;
 lip = wall;
 tab_len = disp_len - R;
 disc_t = 2;
-ring_d = lip + disp_t + clamp_gap + disc_t;
+back_lip = 1.2;      // rámeček přesahuje za víčko, aby okraj za drážkou byl silný (0,5 + 1,2 mm)
+disc_y = lip + disp_t + clamp_gap + disc_t;   // vnější plocha víčka displeje
+ring_d = disc_y + back_lip;
 
 module tilted() multmatrix([[1, 0, 0, 0], [0, cos(t), sin(t), 0], [0, -sin(t), cos(t), 0], [0, 0, 0, 1]]) children();
 module untilt() multmatrix([[1, 0, 0, 0], [0, cos(t), -sin(t), 0], [0, sin(t), cos(t), 0], [0, 0, 0, 1]]) children();
@@ -151,9 +153,9 @@ module ring_cavity() tilted() {
     translate([0, -eps, zc]) rotate([-90, 0, 0]) cylinder(d1 = win_d + 2 * win_chamfer, d2 = win_d, h = win_chamfer + eps);
     ycyl(win_d / 2, -1, lip + 1);
     ycyl(r_in, lip, ring_d + 1);
-    ycyl(r_in + snap + 0.1, ring_d - disc_t / 2 - 0.5, ring_d - disc_t / 2 + 0.5);
+    ycyl(r_in + snap + 0.1, disc_y - disc_t / 2 - 0.5, disc_y - disc_t / 2 + 0.5);
     // zářez na páčení víčka nahoře
-    translate([-3, ring_d - 1.2, zc + r_in - 1]) cube([6, 2, wall + 2]);
+    translate([-3, disc_y - 1.2, zc + r_in - 1]) cube([6, back_lip + 2.2, wall + 2]);
 }
 // krk mezi rámečkem a podstavcem: plná výplň v šířce podstavce od podstavce až po střed rámečku,
 // aby rámeček neseděl na podstavci jen tenkými klíny (vnitřek pak vyřízne ring_cavity a průchod)
@@ -351,7 +353,7 @@ module board_model() {
 }
 module assembly() {
     color("#5b6470") front();
-    color("#7a8390") tilted() translate([0, ring_d, zc]) rotate([90, 0, 0]) disc();
+    color("#7a8390") tilted() translate([0, disc_y, zc]) rotate([90, 0, 0]) disc();
     color("#8a93a0") cover();
     tilted() display_model();
     board_model();

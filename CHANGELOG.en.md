@@ -8,9 +8,10 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
-## Upcoming
+## v0.23.9 – 2026-12-15
 
 ### Bug fixes
+- Stand: the bezel extends 1.2 mm behind the display cover, so the edge behind the groove for the cover's teeth is 1.7 mm instead of 0.5 mm and will not break off.
 - Stand after the first print: the base cover is printed lid down without supports. The BOOT and RST keys are longer flexible tongues flush with the lid, with a finger dimple and a 1 mm gap, and the pins that press the board buttons are thicker and grow vertically. The cover is fitted from above and held by two flexible latches. The display back cover has flexible arcs with teeth, so it really snaps in. More clearance around the ESP board (0.5 mm), between parts (0.3 mm) and in front of the cover lid. The USB-C opening is smaller, sized to the cable plug.
 - Stand: the bezel no longer rests on the base on thin wedges only, it stands on a solid neck as wide as the base (the thin walls could not be printed). The passage for the display tab is open at the back and the base is deeper (48–50 mm), leaving at least 10 mm behind the tab for pins and soldered wires. 2.1" display dimensions now follow caliper measurements. The ring on the 2.1" display cover has a cut-out for the FPC connector at the edge of the display board.
 
