@@ -2,7 +2,7 @@
 
 Tisknutelný stojánek pro zařízení z tohoto repozitáře: kulatý rámeček s displejem sedí na nízkém (12,5 mm)
 hranatém podstavci, ve kterém je deska ESP32. Hlava je nakloněná o 15° dozadu, aby na displej bylo dobře
-vidět i pod monitorem. Kabel USB-C vede zezadu, tlačítka **BOOT** a **RESET** jsou vystouplé pružné hmatníky
+vidět i pod monitorem. Kabel USB-C vede zezadu, tlačítka **BOOT** a **RESET** jsou pružné jazýčky
 přímo ve víku podstavce a celé to drží pohromadě **bez šroubků**: zadní víčko displeje i kryt podstavce
 se zacvaknou.
 
@@ -38,15 +38,17 @@ V každé složce `stl/<deska>-<displej>/` je:
 |---|---|---|
 | `front.stl` | rámeček displeje a podstavec v jednom kuse (vrch podstavce za rámečkem je otevřený) | čelem dolů (už je otočený), bez podpor |
 | `disc.stl` | zadní víčko displeje, přitlačí displej k rámečku | vnější stranou dolů |
-| `cover.stl` | kryt podstavce: víko s pružnými tlačítky BOOT a RST + zadní stěna s otvorem pro USB-C a dvěma západkami | zadní stěnou dolů (už je otočený), západky nahoru |
+| `cover.stl` | kryt podstavce: víko s pružnými tlačítky BOOT a RST + zadní stěna s otvorem pro USB-C a dvěma západkami | víkem dolů (už je otočený), kolíčky a západky rostou nahoru, bez podpor |
 
 Žádný díl nepotřebuje podpory a všechno se vejde na podložku 220 × 220 mm. Čelo předního dílu leží na
 podložce, takže bude hladké (na texturovaném plátu dostane jeho texturu).
 
-**Tlačítka:** ve víku jsou dva jazýčky, proříznuté ze tří stran a ztenčené na 1,2 mm, takže pruží. Každý vede
-od boku víka ke středu, kde mají oba volné konce (tlačítka na deskách jsou blízko u sebe). Nahoře mají vystouplý
-hmatník (Ø 5 mm, 1,5 mm nad víkem), zespodu kolíček, který při stisku zmáčkne tlačítko na desce. V klidu je mezi
-kolíčkem a tlačítkem 0,4 mm vůle, aby tlačítko nezůstalo stisknuté.
+**Tlačítka:** ve víku jsou vedle sebe dva jazýčky dlouhé 14 mm, proříznuté ze tří stran 1 mm širokou
+mezerou a ztenčené na 1,4 mm, takže pruží. Ohyb mají vpředu, volný konec nad tlačítkem desky. Tlačítka jsou
+v rovině víka, poznáš je podle důlku pro prst a popisku na jazýčku. Zespodu má každý jazýček kolíček Ø 3,6 mm
+(u kořene zesílený), který při stisku zmáčkne tlačítko na desce. V klidu je mezi kolíčkem a tlačítkem 0,3 mm
+vůle, aby tlačítko nezůstalo stisknuté. Kryt se tiskne víkem dolů, takže kolíčky rostou svisle a nepotřebují
+podpory.
 
 ### Nastavení pro Ender 3 V2 Neo a PETG
 
@@ -77,19 +79,23 @@ a víčko zacvakne (má jít ztuha).
    Pod deskou nesmí nic trčet víc než 1,5 mm (výška podpěry).
 2. **Displej.** Otevřeným vrchem podstavce vlož displej zezadu sklem do rámečku, výstupkem s drátky dolů
    do průchodu do podstavce. Průchod je vzadu otevřený, takže výstupek s piny a drátky projede zezadu.
-3. **Víčko displeje.** Zatlač víčko zezadu do rámečku, až zacvakne do drážky. Mezikruží na víčku tlačí
-   na okraj desky displeje. Ven jde víčko vypáčit zářezem nahoře.
+3. **Víčko displeje.** Zatlač víčko zezadu do rámečku, až zacvakne do drážky. Okraj víčka má čtyři pružné
+   oblouky se zuby (0,6 mm), které se při zatlačení prohnou dovnitř a zapadnou do drážky. Mezikruží na víčku
+   tlačí na okraj desky displeje. Ven jde víčko vypáčit zářezem nahoře.
    U 2,1" displeje má mezikruží nahoře vybrání pro konektor FPC, který je na desce u okraje naproti výstupku.
 4. **Deska.** Polož desku součástkami nahoru na podpěru v podstavci, anténou dopředu k zarážce a konektorem
-   USB-C dozadu. Vpředu ji drží zarážka a boční lišty, vzadu dvě zarážky vedle konektoru USB-C.
-5. **Kryt.** Zasuň kryt zezadu víkem napřed po lištách v bocích, až konektor USB-C sedí v otvoru a obě
-   západky cvaknou do okének v bocích. Přítlak na spodku víka dosedne na plášť konektoru USB-C a drží desku
-   dole, takže se nehne ani při zasouvání a vytahování kabelu. Připoj kabel USB-C.
+   USB-C dozadu. Vpředu ji drží zarážka a boční lišty, vzadu dvě zarážky vedle konektoru USB-C (kolem desky
+   je 0,5 mm vůle).
+5. **Kryt.** Nasaď kryt shora: zadní stěnou za konektor USB-C, přední hranou víka těsně za rámeček, a zatlač,
+   až obě západky cvaknou do okének v bocích a víko dosedne na lišty. Zezadu zasouvat nejde, kolíčky
+   tlačítek by narazily do konektoru USB-C. Přítlak na spodku víka dosedne na plášť konektoru USB-C a drží
+   desku dole, takže se nehne ani při zasouvání a vytahování kabelu. Připoj kabel USB-C (otvor 9,6 × 4,2 mm
+   je na míru kovové koncovce).
 
 Kryt jde ven, když malým plochým šroubovákem zatlačíš zuby západek přes okénka v bocích dovnitř a kryt
-vytáhneš dozadu.
+zvedneš nahoru.
 
-Když tlačítko nereaguje, kolíček nedosáhne: zmenši v OpenSCADu `key_gap` (např. na 0,2). Když tlačítko
+Když tlačítko nereaguje, kolíček nedosáhne: zmenši v OpenSCADu `key_gap` (např. na 0,1). Když tlačítko
 zůstává stisknuté, zvětši ho. Pokud je obraz otočený vzhůru nohama, stačí to změnit ve firmwaru
 (`setRotation`), krabičku není potřeba měnit.
 
@@ -106,12 +112,15 @@ nastav, co potřebuješ. Nejdůležitější parametry:
 | `box_depth` | 40 | nejmenší hloubka podstavce (prohloubí se kvůli `pin_room`) |
 | `pin_room` | 10 | volné místo za výstupkem displeje na piny a drátky (mm) |
 | `disp_t_override` | 0 | změřená tloušťka modulu displeje, když se liší od tabulky |
-| `fit` | 0,2 | vůle mezi díly (čím přesnější tiskárna, tím menší) |
-| `snap` | 0,4 | jak hluboko víčko displeje zacvakne do drážky |
-| `clip_bump` | 0,7 | jak hluboko zapadnou zuby západek krytu |
-| `key_gap` | 0,4 | vůle mezi kolíčkem jazýčku a tlačítkem na desce |
-| `key_d`, `key_h` | 5, 1,5 | průměr a výška vystouplého hmatníku |
-| `tongue_t` | 1,2 | tloušťka jazýčku (tenčí = měkčí tlačítko) |
+| `fit` | 0,3 | vůle mezi díly (čím přesnější tiskárna, tím menší) |
+| `board_gap` | 0,5 | vůle mezi deskou ESP a zarážkami kolem ní |
+| `lid_gap` | 0,8 | mezera mezi přední hranou víka a rámečkem |
+| `snap` | 0,6 | jak hluboko zuby víčka displeje zacvaknou do drážky |
+| `clip_bump` | 0,6 | jak hluboko zapadnou zuby západek krytu |
+| `key_gap` | 0,3 | vůle mezi kolíčkem jazýčku a tlačítkem na desce |
+| `key_d`, `peg_d` | 5, 3,6 | průměr důlku pro prst a kolíčku pod jazýčkem |
+| `tongue_len`, `slot` | 14, 1 | délka jazýčku a šířka prořezu kolem něj |
+| `tongue_t` | 1,4 | tloušťka jazýčku (tenčí = měkčí tlačítko) |
 | `usb_press_gap` | 0 | mezera mezi přítlakem v krytu a pláštěm USB-C; když deska v krytu hraje, dej −0,2 |
 | `label` | `true` | vyrýt nápisy BOOT a RST do víka |
 
