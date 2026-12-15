@@ -79,6 +79,7 @@ a víčko zacvakne (má jít ztuha).
    do průchodu do podstavce. Průchod je vzadu otevřený, takže výstupek s piny a drátky projede zezadu.
 3. **Víčko displeje.** Zatlač víčko zezadu do rámečku, až zacvakne do drážky. Mezikruží na víčku tlačí
    na okraj desky displeje. Ven jde víčko vypáčit zářezem nahoře.
+   U 2,1" displeje má mezikruží nahoře vybrání pro konektor FPC, který je na desce u okraje naproti výstupku.
 4. **Deska.** Polož desku součástkami nahoru na podpěru v podstavci, anténou dopředu k zarážce a konektorem
    USB-C dozadu. Vpředu ji drží zarážka a boční lišty, vzadu dvě zarážky vedle konektoru USB-C.
 5. **Kryt.** Zasuň kryt zezadu víkem napřed po lištách v bocích, až konektor USB-C sedí v otvoru a obě

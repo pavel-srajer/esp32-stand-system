@@ -81,6 +81,9 @@ function disp_dims(d) = d == "GC9B72_21"
     : [38, 45.5, 4.5, 35.6, 32.4, 33, 18];
 DD = disp_dims(display);
 disp_d = DD[0]; disp_len = DD[1]; disp_glass = DD[3]; win_d = DD[5]; tab_w = DD[6];
+// GC9B72 2,1": na zadní straně DPS je u okraje naproti výstupku konektor FPC (asi 10 mm široký, až k hraně),
+// mezikruží víčka v tom místě vynechá
+fpc_notch = display == "GC9B72_21" ? 16 : 0;
 disp_t = disp_t_override > 0 ? disp_t_override : DD[2];
 
 // ---------- rámeček (souřadnice hlavy) ----------
@@ -240,6 +243,8 @@ module disc() {
             difference() {
                 cylinder(r = R - 1.5, h = disc_t + pad);
                 translate([0, 0, -1]) cylinder(r = R - 4, h = disc_t + pad + 2);
+                // vybrání pro konektor FPC u horního okraje DPS displeje (naproti výstupku)
+                if (fpc_notch > 0) translate([-fpc_notch / 2, 0, disc_t]) cube([fpc_notch, R, pad + 1]);
             }
         }
     }

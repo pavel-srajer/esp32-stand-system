@@ -11,7 +11,7 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 ## Upcoming
 
 ### Bug fixes
-- Stand: the bezel no longer rests on the base on thin wedges only, it stands on a solid neck as wide as the base (the thin walls could not be printed). The passage for the display tab is open at the back and the base is deeper (48–50 mm), leaving at least 10 mm behind the tab for pins and soldered wires. 2.1" display dimensions now follow caliper measurements.
+- Stand: the bezel no longer rests on the base on thin wedges only, it stands on a solid neck as wide as the base (the thin walls could not be printed). The passage for the display tab is open at the back and the base is deeper (48–50 mm), leaving at least 10 mm behind the tab for pins and soldered wires. 2.1" display dimensions now follow caliper measurements. The ring on the 2.1" display cover has a cut-out for the FPC connector at the edge of the display board.
 
 ## v0.23.8 – 2026-12-10
 
