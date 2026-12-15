@@ -8,9 +8,10 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
-## Připravuje se
+## v0.23.9 – 2026-12-15
 
 ### Opravy chyb
+- Stojánek: rámeček přesahuje 1,2 mm za víčko displeje, takže okraj za drážkou pro zuby víčka má 1,7 mm místo 0,5 mm a neulomí se.
 - Stojánek po prvním tisku: kryt podstavce se tiskne víkem dolů a bez podpor. Tlačítka BOOT a RST jsou delší pružné jazýčky v rovině víka s důlkem pro prst a mezerou 1 mm, kolíčky na tlačítka desky jsou silnější a rostou svisle. Kryt se nasazuje shora a drží ho dvě pružné západky. Zadní víčko displeje má pružné oblouky se zuby, takže opravdu zacvakne. Víc vůle kolem desky ESP (0,5 mm), mezi díly (0,3 mm) a před víkem krytu. Otvor pro USB-C je menší, na míru koncovce kabelu.
 - Stojánek: rámeček už nesedí na podstavci jen na tenkých klínech, stojí na plném krku v šířce podstavce (tenké stěny se nedaly vytisknout). Průchod výstupku displeje je vzadu otevřený a podstavec je hlubší (48–50 mm), aby za výstupkem zůstalo aspoň 10 mm na piny a připájené drátky. Rozměry 2,1" displeje podle měření posuvkou. Mezikruží na víčku 2,1" displeje má vybrání pro konektor FPC u okraje desky displeje.
 
