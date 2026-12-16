@@ -19,6 +19,9 @@ void settingsLoad() {
   gCfg.rangeIdx = prefs.getInt("range", d.rangeIdx);
   gCfg.autoUpdate = prefs.getBool("autoupd", d.autoUpdate);
   gCfg.blPin = prefs.getInt("bl", d.blPin);
+#ifdef BOARD_BL_FIXED
+  gCfg.blPin = BOARD_BL_DEFAULT;  // modul 2,1" má BL vždy na GPIO 5 (i po obnově starší zálohy)
+#endif
   gCfg.tDay = prefs.getInt("tday", d.tDay);
   gCfg.tEve = prefs.getInt("teve", d.tEve);
   gCfg.tNight = prefs.getInt("tnight", d.tNight);

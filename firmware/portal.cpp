@@ -1169,7 +1169,16 @@ static void handleRoot() {
   // --- Jas ---
   h += F("<fieldset><legend>");
   h += tr("Jas displeje", "Display brightness", "Displayhelligkeit", "Luminosità display");
-  h += F("</legend><label>");
+  h += F("</legend>");
+#ifdef BOARD_BL_FIXED
+  h += F("<small>");
+  h += tr("Jas se řídí podsvícením displeje (pin BL na GPIO 5), při 0 % displej úplně zhasne.",
+          "Brightness is controlled by the display backlight (BL pin on GPIO 5); at 0 % the display turns fully off.",
+          "Die Helligkeit wird über die Hintergrundbeleuchtung gesteuert (BL-Pin an GPIO 5); bei 0 % ist das Display ganz aus.",
+          "La luminosità è regolata dalla retroilluminazione (pin BL su GPIO 5); a 0 % il display si spegne del tutto.");
+  h += F("</small>");
+#else
+  h += F("<label>");
   h += tr("Podsvícení (pin BL displeje)", "Backlight (display BL pin)", "Hintergrundbeleuchtung (BL-Pin)", "Retroilluminazione (pin BL)");
   h += F("</label><select name='bl'>");
   static const int BL_PINS[] = BOARD_BL_PINS;
@@ -1189,6 +1198,7 @@ static void handleRoot() {
           "Die meisten runden Module haben keinen BL-Pin; dann wird nur das Bild abgedunkelt (Schwarz leuchtet leicht). Hat das Modul einen BL/BLK-Pin, an einen freien GPIO anschließen und hier wählen.",
           "La maggior parte dei moduli rotondi non ha il pin BL: si scurisce solo l’immagine (il nero resta leggermente luminoso). Se il modulo ha il pin BL/BLK, collegalo a un GPIO libero e sceglilo qui.");
   h += F("</small>");
+#endif
   struct Per {
     const char* label;
     const char* tn;
@@ -1599,7 +1609,9 @@ static void handleSave() {
     if (server.hasArg("prange")) gCfg.rangeIdx = constrain(server.arg("prange").toInt(), 0, 3);
     if (server.hasArg("rrad")) gCfg.rainRadiusIdx = constrain(server.arg("rrad").toInt(), 0, 3);
   }
+#ifndef BOARD_BL_FIXED
   if (server.hasArg("bl")) gCfg.blPin = server.arg("bl").toInt();
+#endif
   auto hm = [](const String& v, int def) {
     int hh, mm;
     return sscanf(v.c_str(), "%d:%d", &hh, &mm) == 2 && hh >= 0 && hh < 24 && mm >= 0 && mm < 60 ? hh * 60 + mm : def;

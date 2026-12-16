@@ -2484,6 +2484,9 @@ static void updateBrightness() {
 }
 
 static void brightnessBegin() {
+#ifdef BOARD_BL_FIXED
+  gCfg.blPin = BOARD_BL_DEFAULT;
+#endif
   if (gCfg.blPin >= 0) {
     ledcSetup(BL_CH, 5000, 10);
     ledcAttachPin(gCfg.blPin, BL_CH);

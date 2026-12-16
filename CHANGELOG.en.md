@@ -10,6 +10,9 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 
 ## Upcoming
 
+### Improvements
+- 2.1" display (GC9B72): the backlight pin is no longer chosen in the settings, it is always GPIO 5. Brightness is controlled by the backlight and at 0 % the display turns fully off (previously "not connected" could be picked by mistake and only the image was dimmed).
+
 ### Bug fixes
 - ESP32-S3 with the 2.1" display (GC9B72): downloading aircraft failed with "HTTP -1 (RAM: blok 22 kB)" because there was no large enough memory block for the encrypted connection. The picture is now drawn in two halves, leaving 29 kB more for the connection.
 - ESP32-S3: the buffers for radar frames and logos (57 kB) are in PSRAM, leaving more internal RAM for encrypted connections. Without PSRAM they stay in internal RAM.

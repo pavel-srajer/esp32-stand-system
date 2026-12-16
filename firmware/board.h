@@ -51,6 +51,7 @@
 #define BOARD_DISPLAY_GC9B72 1
 #define BOARD_SPI_FREQ 40000000     // 360×360 je 2,25× víc dat; 40 MHz je u GC9B72 jistota
 #define BOARD_BL_DEFAULT 5          // modul má pin BL vyvedený -> GPIO 5, jas se řídí PWM
+#define BOARD_BL_FIXED 1            // pin BL se nevybírá v nastavení, je vždy BOARD_BL_DEFAULT
 #define BOARD_FW_ASSET "firmware-ota-ESP32-S3-GC9B72-"  // + verze + ".bin" = soubor v GitHub Release pro OTA
 #else
 #define BOARD_FB_PARTS 1            // celý snímek 240×240 najednou (57 kB) -> obraz se kreslí jedním průchodem
