@@ -12,6 +12,7 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 
 ### Improvements
 - 2.1" display (GC9B72): the backlight pin is no longer chosen in the settings, it is always GPIO 5. Brightness is controlled by the backlight and at 0 % the display turns fully off (previously "not connected" could be picked by mistake and only the image was dimmed).
+- Brightness 0 %: the display is also put to sleep, so it goes fully dark even on modules where the backlight still glows faintly with the BL pin at zero.
 
 ### Bug fixes
 - ESP32-S3 with the 2.1" display (GC9B72): downloading aircraft failed with "HTTP -1 (RAM: blok 22 kB)" because there was no large enough memory block for the encrypted connection. The picture is now drawn in two halves, leaving 29 kB more for the connection.

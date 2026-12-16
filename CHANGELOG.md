@@ -12,6 +12,7 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 
 ### Vylepšení
 - Displej 2,1" (GC9B72): pin podsvícení se už v nastavení nevybírá, je vždy GPIO 5. Jas se tak řídí podsvícením a při 0 % displej úplně zhasne (dřív šlo omylem zvolit „nepřipojeno“ a ztmavoval se jen obraz).
+- Jas 0 %: displej se navíc uspí, takže úplně zhasne i u modulů, kde podsvícení s pinem BL v nule pořád slabě prosvítá.
 
 ### Opravy chyb
 - ESP32-S3 s displejem 2,1" (GC9B72): stahování letadel selhávalo s hláškou „HTTP -1 (RAM: blok 22 kB)“, protože pro šifrované spojení chyběl dost velký blok paměti. Obraz se teď kreslí po polovinách, takže pro spojení zbývá o 29 kB víc.

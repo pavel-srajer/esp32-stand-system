@@ -2476,6 +2476,13 @@ static void updateBrightness() {
   pct = constrain(pct, 0, 100);
   if (pct == gCurPct && gLutPct >= 0) return;
   gCurPct = pct;
+  // 0 % = displej i do spánku: některé moduly (2,1" TZT) při BL v nule pořád slabě prosvítají
+  static bool asleep = false;
+  if ((pct == 0) != asleep) {
+    asleep = pct == 0;
+    if (asleep) tft.sleep();
+    else tft.wakeup();
+  }
   if (gPwm) {
     float f = pct / 100.0f;
     int duty = pct == 0 ? 0 : max(1, (int)(1023 * f * f));  // kvadraticky ~ vnímaný jas
