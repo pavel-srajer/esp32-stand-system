@@ -8,6 +8,17 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
+## v0.23.10 – 2026-12-16
+
+### Vylepšení
+- Displej 2,1" (GC9B72): pin podsvícení se už v nastavení nevybírá, je vždy GPIO 5. Jas se tak řídí podsvícením a při 0 % displej úplně zhasne (dřív šlo omylem zvolit „nepřipojeno“ a ztmavoval se jen obraz).
+- Jas 0 %: displej se navíc uspí, takže úplně zhasne i u modulů, kde podsvícení s pinem BL v nule pořád slabě prosvítá.
+
+### Opravy chyb
+- ESP32-S3 s displejem 2,1" (GC9B72): stahování letadel selhávalo s hláškou „HTTP -1 (RAM: blok 22 kB)“, protože pro šifrované spojení chyběl dost velký blok paměti. Obraz se teď kreslí po polovinách, takže pro spojení zbývá o 29 kB víc.
+- ESP32-S3: zásobník snímků radaru a log (57 kB) je v PSRAM, takže ve vnitřní RAM zbývá víc místa pro šifrovaná spojení. Bez PSRAM zůstává ve vnitřní RAM.
+- Stránka Systém: karta CPU ukazuje u ESP32-S3 správně 2 jádra a architekturu Xtensa (dřív vždy „1 jádro (RISC-V)“), karta RAM i velikost a volné místo PSRAM.
+
 ## v0.23.9 – 2026-12-15
 
 ### Opravy chyb

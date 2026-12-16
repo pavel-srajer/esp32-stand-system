@@ -2476,6 +2476,13 @@ static void updateBrightness() {
   pct = constrain(pct, 0, 100);
   if (pct == gCurPct && gLutPct >= 0) return;
   gCurPct = pct;
+  // 0 % = displej i do spánku: některé moduly (2,1" TZT) při BL v nule pořád slabě prosvítají
+  static bool asleep = false;
+  if ((pct == 0) != asleep) {
+    asleep = pct == 0;
+    if (asleep) tft.sleep();
+    else tft.wakeup();
+  }
   if (gPwm) {
     float f = pct / 100.0f;
     int duty = pct == 0 ? 0 : max(1, (int)(1023 * f * f));  // kvadraticky ~ vnímaný jas
@@ -2484,6 +2491,9 @@ static void updateBrightness() {
 }
 
 static void brightnessBegin() {
+#ifdef BOARD_BL_FIXED
+  gCfg.blPin = BOARD_BL_DEFAULT;
+#endif
   if (gCfg.blPin >= 0) {
     ledcSetup(BL_CH, 5000, 10);
     ledcAttachPin(gCfg.blPin, BL_CH);
@@ -3079,6 +3089,8 @@ void setup() {
   // vždy ve vnitřní RAM (na S3 by velký blok jinak skončil v pomalejší PSRAM)
   gFb = (uint8_t*)heap_caps_malloc(240 * HALF, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
   if (!gFb) Serial.println("Obrazový buffer: málo paměti!");
+  radarPoolInit();  // na S3 v PSRAM, ať ve vnitřní RAM zbyde blok pro TLS
+  logoPoolInit();
 
   settingsLoad();
   logoStoreInit();  // rejstřík log ve flash (před spuštěním úloh)

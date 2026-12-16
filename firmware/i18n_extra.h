@@ -7,7 +7,7 @@ struct TrExtra {
   const char* t[3];  // pt, es, vi
 };
 
-static const TrExtra TR_EXTRA[389] = {
+static const TrExtra TR_EXTRA[390] = {
     {" (connection/RAM)", {" (ligação/RAM)", " (conexión/RAM)", " (kết nối/RAM)"}},
     {" (tomorrow)", {" (amanhã)", " (mañana)", " (ngày mai)"}},
     {" – downloading…", {" – a transferir…", " – descargando…", " – đang tải xuống…"}},
@@ -26,7 +26,6 @@ static const TrExtra TR_EXTRA[389] = {
     {"%s, stops in ~%d min", {"%s, para em ~%d min", "%s, para en ~%d min", "%s, tạnh sau ~%d phút"}},
     {", approaching", {", a aproximar-se", ", acercándose", ", đang đến gần"}},
     {", moving away", {", a afastar-se", ", alejándose", ", đang đi xa"}},
-    {"1 core", {"1 núcleo", "1 núcleo", "1 nhân"}},
     {"1. connect to WiFi", {"1. liga-te ao WiFi", "1. conéctate al WiFi", "1. kết nối WiFi"}},
     {"2. open in browser", {"2. abre no navegador", "2. abre en el navegador", "2. mở trong trình duyệt"}},
     {"A button press pauses rotation for one minute.", {"Premir o botão pausa a rotação durante um minuto.", "Pulsar el botón pausa la rotación durante un minuto.", "Nhấn nút sẽ tạm dừng chuyển màn hình một phút."}},
@@ -63,6 +62,7 @@ static const TrExtra TR_EXTRA[389] = {
     {"Board", {"Placa", "Placa", "Bo mạch"}},
     {"Both ranges can also be changed by a long press on that screen.", {"Ambos os alcances também se mudam com um toque longo nesse ecrã.", "Ambos alcances también se cambian con una pulsación larga en esa pantalla.", "Có thể đổi cả hai tầm bằng cách nhấn giữ trên màn hình đó."}},
     {"Brightness", {"Brilho", "Brillo", "Độ sáng"}},
+    {"Brightness is controlled by the display backlight (BL pin on GPIO 5); at 0 % the display turns fully off.", {"O brilho é controlado pela retroiluminação do ecrã (pino BL no GPIO 5); a 0 % o ecrã desliga-se por completo.", "El brillo se controla con la retroiluminación de la pantalla (pin BL en GPIO 5); al 0 % la pantalla se apaga por completo.", "Độ sáng được điều khiển bằng đèn nền màn hình (chân BL ở GPIO 5); ở 0 % màn hình tắt hoàn toàn."}},
     {"Built", {"Compilado", "Compilado", "Biên dịch"}},
     {"CPU load", {"Carga do CPU", "Carga de CPU", "Tải CPU"}},
     {"CZK/kWh", {"CZK/kWh", "CZK/kWh", "CZK/kWh"}},
@@ -276,6 +276,7 @@ static const TrExtra TR_EXTRA[389] = {
     {"clear", {"limpo", "despejado", "trời quang"}},
     {"client", {"cliente", "cliente", "máy khách"}},
     {"connected", {"ligado", "conectado", "đã kết nối"}},
+    {"core", {"núcleo", "núcleo", "nhân"}},
     {"crash (panic)", {"falha (panic)", "fallo (panic)", "lỗi (panic)"}},
     {"dark", {"escuro", "oscuro", "tối"}},
     {"day", {"dia", "día", "ngày"}},

@@ -284,9 +284,9 @@ function load(){if(busy)return;busy=true;clearTimeout(tmr);
  if(!noteInit&&j.app&&j.app.note!==undefined){var a=j.app;g('note').value=a.note;g('nfg').value=a.note_fg||'#ffffff';g('nbg').value=a.note_bg||'#000000';
   g('nsize').value=a.note_size||0;g('nb1').checked=a.note_style&1;g('nb2').checked=a.note_style&2;g('nb4').checked=a.note_style&4;g('nblink').value=a.note_blink||0;noteInit=true}
  t('temp',j.temp==null?'–':String(j.temp).replace('.',',')+' °C');bar('tempb',(j.temp||0)/90*100,60,75);
- t('cpu',j.cpu<0?'–':j.cpu+' %');bar('cpub',j.cpu,60,85);t('cpus',j.mhz+' MHz, {{core}} (RISC-V)');
+ t('cpu',j.cpu<0?'–':j.cpu+' %');bar('cpub',j.cpu,60,85);t('cpus',j.mhz+' MHz, '+(j.cores||1)+'× {{core}} ('+(j.arch||'RISC-V')+')');
  var h=j.heap,used=h.total-h.free;t('ram',Math.round(used/h.total*100)+' %');bar('ramb',used/h.total*100,75,90);
- t('rams','{{free}} '+kb(h.free)+' / '+kb(h.total)+' · {{min}} '+kb(h.min)+' · {{block}} '+kb(h.block));
+ t('rams','{{free}} '+kb(h.free)+' / '+kb(h.total)+' · {{min}} '+kb(h.min)+' · {{block}} '+kb(h.block)+(h.psram?' · PSRAM {{free}} '+kb(h.psram_free)+' / '+kb(h.psram):''));
  var f=j.flash;t('fl',Math.round(f.used/f.slot*100)+' %');bar('flb',f.used/f.slot*100,80,92);
  t('fls',kb(f.used)+' / '+kb(f.slot)+' ({{part}} '+f.part+')');
  rows('dev',[['Firmware',esc(j.fw)],['{{built}}',esc(j.build)],['{{board}}',esc(j.board)],['{{display}}',esc(j.display)],['{{chip}}',esc(j.chip)+' rev '+j.rev+', '+j.mhz+' MHz'],
@@ -359,7 +359,7 @@ static const Tok TOKS[] = {
     {"notyet", {"zatím ne", "not yet", "noch nicht", "non ancora"}},
     {"ago_s", {"před # s", "# s ago", "vor # s", "# s fa"}},
     {"ago_m", {"před # min", "# min ago", "vor # min", "# min fa"}},
-    {"core", {"1 jádro", "1 core", "1 Kern", "1 core"}},
+    {"core", {"jádro", "core", "Kern", "core"}},
     {"free", {"volno", "free", "frei", "libera"}},
     {"min", {"minimum", "minimum", "Minimum", "minimo"}},
     {"block", {"největší blok", "largest block", "größter Block", "blocco max"}},
@@ -1169,7 +1169,16 @@ static void handleRoot() {
   // --- Jas ---
   h += F("<fieldset><legend>");
   h += tr("Jas displeje", "Display brightness", "Displayhelligkeit", "Luminosità display");
-  h += F("</legend><label>");
+  h += F("</legend>");
+#ifdef BOARD_BL_FIXED
+  h += F("<small>");
+  h += tr("Jas se řídí podsvícením displeje (pin BL na GPIO 5), při 0 % displej úplně zhasne.",
+          "Brightness is controlled by the display backlight (BL pin on GPIO 5); at 0 % the display turns fully off.",
+          "Die Helligkeit wird über die Hintergrundbeleuchtung gesteuert (BL-Pin an GPIO 5); bei 0 % ist das Display ganz aus.",
+          "La luminosità è regolata dalla retroilluminazione (pin BL su GPIO 5); a 0 % il display si spegne del tutto.");
+  h += F("</small>");
+#else
+  h += F("<label>");
   h += tr("Podsvícení (pin BL displeje)", "Backlight (display BL pin)", "Hintergrundbeleuchtung (BL-Pin)", "Retroilluminazione (pin BL)");
   h += F("</label><select name='bl'>");
   static const int BL_PINS[] = BOARD_BL_PINS;
@@ -1189,6 +1198,7 @@ static void handleRoot() {
           "Die meisten runden Module haben keinen BL-Pin; dann wird nur das Bild abgedunkelt (Schwarz leuchtet leicht). Hat das Modul einen BL/BLK-Pin, an einen freien GPIO anschließen und hier wählen.",
           "La maggior parte dei moduli rotondi non ha il pin BL: si scurisce solo l’immagine (il nero resta leggermente luminoso). Se il modulo ha il pin BL/BLK, collegalo a un GPIO libero e sceglilo qui.");
   h += F("</small>");
+#endif
   struct Per {
     const char* label;
     const char* tn;
@@ -1599,7 +1609,9 @@ static void handleSave() {
     if (server.hasArg("prange")) gCfg.rangeIdx = constrain(server.arg("prange").toInt(), 0, 3);
     if (server.hasArg("rrad")) gCfg.rainRadiusIdx = constrain(server.arg("rrad").toInt(), 0, 3);
   }
+#ifndef BOARD_BL_FIXED
   if (server.hasArg("bl")) gCfg.blPin = server.arg("bl").toInt();
+#endif
   auto hm = [](const String& v, int def) {
     int hh, mm;
     return sscanf(v.c_str(), "%d:%d", &hh, &mm) == 2 && hh >= 0 && hh < 24 && mm >= 0 && mm < 60 ? hh * 60 + mm : def;

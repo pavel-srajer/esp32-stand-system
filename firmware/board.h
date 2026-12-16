@@ -40,16 +40,21 @@
 #define BOARD_PUSH_LINES 12         // řádků na jedno odeslání do displeje (méně přenosů -> rychlejší obraz)
 #define BOARD_LOGO_CACHE 48         // log v RAM (i "logo neexistuje")
 #define BOARD_LOGO_POOL_X 4         // blok pro loga v RAM = X × 6 272 B (≈ 32 log)
-#define BOARD_FB_PARTS 1            // celý snímek 240×240 najednou (57 kB) -> obraz se kreslí jedním průchodem
+#define BOARD_POOLS_PSRAM 1         // bloky pro radar a loga v PSRAM (když je), viz pool.h
 #if defined(FW_BOARD_ESP32S3_360)
+// obraz po polovinách (29 kB): zvětšení na 360×360 potřebuje navíc 13 kB na řádky a celý snímek
+// by vzal blok, který chybí šifrování (stahování letadel hlásilo "HTTP -1 (RAM: blok 22 kB)")
+#define BOARD_FB_PARTS 2
 // varianta s kulatým displejem 2,1" 360×360 (řadič GC9B72, modul TZT s piny GND VCC SCL SDA RST DC CS BL SDO TE)
 //   PlatformIO env esp32s3_360, v Arduino IDE balíček esp32-s3-gc9b72 (fw_board.h)
 #define BOARD_NAME "ESP32-S3 Super Mini"
 #define BOARD_DISPLAY_GC9B72 1
 #define BOARD_SPI_FREQ 40000000     // 360×360 je 2,25× víc dat; 40 MHz je u GC9B72 jistota
 #define BOARD_BL_DEFAULT 5          // modul má pin BL vyvedený -> GPIO 5, jas se řídí PWM
+#define BOARD_BL_FIXED 1            // pin BL se nevybírá v nastavení, je vždy BOARD_BL_DEFAULT
 #define BOARD_FW_ASSET "firmware-ota-ESP32-S3-GC9B72-"  // + verze + ".bin" = soubor v GitHub Release pro OTA
 #else
+#define BOARD_FB_PARTS 1            // celý snímek 240×240 najednou (57 kB) -> obraz se kreslí jedním průchodem
 #define BOARD_NAME "ESP32-S3 Super Mini"
 #define BOARD_SPI_FREQ 80000000     // S3 zvládne rychlejší SPI -> plynulejší animace
 #define BOARD_FW_ASSET "firmware-ota-ESP32-S3-GC9A01-"  // + verze + ".bin" = soubor v GitHub Release pro OTA

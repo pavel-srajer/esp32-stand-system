@@ -904,6 +904,11 @@
   "no conectado – se atenúa la imagen",
   "không nối – làm tối hình ảnh"
  ],
+ "Brightness is controlled by the display backlight (BL pin on GPIO 5); at 0 % the display turns fully off.": [
+  "O brilho é controlado pela retroiluminação do ecrã (pino BL no GPIO 5); a 0 % o ecrã desliga-se por completo.",
+  "El brillo se controla con la retroiluminación de la pantalla (pin BL en GPIO 5); al 0 % la pantalla se apaga por completo.",
+  "Độ sáng được điều khiển bằng đèn nền màn hình (chân BL ở GPIO 5); ở 0 % màn hình tắt hoàn toàn."
+ ],
  "Most round modules have no BL pin and the backlight is always on, so only the image is dimmed (black still glows slightly). If your module has a BL/BLK pin, wire it to a free GPIO and select it here.": [
   "A maioria dos módulos redondos não tem pino BL e a retroiluminação está sempre ligada; por isso só a imagem é escurecida (o preto ainda brilha ligeiramente). Se o teu módulo tiver pino BL/BLK, liga-o a um GPIO livre e escolhe-o aqui.",
   "La mayoría de módulos redondos no tienen pin BL y la retroiluminación está siempre encendida, así que solo se atenúa la imagen (el negro aún brilla un poco). Si tu módulo tiene pin BL/BLK, conéctalo a un GPIO libre y elígelo aquí.",
@@ -1144,10 +1149,10 @@
   "hace # min",
   "# phút trước"
  ],
- "1 core": [
-  "1 núcleo",
-  "1 núcleo",
-  "1 nhân"
+ "core": [
+  "núcleo",
+  "núcleo",
+  "nhân"
  ],
  "free": [
   "livre",
