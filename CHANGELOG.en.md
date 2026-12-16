@@ -8,6 +8,11 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
+## Upcoming
+
+### Bug fixes
+- ESP32-S3 with the 2.1" display (GC9B72): downloading aircraft failed with "HTTP -1 (RAM: blok 22 kB)" because there was no large enough memory block for the encrypted connection. The picture is now drawn in two halves, leaving 29 kB more for the connection.
+
 ## v0.23.9 – 2026-12-15
 
 ### Bug fixes
