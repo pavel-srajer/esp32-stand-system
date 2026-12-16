@@ -8,7 +8,7 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
-## Upcoming
+## v0.23.10 – 2026-12-16
 
 ### Improvements
 - 2.1" display (GC9B72): the backlight pin is no longer chosen in the settings, it is always GPIO 5. Brightness is controlled by the backlight and at 0 % the display turns fully off (previously "not connected" could be picked by mistake and only the image was dimmed).

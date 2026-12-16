@@ -8,7 +8,7 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
-## Připravuje se
+## v0.23.10 – 2026-12-16
 
 ### Vylepšení
 - Displej 2,1" (GC9B72): pin podsvícení se už v nastavení nevybírá, je vždy GPIO 5. Jas se tak řídí podsvícením a při 0 % displej úplně zhasne (dřív šlo omylem zvolit „nepřipojeno“ a ztmavoval se jen obraz).
