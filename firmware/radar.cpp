@@ -32,7 +32,14 @@ struct Frame {
 // failed"). Když se při silném dešti všechny snímky nevejdou, nejstarší se vynechají.
 // (20 kB bylo zbytečně moc – každý kB tu chybí šifrovanému spojení.)
 #define RADAR_POOL BOARD_RADAR_POOL  // typicky 1–3 kB na snímek; při silném dešti se jich vejde méně
+#if BOARD_POOLS_PSRAM
+#include "pool.h"
+static uint8_t* sPool = nullptr;  // v PSRAM (viz pool.h), alokuje radarPoolInit()
+void radarPoolInit() { if (!sPool) sPool = poolAlloc(RADAR_POOL); }
+#else
 static uint8_t sPool[RADAR_POOL];
+void radarPoolInit() {}
+#endif
 static Frame sFrames[RADAR_FRAMES];
 static int sCount = 0;
 static float sRadius = 0;

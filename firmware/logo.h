@@ -16,6 +16,8 @@ bool logoGet(const char* icao, uint8_t* out);
 
 // Síťová úloha: stáhne požadované logo (pokud nějaké čeká).
 void logoService();
+// Alokuje blok na loga (na S3 v PSRAM); volá se hned po startu.
+void logoPoolInit();
 
 // stav pro stránku Systém (poslední pokus)
 const char* logoStatus();

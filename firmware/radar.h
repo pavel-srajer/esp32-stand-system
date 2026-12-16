@@ -11,6 +11,8 @@
 
 // Síťová úloha: obnoví seznam snímků a stáhne chybějící. radiusKm = poloměr výřezu.
 bool radarUpdate(float radiusKm);
+// Alokuje blok na snímky (na S3 v PSRAM); volá se hned po startu.
+void radarPoolInit();
 
 int radarFrameCount();
 time_t radarFrameTime(int i);  // UTC

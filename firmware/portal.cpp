@@ -284,9 +284,9 @@ function load(){if(busy)return;busy=true;clearTimeout(tmr);
  if(!noteInit&&j.app&&j.app.note!==undefined){var a=j.app;g('note').value=a.note;g('nfg').value=a.note_fg||'#ffffff';g('nbg').value=a.note_bg||'#000000';
   g('nsize').value=a.note_size||0;g('nb1').checked=a.note_style&1;g('nb2').checked=a.note_style&2;g('nb4').checked=a.note_style&4;g('nblink').value=a.note_blink||0;noteInit=true}
  t('temp',j.temp==null?'–':String(j.temp).replace('.',',')+' °C');bar('tempb',(j.temp||0)/90*100,60,75);
- t('cpu',j.cpu<0?'–':j.cpu+' %');bar('cpub',j.cpu,60,85);t('cpus',j.mhz+' MHz, {{core}} (RISC-V)');
+ t('cpu',j.cpu<0?'–':j.cpu+' %');bar('cpub',j.cpu,60,85);t('cpus',j.mhz+' MHz, '+(j.cores||1)+'× {{core}} ('+(j.arch||'RISC-V')+')');
  var h=j.heap,used=h.total-h.free;t('ram',Math.round(used/h.total*100)+' %');bar('ramb',used/h.total*100,75,90);
- t('rams','{{free}} '+kb(h.free)+' / '+kb(h.total)+' · {{min}} '+kb(h.min)+' · {{block}} '+kb(h.block));
+ t('rams','{{free}} '+kb(h.free)+' / '+kb(h.total)+' · {{min}} '+kb(h.min)+' · {{block}} '+kb(h.block)+(h.psram?' · PSRAM {{free}} '+kb(h.psram_free)+' / '+kb(h.psram):''));
  var f=j.flash;t('fl',Math.round(f.used/f.slot*100)+' %');bar('flb',f.used/f.slot*100,80,92);
  t('fls',kb(f.used)+' / '+kb(f.slot)+' ({{part}} '+f.part+')');
  rows('dev',[['Firmware',esc(j.fw)],['{{built}}',esc(j.build)],['{{board}}',esc(j.board)],['{{display}}',esc(j.display)],['{{chip}}',esc(j.chip)+' rev '+j.rev+', '+j.mhz+' MHz'],
@@ -359,7 +359,7 @@ static const Tok TOKS[] = {
     {"notyet", {"zatím ne", "not yet", "noch nicht", "non ancora"}},
     {"ago_s", {"před # s", "# s ago", "vor # s", "# s fa"}},
     {"ago_m", {"před # min", "# min ago", "vor # min", "# min fa"}},
-    {"core", {"1 jádro", "1 core", "1 Kern", "1 core"}},
+    {"core", {"jádro", "core", "Kern", "core"}},
     {"free", {"volno", "free", "frei", "libera"}},
     {"min", {"minimum", "minimum", "Minimum", "minimo"}},
     {"block", {"největší blok", "largest block", "größter Block", "blocco max"}},

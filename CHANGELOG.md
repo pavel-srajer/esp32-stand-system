@@ -12,6 +12,8 @@ Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“
 
 ### Opravy chyb
 - ESP32-S3 s displejem 2,1" (GC9B72): stahování letadel selhávalo s hláškou „HTTP -1 (RAM: blok 22 kB)“, protože pro šifrované spojení chyběl dost velký blok paměti. Obraz se teď kreslí po polovinách, takže pro spojení zbývá o 29 kB víc.
+- ESP32-S3: zásobník snímků radaru a log (57 kB) je v PSRAM, takže ve vnitřní RAM zbývá víc místa pro šifrovaná spojení. Bez PSRAM zůstává ve vnitřní RAM.
+- Stránka Systém: karta CPU ukazuje u ESP32-S3 správně 2 jádra a architekturu Xtensa (dřív vždy „1 jádro (RISC-V)“), karta RAM i velikost a volné místo PSRAM.
 
 ## v0.23.9 – 2026-12-15
 

@@ -12,6 +12,8 @@ Before raising the version in `VERSION`, rename the "Upcoming" section to the ne
 
 ### Bug fixes
 - ESP32-S3 with the 2.1" display (GC9B72): downloading aircraft failed with "HTTP -1 (RAM: blok 22 kB)" because there was no large enough memory block for the encrypted connection. The picture is now drawn in two halves, leaving 29 kB more for the connection.
+- ESP32-S3: the buffers for radar frames and logos (57 kB) are in PSRAM, leaving more internal RAM for encrypted connections. Without PSRAM they stay in internal RAM.
+- System page: the CPU card shows 2 cores and the Xtensa architecture on the ESP32-S3 (previously always "1 core (RISC-V)"), and the RAM card shows PSRAM size and free space.
 
 ## v0.23.9 – 2026-12-15
 

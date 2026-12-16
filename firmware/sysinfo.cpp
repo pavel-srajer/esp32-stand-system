@@ -103,6 +103,12 @@ void sysinfoJson(JsonObject o) {
   o["chip"] = ESP.getChipModel();
   o["rev"] = ESP.getChipRevision();
   o["mhz"] = ESP.getCpuFreqMHz();
+  o["cores"] = ESP.getChipCores();
+#if defined(CONFIG_IDF_TARGET_ARCH_RISCV) && CONFIG_IDF_TARGET_ARCH_RISCV
+  o["arch"] = "RISC-V";
+#else
+  o["arch"] = "Xtensa";
+#endif
   o["uptime"] = (uint32_t)(esp_timer_get_time() / 1000000ULL);
   o["reset"] = resetReason();
   if (isnan(temp)) o["temp"] = nullptr;
@@ -114,6 +120,8 @@ void sysinfoJson(JsonObject o) {
   h["free"] = ESP.getFreeHeap();
   h["min"] = ESP.getMinFreeHeap();
   h["block"] = ESP.getMaxAllocHeap();
+  h["psram"] = ESP.getPsramSize();      // 0 = deska bez PSRAM (C3) nebo PSRAM nenalezena
+  h["psram_free"] = ESP.getFreePsram();
 
   JsonObject f = o["flash"].to<JsonObject>();
   f["size"] = ESP.getFlashChipSize();

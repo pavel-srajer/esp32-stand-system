@@ -3079,6 +3079,8 @@ void setup() {
   // vždy ve vnitřní RAM (na S3 by velký blok jinak skončil v pomalejší PSRAM)
   gFb = (uint8_t*)heap_caps_malloc(240 * HALF, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
   if (!gFb) Serial.println("Obrazový buffer: málo paměti!");
+  radarPoolInit();  // na S3 v PSRAM, ať ve vnitřní RAM zbyde blok pro TLS
+  logoPoolInit();
 
   settingsLoad();
   logoStoreInit();  // rejstřík log ve flash (před spuštěním úloh)

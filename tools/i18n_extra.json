@@ -1144,10 +1144,10 @@
   "hace # min",
   "# phút trước"
  ],
- "1 core": [
-  "1 núcleo",
-  "1 núcleo",
-  "1 nhân"
+ "core": [
+  "núcleo",
+  "núcleo",
+  "nhân"
  ],
  "free": [
   "livre",

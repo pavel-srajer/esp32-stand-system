@@ -25,7 +25,14 @@ struct Entry {
   uint16_t off, len;  // RLE v sPool
 };
 static Entry sCache[CACHE];
+#if BOARD_POOLS_PSRAM
+#include "pool.h"
+static uint8_t* sPool = nullptr;  // v PSRAM (viz pool.h), alokuje logoPoolInit()
+void logoPoolInit() { if (!sPool) sPool = poolAlloc(POOL); }
+#else
 static uint8_t sPool[POOL];
+void logoPoolInit() {}
+#endif
 static uint8_t* reserveLocked(const char* icao, bool found, int len);
 static char sPending[4] = "";
 static uint32_t sRetryAt = 0;  // po chybě sítě chvíli nezkoušet

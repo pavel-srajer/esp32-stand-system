@@ -40,6 +40,7 @@
 #define BOARD_PUSH_LINES 12         // řádků na jedno odeslání do displeje (méně přenosů -> rychlejší obraz)
 #define BOARD_LOGO_CACHE 48         // log v RAM (i "logo neexistuje")
 #define BOARD_LOGO_POOL_X 4         // blok pro loga v RAM = X × 6 272 B (≈ 32 log)
+#define BOARD_POOLS_PSRAM 1         // bloky pro radar a loga v PSRAM (když je), viz pool.h
 #if defined(FW_BOARD_ESP32S3_360)
 // obraz po polovinách (29 kB): zvětšení na 360×360 potřebuje navíc 13 kB na řádky a celý snímek
 // by vzal blok, který chybí šifrování (stahování letadel hlásilo "HTTP -1 (RAM: blok 22 kB)")
