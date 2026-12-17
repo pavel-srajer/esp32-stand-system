@@ -8,6 +8,11 @@ The GitHub Release takes the version's text from here and from [`CHANGELOG.md`](
 Before raising the version in `VERSION`, rename the "Upcoming" section to the new version with a date
 (in both files). Without notes for the new version CI does not create the release.
 
+## v0.23.11 – 2026-12-17
+
+### Bug fixes
+- Stand after the second print: the USB-C cable could not be pushed all the way in because the plastic plug body hit the back wall. There is now a 12.4 × 6.6 mm pocket, 1.5 mm deep, around the hole on the outside. The display back cover has a skirt at the bottom that covers the gap above the base next to the display tail, and the base lid reaches up to it. Thanks to the skirt the cover cannot rotate.
+
 ## v0.23.10 – 2026-12-16
 
 ### Improvements

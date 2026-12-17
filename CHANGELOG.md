@@ -8,6 +8,11 @@ GitHub Release bere text verze odsud a z [`CHANGELOG.en.md`](CHANGELOG.en.md) (`
 Než zvýšíš verzi v souboru `VERSION`, přejmenuj sekci „Připravuje se“ na novou verzi s datem
 (stejně v obou souborech). Bez poznámek k nové verzi CI vydání nevytvoří.
 
+## v0.23.11 – 2026-12-17
+
+### Opravy chyb
+- Stojánek po druhém tisku: kabel USB-C se nedal zasunout až na doraz, protože plastová koncovka narážela do zadní stěny. Kolem otvoru je teď zvenku kapsa 12,4 × 6,6 mm hluboká 1,5 mm. Víčko displeje má dole sukni, která zakryje škvíru nad podstavcem vedle výstupku displeje, a víko krytu vede až k ní. Víčko díky sukni nejde pootočit.
+
 ## v0.23.10 – 2026-12-16
 
 ### Vylepšení
