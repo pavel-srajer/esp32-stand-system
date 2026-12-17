@@ -81,7 +81,8 @@ a víčko zacvakne (má jít ztuha).
    do průchodu do podstavce. Průchod je vzadu otevřený, takže výstupek s piny a drátky projede zezadu.
 3. **Víčko displeje.** Zatlač víčko zezadu do rámečku, až zacvakne do drážky. Okraj víčka má čtyři pružné
    oblouky se zuby (0,6 mm), které se při zatlačení prohnou dovnitř a zapadnou do drážky. Mezikruží na víčku
-   tlačí na okraj desky displeje. Ven jde víčko vypáčit zářezem nahoře.
+   tlačí na okraj desky displeje. Ven jde víčko vypáčit zářezem nahoře. Dole má víčko sukni, která zapadne
+   do průchodu krkem a zakryje škvíru nad podstavcem; víčko proto jde vložit jen jedním směrem a nepootočí se.
    U 2,1" displeje má mezikruží nahoře vybrání pro konektor FPC, který je na desce u okraje naproti výstupku.
 4. **Deska.** Polož desku součástkami nahoru na podpěru v podstavci, anténou dopředu k zarážce a konektorem
    USB-C dozadu. Vpředu ji drží zarážka a boční lišty, vzadu dvě zarážky vedle konektoru USB-C (kolem desky
@@ -89,8 +90,9 @@ a víčko zacvakne (má jít ztuha).
 5. **Kryt.** Nasaď kryt shora: zadní stěnou za konektor USB-C, přední hranou víka těsně za rámeček, a zatlač,
    až obě západky cvaknou do okének v bocích a víko dosedne na lišty. Zezadu zasouvat nejde, kolíčky
    tlačítek by narazily do konektoru USB-C. Přítlak na spodku víka dosedne na plášť konektoru USB-C a drží
-   desku dole, takže se nehne ani při zasouvání a vytahování kabelu. Připoj kabel USB-C (otvor 9,6 × 4,2 mm
-   je na míru kovové koncovce).
+   desku dole, takže se nehne ani při zasouvání a vytahování kabelu. V průchodu krkem víko pokračuje dopředu
+   až k sukni víčka displeje. Připoj kabel USB-C: otvor 9,6 × 4,2 mm je na míru kovové koncovce a zvenku
+   je kolem něj kapsa 12,4 × 6,6 mm hluboká 1,5 mm pro plastovou koncovku, aby konektor dojel až na doraz.
 
 Kryt jde ven, když malým plochým šroubovákem zatlačíš zuby západek přes okénka v bocích dovnitř a kryt
 zvedneš nahoru.

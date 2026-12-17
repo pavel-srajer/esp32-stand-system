@@ -40,6 +40,10 @@ floor_t = 1.6;       // tloušťka dna
 usb_hole_w = 9.6;    // otvor pro koncovku kabelu USB-C (kovová část 8,4 × 2,6 mm + vůle)
 usb_hole_h = 4.2;
 usb_hole_r = 1.8;    // zaoblení rohů otvoru
+usb_plug_w = 12.4;   // kapsa zvenku pro plastovou koncovku kabelu (bez ní se konektor nezasune celý)
+usb_plug_h = 6.6;
+usb_plug_r = 3;
+usb_plug_wall = 0.8; // zbytek stěny v kapse kolem otvoru
 
 /* [Tlačítka v krytu] */
 key_d = 5;           // průměr důlku pro prst na konci jazýčku
@@ -127,7 +131,7 @@ H = h2w([0, 0, zc + R_out])[2];
 tab_back_y = h2w([0, lip + disp_t, zc - tab_len + pin_zone])[1];
 Db = max(box_depth, ceil(tab_back_y + pin_room + board_gap + 2 + b_len + usb_over + 0.3 + fit + wall));
 back_in = Db - wall - fit;                 // vnitřní plocha zadní stěny
-usb_edge_y = back_in - 0.3;               // čelo konektoru USB-C
+usb_edge_y = back_in - 0.2;               // čelo konektoru USB-C
 pcb_edge_y = usb_edge_y - usb_over;       // hrana DPS u USB-C
 // tlačítka: [x, y] středu hmatníku, levé = -x při pohledu zepředu
 btns = [[-(b_w / 2 - btn_l[1]), pcb_edge_y - btn_l[0]], [b_w / 2 - btn_r[1], pcb_edge_y - btn_r[0]]];
@@ -250,12 +254,15 @@ module disc() {
     rd = r_in - fit;
     pad = clamp_gap + clamp_squeeze;
     r_s = rd - snap_beam_t;                     // vnitřní hrana pružného oblouku
-    beams = [45, 135, 225, 315];                 // středy oblouků (nahoře je zářez na páčení)
+    beams = [45, 135, 205, 335];                 // středy oblouků (nahoře zářez na páčení, dole sukně)
     span = 56;                                   // úhel oblouku
     module sector(a, w, r = R + 5) rotate(a - w / 2) rotate_extrude(angle = w) translate([0, -1]) square([r, disc_t + 2]);
     difference() {
         union() {
             cylinder(r = rd, h = disc_t);
+            // sukně dolů do průchodu krkem až k víku podstavce: zakryje škvíru pod víčkem
+            // a víčko nejde pootočit (vybrání FPC je vždy nahoře)
+            rotate([-90, 0, 0]) translate([0, -disc_y, -zc]) untilt() disc_skirt();
             // zuby na pružných obloucích (plochou stranou ven, náběh směrem k displeji)
             intersection() {
                 translate([0, 0, disc_t / 2 - 0.5]) cylinder(r1 = rd + snap, r2 = rd, h = 1);
@@ -277,6 +284,12 @@ module disc() {
     }
 }
 
+// sukně víčka (svět): v šířce průchodu, od víka podstavce nahoru po kruh víčka, tloušťka víčka
+module disc_skirt() intersection() {
+    tilted() translate([-(tab_w / 2 + 1 - fit), disc_y - disc_t, 0]) cube([tab_w + 2 - 2 * fit, disc_t, zc]);
+    translate([-50, -50, hb]) cube([100, 200, 200]);
+}
+
 // ---------- kryt podstavce: víko s tlačítky + zadní stěna (svět) ----------
 module cover() {
     hw = cav_x - fit;
@@ -295,6 +308,11 @@ module cover() {
                 translate([-hw, -20, hb - wall]) cube([2 * hw, Db + 20, wall]);
                 behind(ring_d + lid_gap);
             }
+            // v průchodu krkem víko pokračuje až k sukni víčka displeje (jinak tam zůstala škvíra s drátky)
+            intersection() {
+                translate([-(tab_w / 2 + 1 - fit), -20, hb - wall]) cube([tab_w + 2 - 2 * fit, Db + 20, wall]);
+                behind(disc_y + fit);
+            }
             // zadní stěna
             translate([0, Db, 0]) rotate([90, 0, 0]) linear_extrude(wall + fit)
                 translate([-hw, fit]) square([2 * hw, hb - fit]);
@@ -307,6 +325,9 @@ module cover() {
         for (p = btns) tongue_cut(p);
         translate([usb_x, Db + 1, usb_cz]) rotate([90, 0, 0])
             linear_extrude(wall + fit + 2) offset(r = usb_hole_r) square([usb_hole_w - 2 * usb_hole_r, usb_hole_h - 2 * usb_hole_r], center = true);
+        // kapsa pro plastovou koncovku: konektor kabelu dojede až na doraz
+        translate([usb_x, Db + 1, usb_cz]) rotate([90, 0, 0])
+            linear_extrude(1 + wall + fit - usb_plug_wall) offset(r = usb_plug_r) square([usb_plug_w - 2 * usb_plug_r, usb_plug_h - 2 * usb_plug_r], center = true);
         // popisky na jazýčcích (podél jazýčku, v půlce mezi ohybem a důlkem)
         if (label) for (i = [0, 1]) let(p = btns[i])
             translate([p[0], (tongue_y0(p) + p[1] - key_d / 2) / 2, hb - 0.4])
